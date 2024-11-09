@@ -162,3 +162,13 @@ body {
   top: -10.5px;
   position: absolute;
 }
+
+.neck {
+  display: block;
+  position: absolute;
+  left: 451.125px;
+  top: 855.5px;
+  width: 51px;
+  height: 42px;
+  background: url(https://s5.music.126.net/static_public/5c21db8d4684556c72180904/neck.07a0013beff9796ed79c2cea542e5af2.png);
+}
