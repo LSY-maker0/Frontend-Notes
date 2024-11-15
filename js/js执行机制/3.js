@@ -1,8 +1,22 @@
-var a = 1
+// var a = 1
+// function fn(a) {
+//   var a = 2
+//   function a() { }
+//   var b = a
+//   console.log(a);
+// }
+// fn(3)
+
 function fn(a) {
-  var a = 2
+  console.log(a);  //[Function: a]
+  var a = 123
+  console.log(a);  //123
   function a() { }
-  var b = a
-  console.log(a);
+  console.log(a);  //123
+  var b = function () { }
+  console.log(b);  //[Function: b]
+  function d() { }
+  var d = a
+  console.log(d);  //123
 }
-fn(3)
+fn(1)
