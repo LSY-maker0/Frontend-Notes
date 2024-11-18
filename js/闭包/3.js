@@ -1,3 +1,4 @@
+
 function foo() {
   function bar() {
     var a = 1
@@ -9,3 +10,4 @@ function foo() {
 }
 const baz = foo()
 baz()
+

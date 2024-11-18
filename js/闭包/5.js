@@ -1,14 +1,10 @@
 function fn() {
   var arr = []
   for (var i = 0; i < 5; i++) {
-
-    function foo(n) {
-      arr.push(function () {
-        console.log(n)
-      })
+    function foo() {
+      console.log(i);
     }
-    foo(i)
-
+    arr.push(foo)
   }
   return arr
 }
