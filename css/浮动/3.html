@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  <style>
+    ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    li {
+      float: left;
+      width: 200px;
+      height: 50px;
+    }
+
+    li:nth-child(1) {
+      background-color: red;
+    }
+
+    li:nth-child(2) {
+      background-color: yellow;
+    }
+
+    li:nth-child(3) {
+      background-color: green;
+    }
+
+    .box {
+      width: 500px;
+      height: 100px;
+      background-color: purple;
+      /* clear: both; */
+    }
+
+    /* .clear {
+      clear: both;
+    } */
+
+    /* ul::before {
+      content: "world";
+      display: block;
+      clear: both;
+    } */
+
+    ul::after {
+      content: "";
+      clear: both;
+      display: block;
+    }
+  </style>
+</head>
+
+<body>
+  <ul>
+    <li>1</li>
+    <li>2</li>
+    <li>3</li>
+    <!-- <div class="clear"></div> -->
+  </ul>
+  <div class="box"></div>
+</body>
+
+</html>
