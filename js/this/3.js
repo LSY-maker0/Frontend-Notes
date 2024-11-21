@@ -1,16 +1,13 @@
 function foo() {
   console.log(this.a);
-
 }
-
 const obj = {
   a: 1,
-  foo: foo
+  fun: foo
 }
-
 const obj2 = {
   a: 2,
-  obj: obj
+  b: obj
 }
 
-obj2.obj.foo()
+obj2.b.fun()
