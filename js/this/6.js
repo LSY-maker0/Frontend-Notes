@@ -10,10 +10,33 @@
 // }
 // foo()
 
+// const word = 'window hello'
+// const obj = {
+//   word: 'obj hello',
+
+//   fn: function () {
+//     setTimeout(() => {
+//       console.log(this.word);
+//     })
+//   }
+// }
+
+// const globalFn = obj.fn
+// globalFn()     //输出  undefined
+
+// const obj2 = {
+//   word: 'obj2 hello',
+//   fn: obj.fn
+// }
+// obj2.fn()   //输出  obj2 hello
+
+
+
+
 
 
 let Foo = () => {
   this.name = '张三'
 }
 
-let foo = new Foo()
+let foo = new Foo()  // 报错：Foo is not a constructor
