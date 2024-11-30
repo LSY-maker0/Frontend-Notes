@@ -23,14 +23,23 @@ function Bus() {
 
 let bus = new Bus();
 
+console.log(bus instanceof Bus);    // bus.__proto__ === Bus.prototype
+console.log(bus instanceof Car);    // bus.__proto__.__proto__ === Car.prototype
+console.log(bus instanceof Object);   // bus.__proto__.__proto__.__proto__ === Object.prototype
 
-// console.log(bus instanceof Object);
+
+
+console.log(bus instanceof Bus);
+// bus.__proto__ === Bus.prototype
+
+console.log(bus instanceof Car);
+// bus.__proto__.__proto__ === Car.prototype
+
+console.log(bus instanceof Object);
 // bus.__proto__.__proto__.__proto__ === Object.prototype
 
 
-// console.log(bus instanceof Car);
-// bus.__proto__.__proto__ === Car.prototype
 
 
-// console.log(bus instanceof Bus);
-// bus.__proto__ === Bus.prototype
+
+
