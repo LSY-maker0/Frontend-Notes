@@ -1,0 +1,132 @@
+* {
+  margin: 0;
+  padding: 0;
+}
+
+a {
+  text-decoration: none;
+  color: #4B5563;
+}
+
+.y-center {
+  display: flex;
+  align-items: center;
+}
+
+.head {
+  height: 64px;
+  box-shadow: 0px 1px 2px 0px rgba(0, 0, 0, 0.1);
+  padding: 0 96px;
+  justify-content: space-between;
+}
+
+@media screen and (max-width: 1000px) {
+  .head {
+    padding: 0 10px;
+  }
+}
+
+.home {
+  min-width: 620px;
+}
+
+.nav {
+  height: 100%;
+}
+
+.logo {
+  width: 32px;
+}
+
+.logo img {
+  width: 32px;
+}
+
+.nav-list ul {
+  list-style: none;
+  display: flex;
+}
+
+.nav-list li {
+  margin-left: 32px;
+  color: #4B5563;
+}
+
+.login-register {
+  font-size: 0;
+}
+
+.login-register button {
+  border: none;
+  padding: 8px 16px;
+  border-radius: 4px;
+  font-size: 16px;
+}
+
+.login-register button:nth-child(1) {
+  background-color: #fff;
+}
+
+.login-register button:nth-child(2) {
+  background-color: #000;
+  color: #fff;
+}
+
+.search {
+  display: flex;
+  justify-content: center;
+  padding: 32px 0;
+}
+
+.search-content {}
+
+.search-box {
+  width: 768px;
+  height: 50px;
+  border: 1px solid #D1D5DB;
+  border-radius: 8px;
+  padding: 0 8px 0 16px;
+  box-sizing: border-box;
+  display: flex;
+}
+
+@media screen and (max-width: 1000px) {
+  .search-box {
+    width: 600px;
+    height: 45px;
+  }
+}
+
+.search-icon {
+  width: 16px;
+  height: 16px;
+  background-image: url(./images/放大镜.png);
+  background-size: cover;
+}
+
+.search-box input {
+  flex: 1px;
+  margin: 0 20px;
+  border: none;
+  outline: none;
+  font-size: 17px;
+}
+
+.search-btn {
+  width: 80px;
+  height: 40px;
+  border: none;
+  background-color: #000;
+  color: #fff;
+}
+
+.hot-search {
+  margin-top: 8px;
+  color: #6B7280;
+  font-size: 14px;
+  font-family: Roboto, Roboto;
+}
+
+.hot-search span {
+  margin-right: 13px;
+}
