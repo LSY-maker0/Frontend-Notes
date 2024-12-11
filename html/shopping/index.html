@@ -6,6 +6,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Document</title>
   <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="https://unpkg.com/swiper@8/swiper-bundle.min.css">
+  <script src="https://unpkg.com/swiper@8/swiper-bundle.min.js"> </script>
 </head>
 
 <body>
@@ -13,7 +15,7 @@
     <div class="head y-center">
       <div class="nav y-center">
         <div class="logo y-center">
-          <img src="./images/logo.webp" alt="">
+          <img src="./images/tao.png" alt="">
         </div>
         <div class="nav-list">
           <ul>
@@ -45,9 +47,105 @@
         </div>
       </div>
     </div>
-    <div class="content"></div>
+    <div class="content">
+      <div class="content-sort">
+        <ul>
+          <li>全部分类</li>
+          <li>服装</li>
+          <li>数码</li>
+          <li>家居</li>
+          <li>美妆</li>
+          <li>食品</li>
+          <li>母婴</li>
+          <li>运动</li>
+        </ul>
+      </div>
+      <div class="content-main">
+        <div class="swiper">
+          <div class="swiper-wrapper">
+            <div class="swiper-slide">
+              <img src="https://pic.616pic.com/bg_w1180/00/12/25/QUD4hcyQN9.jpg" alt="">
+            </div>
+            <div class="swiper-slide">
+              <img src="https://pic53.photophoto.cn/20191120/0021033866394761_b.jpg" alt="">
+            </div>
+            <div class="swiper-slide">
+              <img src="https://pic.616pic.com/bg_w1180/00/03/65/MFxP695cvd.jpg" alt="">
+            </div>
+          </div>
+          <!-- 如果需要分页器 -->
+          <div class="swiper-pagination"></div>
+          <!-- 如果需要滚动条 -->
+          <div class="swiper-scrollbar"></div>
+        </div>
+        <div class="special-goods">
+          <div class="special-goods_title">
+            特色商品推荐
+          </div>
+          <ul class="special-goods_list">
+            <li>
+              <div class="pic">
+                <img src="./images/gift-548290_640.jpg" alt="">
+              </div>
+              <p class="name">高端无nhkh线耳机</p>
+              <span class="price">¥1299</span>
+            </li>
+            <li>
+              <div class="pic">
+                <img src="./images/i-phone-2547677_640.jpg" alt="">
+              </div>
+              <p>高端无线耳机</p>
+              <span class="price">¥1299</span>
+            </li>
+            <li>
+              <div class="pic">
+                <img src="./images/pc-2457169_640.jpg" alt="">
+              </div>
+              <p class="name">高端无nhkh线耳机</p>
+              <span class="price">¥1299</span>
+            </li>
+            <li>
+              <div class="pic">
+                <img src="./images/saint-nicholas-4679234_640.jpg" alt="">
+              </div>
+              <p class="name">高端无nhkh线耳机</p>
+              <span class="price">¥1299</span>
+            </li>
+            <li>
+              <div class="pic">
+                <img src="./images/saint-nicholas-4679234_640.jpg" alt="">
+              </div>
+              <p class="name">高端无nhkh线耳机</p>
+              <span class="price">¥1299</span>
+            </li>
+            <li>
+              <div class="pic">
+                <img src="./images/saint-nicholas-4679234_640.jpg" alt="">
+              </div>
+              <p class="name">高端无nhkh线耳机</p>
+              <span class="price">¥1299</span>
+            </li>
+          </ul>
+        </div>
+        <div class="time-limited">
+
+        </div>
+
+      </div>
+    </div>
     <div class="footer"></div>
   </div>
+
+  <script>
+    var mySwiper = new Swiper('.swiper', {
+      loop: true, // 循环模式选项
+
+      // 如果需要分页器
+      pagination: {
+        el: '.swiper-pagination',
+      },
+    })        
+  </script>
 </body>
 
 </html>
