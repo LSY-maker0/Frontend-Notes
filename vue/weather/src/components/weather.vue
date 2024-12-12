@@ -13,7 +13,7 @@
     <div class="main">
       <div class="weather-info">
         <p class="temp">{{ state.weather.temperature }}℃</p>
-        <div class="info">小雨</div>
+        <div class="info">{{ state.weather.weather }}</div>
         <div class="detail">
           <div class="item">
             <i class="iconfont icon-shuidi"></i>
@@ -96,7 +96,7 @@ const getWeather = (AMap) => {
     var weather = new AMap.Weather();
     //执行实时天气信息查询
     weather.getLive(state.city, function (err, data) {
-      // console.log(err, data);
+      console.log(err, data);
       state.weather = data
       getForecast(AMap)
     });
