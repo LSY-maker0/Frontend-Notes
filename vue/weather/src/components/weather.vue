@@ -5,7 +5,7 @@
         <i class="iconfont icon-dingwei"></i>
         {{ state.city }}
       </div>
-      <div class="city-change">
+      <div @click="toggle" class="city-change">
         <i class="iconfont icon-24gf-city3"></i>
         切换城市
       </div>
@@ -37,13 +37,16 @@
         <div class="future-content">
           <div v-for="(item,i) in state.future" class="forecast">
             <p class="week">周{{ chinese[Number(item.week)-1] }}</p>
-            <i>{{ item.dayWeather }}</i>
+            <i :class="getWeatherIcon(item.dayWeather)"></i>
             <p><span class="left">{{ item.dayTemp }}℃</span>  <span class="right"> / {{ item.nightTemp }}℃</span></p>
           </div>
         </div>
       </div>
     </div>
-
+    
+    <div v-show="state.isVisible" >
+      <input id="newCity" @keydown.enter="handle" type="text" v-model="state.newCity" placeholder="请输入你要查询的城市">
+    </div>
   </div>
 </template>
 
@@ -56,8 +59,27 @@ const chinese=['一','二','三','四','五','六','日']
 const state = reactive({
   city: '北京市',
   weather: {},
-  future: []
+  future: [],
+  newCity: '',
+  isVisible: false
 })
+
+const getWeatherIcon=(weather) => {
+  const weatherIcon = {
+    "多云":'icon-duoyun',
+    "阴":'icon-yin',
+    "晴":'icon-qing',
+    "小雨":'icon-zhongyu',
+    "中雨":'icon-zhongyu',
+    "大雨":'icon-zhongyu',
+    "雷阵雨":'icon-leizhenyu',
+    "雾":'icon-wu',
+    "小雪":'icon-xue',
+    "中雪":'icon-xue',
+    "大雪":'icon-xue'
+  }
+  return `iconfont ${weatherIcon[weather] || 'icon-default'}`
+}
 
 onMounted(() => {
   window._AMapSecurityConfig = {
@@ -72,7 +94,6 @@ onMounted(() => {
       // 获取定位
       getLocalCity(AMap)
     })
-
 })
 
 const getLocalCity = (AMap) => {
@@ -81,8 +102,8 @@ const getLocalCity = (AMap) => {
     citySearch.getLocalCity(function (status, result) {
       if (status === 'complete' && result.info === 'OK') {
         // 查询成功，result即为当前所在城市信息
-        // console.log(result.city);
-        state.city = result.city
+        // console.log(result.city);  // 会打印当前城市
+        state.city = result.city  //将城市改为定位获取到的城市
         getWeather(AMap)
       }
     })
@@ -96,13 +117,12 @@ const getWeather = (AMap) => {
     var weather = new AMap.Weather();
     //执行实时天气信息查询
     weather.getLive(state.city, function (err, data) {
-      console.log(err, data);
+      console.log(err, data);  // 获取天气数据
       state.weather = data
       getForecast(AMap)
     });
   });
 }
-
 
 const getForecast = (AMap) => {
   AMap.plugin("AMap.Weather", function () {
@@ -110,19 +130,35 @@ const getForecast = (AMap) => {
   var weather = new AMap.Weather();
   //执行实时天气信息查询
   weather.getForecast(state.city, function (err, data) {
-    console.log(err, data);
+    // console.log(err, data);
     state.future = data.forecasts // 获取天气预报数据
-    console.log(state.future);
-    
+    // console.log(state.future);
     //err 正确时返回 null
     //data 返回天气预报数据，返回数据见下表
   });
 });
 }
 
+const handle = () => {
+  state.isVisible =!state.isVisible
+  state.city = state.newCity
+  getWeather(AMap)
+}
+
+const toggle = () => {
+  state.isVisible =!state.isVisible
+}
+
 </script>
 
 <style lang="css" scoped>
+#newCity {
+  position: fixed;
+  width: 200px;
+  height: 30px;
+  top:52px;
+  right:0;
+}
 .head {
   height: 53px;
   background-color: #8E6FF7;
@@ -220,7 +256,12 @@ margin: 24px 0 16px 0;
   width: 100%;
   overflow-x: auto;
   display: flex;
-  
+}
+
+.future-content i{
+  font-size: 35px;
+  text-align: center;
+  line-height: 50px;
 }
 
 .forecast{
