@@ -1,6 +1,7 @@
 // 姓名、年龄、工资、部门
-const sqlite3 = require('sqlite3');
+const sqlite3 = require('sqlite3');    // 引入 sqlite3 模块
 
+// 创建数据库并连接
 const connection = new sqlite3.Database('./mydatabase.db', (err) => {
   if (err) {
     console.log('连接失败');
