@@ -1,34 +1,20 @@
 import { createRouter, createWebHistory } from 'vue-router'
-import Login from '../views/Login.vue'
+import login from '../views/login'
 
 const routes = [
   {
-    path: '/login',
-    name: 'Login',
+    path: 'login',
     component: Login
   },
   {
-    path: '/home',
-    name: 'Home',
-    component: () => import('../views/Home.vue'),
-    children: [
-      {
-        path: '',
-        redirect: '/home/user'
-      },
-      {
-        path: '/home/user',
-        name: 'User',
-        component: () => import('../views/User.vue')
-      }
-    ]
+    path: '/Home',
+    component: () => import('../views/home.vue')
   }
 ]
 
-
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
-  routes: routes
+  routes,
 })
 
 export default router

@@ -14,8 +14,8 @@ import {ref} from "vue"
 import {useRouter} from "vue-router"
 // import router from '../router'
 
-const username = ref('')
-const password = ref('')
+const username = ref('admin')
+const password = ref('123')
 const router = useRouter()
 
 const login=()=>{
