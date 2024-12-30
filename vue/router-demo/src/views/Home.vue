@@ -1,10 +1,10 @@
-
 <template>
+
   <div class="home">
     <div class="head">
       <div class="logo">旅梦的后台管理系统</div>
       <div class="user">
-        <span>Welcome, {{route.params.name}}</span>
+        <span>Welcome, {{ route.query.name }}</span>
       </div>
     </div>
     <div class="main">
@@ -39,7 +39,7 @@ console.log(route);
 </script>
 
 <style lang="css" scoped>
-.head{
+.head {
   height: 60px;
   display: flex;
   justify-content: space-between;
@@ -48,26 +48,31 @@ console.log(route);
   background-color: #79388f;
   color: #fff;
 }
-.main{
+
+.main {
   display: flex;
   height: calc(100vh - 60px);
 }
-.menu{
+
+.menu {
   flex: 0 0 200px;
   height: 100%;
   background-color: #9b52b4;
 }
-.menu ul{
+
+.menu ul {
   list-style: none;
   text-align: center;
 }
-.menu ul li a{
+
+.menu ul li a {
   display: block;
   padding: 15px 0;
   color: #fff;
   cursor: pointer;
 }
-.content{
+
+.content {
   flex: 1;
 }
 </style>

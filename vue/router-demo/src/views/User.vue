@@ -1,6 +1,6 @@
 <template>
   <div>
-    用户管理页面
+    用户管理界面
   </div>
 </template>
 
@@ -8,6 +8,4 @@
 
 </script>
 
-<style lang="css" scoped>
-
-</style>
+<style lang="scss" scoped></style>

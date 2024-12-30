@@ -2,28 +2,22 @@
   <div class="login">
     <h2>旅梦的后台管理系统</h2>
     <div class="login-box">
-      <input type="text" v-model="username">
-      <input type="text" v-model="password">
+      <input type="text" name="" id="" v-model="username">
+      <input type="text" name="" id="" v-model="password">
       <button @click="login">登录</button>
     </div>
   </div>
 </template>
 
 <script setup>
-import {ref} from "vue"
-import {useRouter} from "vue-router"
-// import router from '../router'
+import { useRouter } from 'vue-router';
+import { ref } from 'vue'
 
-const username = ref('admin')
-const password = ref('123')
 const router = useRouter()
 
-const login=()=>{
-  if(username.value === 'admin' && password.value === '123'){
-    // 修改 url 地址栏为 /home
-    router.push({path: '/home', query: {name: username.value}})
-    // router.push({name: 'Home', params: {name: username.value}})
-  }
+const username = ref('')
+const login = () => {
+  router.push({ path: '/home', query: { name: username.value } })
 }
 </script>
 
@@ -32,9 +26,8 @@ const login=()=>{
   width: 400px;
   border: 1px solid #000;
   position: absolute;
-  left: 50%;
-  top: 50%;
-  transform: translate(-50%, -50%);
+  left: 10%;
+  top: 10%;
 }
 
 .login-box {

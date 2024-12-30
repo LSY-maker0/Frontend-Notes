@@ -1,20 +1,30 @@
-import { createRouter, createWebHistory } from 'vue-router'
-import login from '../views/login'
+import { createRouter, createWebHistory } from "vue-router";
+import Login from "../views/Login.vue";
 
 const routes = [
   {
-    path: 'login',
+    path: "/login",
     component: Login
   },
   {
-    path: '/Home',
-    component: () => import('../views/home.vue')
+    path: "/home",
+    component: () => import("../views/Home.vue"),
+    children: [{
+      path: "/home/user",
+      component: () => import("../views/User.vue")
+    },
+      // {
+      //   path: "",
+      //   redirect: "/home/user"  // 重定向 当页面来到home是默认选中的子路由
+      // }
+    ]
   }
 ]
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
-  routes,
+  routes: routes
 })
 
 export default router
+

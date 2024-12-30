@@ -1,11 +1,10 @@
 <template>
   <div>
-    <router-view></router-view>
+    <router-view />
   </div>
 </template>
 
 <script setup>
-import
 </script>
 
 <style lang="css" scoped></style>
