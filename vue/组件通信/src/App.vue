@@ -1,7 +1,7 @@
 <template>
   <nav>
-    <router-link to="/">首页</router-link> |
-    <router-link to="/about">关于</router-link>
+    <router-link to="/">父子通信</router-link> |
+    <router-link to="/about">子父通信</router-link>
   </nav>
   <router-view></router-view>
 </template>
@@ -21,4 +21,4 @@ nav a {
 nav a.router-link-exact-active {
   color: #42b983;
 }
-</style> 
+</style>

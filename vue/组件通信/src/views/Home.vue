@@ -1,8 +1,9 @@
 <template>
   <div class="home">
-    <h1>首页</h1>
+    <parent></parent>
   </div>
 </template>
 
 <script setup>
-</script> 
+import parent from '../components/demo1/parent.vue'
+</script>

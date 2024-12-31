@@ -5,11 +5,11 @@
     </div>
 
     <div class="tab">
-      <span class="active">登录</span>
-      <span>注册</span>
+      <span @click="login" :class="{ active: flag }">登录</span>
+      <span @click="resgister" :class="{ active: !flag }">注册</span>
     </div>
 
-    <div class="login">
+    <div v-if="flag" class="login">
       <van-form @submit="onSubmit">
         <van-cell-group inset>
           <van-field v-model="username" name="username" label="用户名" placeholder="用户名"
@@ -25,7 +25,7 @@
       </van-form>
     </div>
 
-    <div class="register">
+    <div v-else class="register">
       <van-form @submit="onSubmit">
         <van-cell-group inset>
           <van-field v-model="username" name="username" label="用户名" placeholder="用户名"
@@ -33,7 +33,11 @@
           <van-field v-model="password" type="password" name="password" label="密码" placeholder="密码"
             :rules="[{ required: true, message: '请填写密码' }]" />
           <van-field v-model="verifyCode" name="verifyCode" label="验证码" placeholder="验证码"
-            :rules="[{ required: true, message: '请填写验证码' }]" />
+            :rules="[{ required: true, message: '请填写验证码' }]">
+            <template #button>
+              <verifyImg ref="verifyImgRef"></verifyImg>
+            </template>
+          </van-field>
         </van-cell-group>
         <div style="margin: 16px;">
           <van-button round block type="primary" native-type="submit">
@@ -47,11 +51,27 @@
 
 <script setup>
 import { ref } from "vue";
+import verifyImg from "@/components/verifyCode.vue";
+
 const username = ref('');
 const password = ref('');
 const verifyCode = ref('');
+const verifyCodeImg = ref('')
+const verifyImgRef = ref('');
+
+const flag = ref(true); // true: 登录，false: 注册
 const onSubmit = (values) => {
   console.log('submit', values);
+  console.log(verifyImgRef.value.verifyCode);
+  // 发注册的接口请求
+};
+
+const login = () => {
+  flag.value = true;
+};
+
+const resgister = () => {
+  flag.value = false;
 };
 </script>
 
@@ -76,6 +96,7 @@ const onSubmit = (values) => {
 
     &.active {
       border-bottom: 3px solid rgb(54, 169, 58);
+      font-size: 0.55rem;
     }
   }
 }
