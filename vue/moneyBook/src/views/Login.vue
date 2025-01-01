@@ -10,7 +10,7 @@
     </div>
 
     <div v-if="flag" class="login">
-      <van-form @submit="onSubmit">
+      <van-form @submit="onLogin">
         <van-cell-group inset>
           <van-field v-model="username" name="username" label="用户名" placeholder="用户名"
             :rules="[{ required: true, message: '请填写用户名' }]" />
@@ -26,7 +26,7 @@
     </div>
 
     <div v-else class="register">
-      <van-form @submit="onSubmit">
+      <van-form @submit="onRegister">
         <van-cell-group inset>
           <van-field v-model="username" name="username" label="用户名" placeholder="用户名"
             :rules="[{ required: true, message: '请填写用户名' }]" />
@@ -56,14 +56,17 @@ import verifyImg from "@/components/verifyCode.vue";
 const username = ref('');
 const password = ref('');
 const verifyCode = ref('');
-const verifyCodeImg = ref('')
 const verifyImgRef = ref('');
 
 const flag = ref(true); // true: 登录，false: 注册
-const onSubmit = (values) => {
+const onRegister = (values) => {
   console.log('submit', values);
-  console.log(verifyImgRef.value.verifyCode);
+  console.log(verifyImgRef.value.verifyCode);  // 拿到生成的验证码
   // 发注册的接口请求
+  if (verifyCode ===verifyImgRef.value.verifyCode) {
+    // 将账号密码发送给后端
+    
+  }
 };
 
 const login = () => {

@@ -33,6 +33,7 @@ onMounted(() => {
 
 // 生成验证码
 const canvasRef = ref(null)
+
 const createImgCode = () => {
   // 获取画布
   const ctx = canvasRef.value.getContext('2d')
@@ -99,9 +100,9 @@ const changeImgCode = () => {
 
 
 // 暴露给父组件
-const verifyCode = toRef(state, "imgCode")
-defineExpose({
-  verifyCode: verifyCode,
+const verifyCode = toRef(state, 'imgCode')
+defineExpose({   // 抛出
+  verifyCode: verifyCode
 })
 </script>
 
