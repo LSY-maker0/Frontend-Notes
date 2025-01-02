@@ -1,8 +1,9 @@
 <template>
   <div class="about">
-    <h1>，，，</h1>
+    <parent></parent>
   </div>
 </template>
 
 <script setup>
+import parent from '../components/demo2/parent.vue'
 </script>
