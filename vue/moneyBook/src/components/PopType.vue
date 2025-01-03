@@ -2,52 +2,56 @@
   <van-popup v-model:show="show" position="bottom" round closeable>
     <div class="pop">
       <div class="content">
-        <div @click="chooseType('id:all')" class="all active">全部类型</div>
+        <div class="all" :class="{ 'active': id === 'all' }" @click="chooseType({ id: 'all' })">全部类型</div>
+
         <div class="list">
           <div class="title">支出</div>
           <div class="exponse-wrap item">
-            <p @click="chooseType(item)" v-for="item in expense" :key="item.id">{{ item.name }}</p>
+            <p v-for="item in expense" :class="{ 'active': id === item.id }" :key="item.id" @click="chooseType(item)">
+              {{ item.name }}</p>
           </div>
         </div>
+
         <div class="list">
           <div class="title">收入</div>
-          <div class="exponse-wrap item">
-            <p @click="chooseType(item)" v-for="item in income" :key="item.id">{{ item.name }}</p>
+          <div class="income-wrap item">
+            <p v-for="item in income" :class="{ 'active': id === item.id }" :key="item.id" @click="chooseType(item)">
+              {{ item.name }}</p>
           </div>
         </div>
+
       </div>
     </div>
   </van-popup>
 </template>
 
 <script setup>
-import { ref, onMounted } from 'vue'
-import axios from '@/api/index.js'
+import { onMounted, ref } from 'vue';
+import axios from '@/api/index.js';
 
-const show = ref(false)
-const expense = ref([])
-const income = ref([])
+const show = ref(false);
+const expense = ref([]);
+const income = ref([]);
 
 // 获取所有的类型
 onMounted(async () => {
   const res = await axios.get('/api/type/list')
-  console.log(res);
-  expense.value = res.data.list.filter(item => {
-    return item.type === '1'
-  })
-  income.value = res.data.list.filter(item => {
-    return item.type === '2'
-  })
+  console.log(res.data.list);
+  expense.value = res.data.list.filter(item => item.type === '1');
+  income.value = res.data.list.filter(item => item.type === '2');
 })
 
+const id = ref('all');
+const emits = defineEmits(['handleType']);  // 定义一个事件
 const chooseType = (item) => {
-  console.log(item);
   // 点谁谁就要加 active 类名
-
-
   // 父组件展示这个 item.name
-  // 关闭弹窗
+  // 关闭弹框
+  id.value = item.id;
+  show.value = false;
+  emits('handleType', item);
 }
+
 
 defineExpose({
   show
@@ -92,12 +96,11 @@ defineExpose({
         }
       }
     }
-
   }
 }
 
 .active {
   background-color: rgb(54, 169, 98) !important;
-  color: #fff;
+  color: #fff !important;
 }
 </style>
