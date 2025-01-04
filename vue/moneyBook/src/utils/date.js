@@ -4,4 +4,6 @@ function formateData(data) {
   return [year, month]
 }
 
+
+
 export default formateData

@@ -1,7 +1,7 @@
 import { createApp } from 'vue'
 import './style.css'
 import App from './App.vue'
-import { Button, Form, Field, CellGroup, Tabbar, TabbarItem, Icon, Popup, DatePicker, PullRefresh, List, Cell } from 'vant';
+import { Button, Form, Field, CellGroup, Tabbar, TabbarItem, Icon, Popup, DatePicker, PullRefresh, List, Cell, ConfigProvider } from 'vant';
 import 'vant/lib/index.css';
 import 'lib-flexible/flexible.js'
 import router from '@/router';
@@ -21,6 +21,7 @@ app.use(DatePicker)
 app.use(PullRefresh)
 app.use(List)
 app.use(Cell)
+app.use(ConfigProvider)
 
 
 app.mount('#app')

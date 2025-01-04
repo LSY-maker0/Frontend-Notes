@@ -36,7 +36,7 @@ const income = ref([]);
 // 获取所有的类型
 onMounted(async () => {
   const res = await axios.get('/api/type/list')
-  console.log(res.data.list);
+  // console.log(res.data.list);
   expense.value = res.data.list.filter(item => item.type === '1');
   income.value = res.data.list.filter(item => item.type === '2');
 })

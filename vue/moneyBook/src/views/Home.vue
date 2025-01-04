@@ -15,9 +15,9 @@
       </div>
     </div>
     <div class="content">
-      <van-pull-refresh v-model="refreshLoading" @refresh="onRefresh">
+      <van-pull-refresh v-model="refreshLoading" success-text="刷新成功" @refresh="onRefresh">
         <van-list v-model:loading="loadingMore" finished-text="没有更多了" @load="onLoad">
-          <CardItem class="card-item" v-for="item in 4" />
+          <CardItem class="card-item" v-for="item in bill.list" :msg="item" />
         </van-list>
 
       </van-pull-refresh>
@@ -51,6 +51,8 @@ const currentTime = ref(formateDate(new Date()));
 const refreshLoading = ref(false);
 // 上拉加载更多展示
 const loadingMore = ref(false);
+// 存储请求回来的数据，每天的账单
+let bill = ref({})
 
 // list 列表加载时
 const onLoad = () => {
@@ -62,14 +64,19 @@ const getBillList = async () => {
   const { data } = await axios.get(`/api/bill/list?date=${currentTime.value.join('-')}&type_id=${currentType.value.id || 'all'}&page=1&size=5`)
   console.log(data);
   // 正确的渲染页面
+  bill.value = data
+  console.log(bill.value);
   // 实现下拉刷新
   // 实现上拉加载更多
   // 收入和支出在页面上的颜色不同
 }
 
-const onRefresh = () => {
+const onRefresh = async () => {
   refreshLoading.value = true;  // 加载中
 
+  // 重新获取数据
+  onLoad()
+  // 假设数据加载完成后，停止下拉刷新的加载状态
   setTimeout(() => {
     refreshLoading.value = false;
   }, 1000);
@@ -90,7 +97,7 @@ const changeTime = () => {
 }
 
 const selectType = (type) => {
-  console.log(type);
+  // console.log(type);
   currentType.value = type;
 }
 
