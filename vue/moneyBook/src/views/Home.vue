@@ -10,35 +10,39 @@
           {{ currentTime[0] }}年{{ currentTime[1] }}月
           <van-icon class="arrow" name="play" />
         </span>
-        <span class="expense">总支出¥1000</span>
-        <span class="income">总收入¥100000</span>
+        <span class="expense">总支出¥{{ bill.totalExpense }}</span>
+        <span class="income">总收入¥{{ bill.totalIncome }}</span>
       </div>
     </div>
     <div class="content">
-      <van-pull-refresh v-model="refreshLoading" success-text="刷新成功" @refresh="onRefresh">
-        <van-list v-model:loading="loadingMore" finished-text="没有更多了" @load="onLoad">
-          <CardItem class="card-item" v-for="item in bill.list" :msg="item" />
+      <van-pull-refresh class="refresh" v-model="refreshLoading" @refresh="onRefresh">
+        <van-list class="list" v-model:loading="loadingMore" :finished="finished" finished-text="没有更多了" @load="onLoad"
+          offset="0">
+          <CardItem class="card-item" v-for="(item, index) in bill.list" :key="index" :billItem="item" />
         </van-list>
 
       </van-pull-refresh>
     </div>
     <div class="save">
-      <van-icon name="records-o" size="20"></van-icon>
+      <van-icon name="records-o" size="20" />
       <span>记一笔</span>
     </div>
   </div>
 
   <PopType ref="popTypeRef" @handleType="selectType" />
   <PopTime ref="popTimeRef" @handleTime="selectTime" />
+  <popAdd></popAdd>
 </template>
 
 <script setup>
 import PopType from '../components/PopType.vue';
 import PopTime from '../components/PopTime.vue';
+import popAdd from '../components/PopAdd.vue';
 import formateDate from '@/utils/date.js'
 import CardItem from '../components/CardItem.vue';
-import { ref } from 'vue';
+import { reactive, ref } from 'vue';
 import axios from '@/api'
+
 // 选择类型
 const currentType = ref({});
 // 类型弹出框
@@ -51,54 +55,73 @@ const currentTime = ref(formateDate(new Date()));
 const refreshLoading = ref(false);
 // 上拉加载更多展示
 const loadingMore = ref(false);
-// 存储请求回来的数据，每天的账单
-let bill = ref({})
+// 账单列表
+const bill = reactive({
+  list: [],
+  totalExpense: 0,
+  totalIncome: 0,
+  totalPage: 0
+})
+// 列表数据是否加载完毕
+const finished = ref(false);
+const page = ref(1);
+
 
 // list 列表加载时
-const onLoad = () => {
-  getBillList()
+const onLoad = async () => {
+  await getBillList()
+  // console.log('onLoad', page.value, bill.totalPage);
+  if (page.value > bill.totalPage) { // 已经拿完了所有数据
+    finished.value = true;
+  }
+  loadingMore.value = false;
 }
 
 // 请求账单数据
 const getBillList = async () => {
-  const { data } = await axios.get(`/api/bill/list?date=${currentTime.value.join('-')}&type_id=${currentType.value.id || 'all'}&page=1&size=5`)
+  // await xxx  当 xxx 执行完毕后await 会修改 async 的状态
+  const { data } = await axios.get(`/api/bill/list?date=${currentTime.value.join('-')}&type_id=${currentType.value.id || 'all'}&page=${page.value}&size=5`)
   console.log(data);
+  // bill.value = data;
+  // bill.list = data.list;
+  bill.list = [...bill.list, ...data.list];
+  bill.totalExpense = data.totalExpense;
+  bill.totalIncome = data.totalIncome;
+  bill.totalPage = data.totalPage;
+  page.value++
   // 正确的渲染页面
-  bill.value = data
-  console.log(bill.value);
   // 实现下拉刷新
   // 实现上拉加载更多
   // 收入和支出在页面上的颜色不同
 }
 
-const onRefresh = async () => {
-  refreshLoading.value = true;  // 加载中
 
-  // 重新获取数据
-  onLoad()
-  // 假设数据加载完成后，停止下拉刷新的加载状态
-  setTimeout(() => {
+const onRefresh = () => {
+  refreshLoading.value = true;
+  getBillList().then(() => {
     refreshLoading.value = false;
-  }, 1000);
+  })
   // 请求当前页面的数据
-
 }
 
-
-
-
-const selectTime = (time) => {
+const selectTime = async (time) => {
   currentTime.value = time;
+  page.value = 1;
+  bill.list = []
+  await getBillList()
+  finished.value = false;
 }
 
 const changeTime = () => {
-  console.log('changeTime');
   popTimeRef.value.show = true;
 }
 
-const selectType = (type) => {
-  // console.log(type);
+const selectType = async (type) => {
   currentType.value = type;
+  page.value = 1;
+  bill.list = []
+  await getBillList()
+  finished.value = false;
 }
 
 const changType = () => {
@@ -153,18 +176,25 @@ const changType = () => {
 
   .content {
     height: calc(100vh - 170px);
-    overflow-y: scroll;
     padding: 10px;
     background-color: rgb(232, 232, 232);
+    overflow-y: scroll;
 
+    // .refresh{
+    //   height: 100%;
+    //   .list{
+    //     height: 100%;
+    //     overflow: auto;
+    //   }
+    // }
     .card-item {
       margin-top: 10px;
       border-radius: 10px;
       overflow: hidden;
+    }
 
-      &:first-child {
-        margin-top: 0;
-      }
+    .card-item:first-child {
+      margin-top: 0;
     }
   }
 
@@ -174,8 +204,8 @@ const changType = () => {
     height: 40px;
     bottom: 80px;
     right: 20px;
-    background-color: #fff;
     border-radius: 100px;
+    background-color: #fff;
     box-shadow: 0 0 10px rgba(0, 0, 0, .5);
     color: #37a762;
     display: flex;
