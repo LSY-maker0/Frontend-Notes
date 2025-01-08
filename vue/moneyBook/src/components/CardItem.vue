@@ -21,7 +21,7 @@
 </template>
 
 <script setup>
-import { ref, defineProps, computed } from 'vue'
+import { computed } from 'vue'
 import { formateHour } from '@/utils/date.js'
 
 const props = defineProps({

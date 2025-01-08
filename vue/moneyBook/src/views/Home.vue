@@ -81,7 +81,7 @@ const onLoad = async () => {
 const getBillList = async () => {
   // await xxx  当 xxx 执行完毕后await 会修改 async 的状态
   const { data } = await axios.get(`/api/bill/list?date=${currentTime.value.join('-')}&type_id=${currentType.value.id || 'all'}&page=${page.value}&size=5`)
-  console.log(data);
+  // console.log(data);
   // bill.value = data;
   // bill.list = data.list;
   bill.list = [...bill.list, ...data.list];

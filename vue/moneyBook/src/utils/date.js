@@ -1,7 +1,8 @@
 function formateData(data) {
   let year = data.getFullYear()
   let month = (data.getMonth() + 1) < 10 ? '0' + (data.getMonth() + 1) : data.getMonth() + 1
-  return [year, month]
+  let day = data.getDate() < 10 ? '0' + data.getDate() : data.getDate()
+  return [year, month, day]
 }
 
 export default formateData
