@@ -23,7 +23,7 @@
 
       </van-pull-refresh>
     </div>
-    <div class="save">
+    <div class="save" @click="() => { popAddRef.show = true }">
       <van-icon name="records-o" size="20" />
       <span>记一笔</span>
     </div>
@@ -31,7 +31,7 @@
 
   <PopType ref="popTypeRef" @handleType="selectType" />
   <PopTime ref="popTimeRef" @handleTime="selectTime" />
-  <popAdd></popAdd>
+  <popAdd @refresh="onRefresh" ref="popAddRef"></popAdd>
 </template>
 
 <script setup>
@@ -42,6 +42,7 @@ import formateDate from '@/utils/date.js'
 import CardItem from '../components/CardItem.vue';
 import { reactive, ref } from 'vue';
 import axios from '@/api'
+// import { refresh } from 'less';
 
 // 选择类型
 const currentType = ref({});
@@ -49,8 +50,10 @@ const currentType = ref({});
 const popTypeRef = ref(null);
 // 时间弹出框
 const popTimeRef = ref(null);
+// 新增弹出框
+const popAddRef = ref(null)
 // 选择时间
-const currentTime = ref(formateDate(new Date()));
+const currentTime = ref(formateDate(new Date()).slice(0, -1));
 // 控制下拉刷新展示
 const refreshLoading = ref(false);
 // 上拉加载更多展示
@@ -66,7 +69,6 @@ const bill = reactive({
 const finished = ref(false);
 const page = ref(1);
 
-
 // list 列表加载时
 const onLoad = async () => {
   await getBillList()
@@ -76,6 +78,7 @@ const onLoad = async () => {
   }
   loadingMore.value = false;
 }
+
 
 // 请求账单数据
 const getBillList = async () => {
@@ -95,8 +98,9 @@ const getBillList = async () => {
   // 收入和支出在页面上的颜色不同
 }
 
-
 const onRefresh = () => {
+  page.value = 1;
+  bill.list = [];
   refreshLoading.value = true;
   getBillList().then(() => {
     refreshLoading.value = false;
@@ -115,6 +119,7 @@ const selectTime = async (time) => {
 const changeTime = () => {
   popTimeRef.value.show = true;
 }
+
 
 const selectType = async (type) => {
   currentType.value = type;

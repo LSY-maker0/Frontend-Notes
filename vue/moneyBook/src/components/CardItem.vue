@@ -9,7 +9,7 @@
     </div>
     <van-cell v-for="item in billItem.bills" :key="item.id" :title="item.type_name"
       :value="`${item.pay_type === 1 ? '-' : '+'}${item.amount}`" :label="`${formateHour(+item.date)} ${item.remark}`"
-      :value-class="`${item.pay_type === 1 ? 'expense' : 'cart-income'}`">
+      :value-class="`${item.pay_type === 1 ? 'expense' : 'cart-income'}`" @click="goDetail(item)">
       <template #icon>
         <div class="icon" :class="{ 'income': item.pay_type === 2 }">
           <i class="iconfont icon-shouye"></i>
@@ -23,6 +23,7 @@
 <script setup>
 import { computed } from 'vue'
 import { formateHour } from '@/utils/date.js'
+import { useRouter } from 'vue-router'
 
 const props = defineProps({
   billItem: {
@@ -50,6 +51,19 @@ const income = computed(() => {
   })
   return res.toFixed(2)
 })
+
+
+const router = useRouter()
+const goDetail = (item) => {
+  console.log(item)
+  // 跳转到账单详情页
+  router.push({
+    path: 'detail',
+    query: {
+      id: item.id
+    }
+  })
+}
 
 
 </script>

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+
+<body>
+  <h1>localStorage</h1>
+  <button id="save">save</button>
+  <button id="get">get</button>
+  <button id="remove">remove</button>
+  <button id="clear">clear</button>
+
+
+  <script>
+    let btn = document.getElementById("save");
+    let btn2 = document.getElementById("get");
+    let btn3 = document.getElementById("remove");
+    let btn4 = document.getElementById("clear");
+
+
+    btn.onclick = function () {
+      const obj = {
+        name: 'zs',
+        age: 18,
+      }
+
+      try {
+        sessionStorage.setItem('user', JSON.stringify(obj));
+      } catch (error) {
+        if (error instanceof DOMException && error.name === 'QuoteExceedeError')
+          console.error('超出了sessionStorage的容量限制');
+        // 清除所有的sessionStorage || 清除最早的sessionStorage
+      }
+      console.log(error);
+
+    }
+
+    btn2.onclick = () => {
+      const user = sessionStorage.getItem('user')
+      console.log(JSON.parse(user));
+    }
+
+    btn3.onclick = () => {
+      sessionStorage.removeItem('user');
+    }
+
+    btn4.onclick = () => {
+      sessionStorage.clear();
+    }
+  </script>
+</body>
+
+</html>

@@ -26,7 +26,7 @@ axios.interceptors.response.use(res => {
       router.push('/login')
     }
 
-    return Promise.reject(res.data)
+    // return Promise.reject(res.data)
   }
 
   return res.data

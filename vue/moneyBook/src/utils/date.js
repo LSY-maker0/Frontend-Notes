@@ -14,3 +14,13 @@ export function formateHour(date) {
   return `${hour}:${minutes}`
 }
 
+export function formateHourMinutes(timestamp) {
+  const date = new Date(Number(timestamp));
+  const year = date.getFullYear();
+  const month = date.getMonth() + 1;
+  const day = date.getDate();
+  const hours = date.getHours() < 10 ? '0' + date.getHours() : date.getHours();
+  const minutes = date.getMinutes() < 10 ? '0' + date.getMinutes() : date.getMinutes();
+  return `${year}年${month}月${day}日 ${hours}:${minutes}`;
+}
+

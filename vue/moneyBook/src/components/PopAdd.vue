@@ -13,7 +13,7 @@
       </div>
       <div class="money">
         <span class="icon">¥</span>
-        <span class="amount">100</span>
+        <span class="amount">{{ state.amount }}</span>
       </div>
       <div class="type-wrap">
         <div class="expense grid" v-if="state.payType === 'expense'">
@@ -24,18 +24,18 @@
           </div>
         </div>
         <div class="income grid" v-else>
-          <div class="item" v-for="item in state.income" :key="item.id">
-            <i class="iconfont" :class="icons[item.name]"></i>
+          <div class="item" v-for="item in state.income" :key="item.id" @click="selectType(item)">
+            <i class="iconfont" :class="[icons[item.name], state.currentType.id === item.id ? 'is-active' : '']"></i>
             <p>{{ item.name }}</p>
           </div>
         </div>
       </div>
-      <div class=" remark">
-        <input type="text" placeholder="添加备注" />
+      <div class="remark">
+        <input type="text" placeholder="添加备注" v-model="state.remark" />
       </div>
       <div class="keyboard">
         <van-number-keyboard show theme="custom" extra-key="." close-button-text="确定" @input="onInput"
-          @delete="onDelete" />
+          @delete="onDelete" @close="addBill" />
       </div>
     </div>
   </van-popup>
@@ -48,20 +48,41 @@
 </template>
 
 <script setup>
-import { ref, onMounted, reactive } from 'vue';
+import { ref, onMounted, reactive, watch } from 'vue';
 import axios from '@/api/index.js'
 import icons from '@/utils/icons.js'
 import formateData from '../utils/date.js';
+import { showToast } from 'vant';
 
-const show = ref(true);
+
+// html 里面可以直接用billDetail 但是在 js 里面只能 props.billDetail
+const props = defineProps({
+  billDetail: {
+    type: Object,
+    default: () => ({})
+  }
+})
+
+watch(() => props.billDetail.pay_type, (newVal) => {
+  if (newVal === 2) {
+    state.payType = 'income'
+  } else {
+    state.payType = 'expense'
+  }
+})
+
+
+const show = ref(false);
 const showTime = ref(false)
 const state = reactive({
   expense: [],
   income: [],
-  payType: 'expense',
+  payType: 'expense',  // 支出还是收入
   currentDate: formateData(new Date()),
-  date: formateData(new Date()),
-  currentType: {}
+  date: formateData(new Date()),  // 确定的日期
+  currentType: {},
+  remark: '',
+  amount: ''
 })
 
 onMounted(async () => {
@@ -69,6 +90,7 @@ onMounted(async () => {
   console.log(res);
   state.expense = res.data.list.filter(item => item.type == '1')
   state.income = res.data.list.filter(item => item.type == '2')
+  state.currentType = state.expense[0]
 })
 
 const changeType = (type) => {
@@ -76,7 +98,7 @@ const changeType = (type) => {
 }
 
 const selectTime = () => {
-  console.log(state.currentDate);
+  // console.log(state.currentDate);
   state.date = state.currentDate
   showTime.value = false;
 }
@@ -85,8 +107,48 @@ const selectType = (item) => {
   // console.log(item);
   state.currentType = item
   console.log(state.currentType);
-
 }
+
+const onInput = (val) => {
+  if (val === '.' && state.amount.includes('.')) return;
+  if (state.amount.includes('.') && state.amount.split('.')[1].length >= 2) return
+  state.amount += val
+}
+
+const onDelete = () => {
+  state.amount = state.amount.slice(0, -1)
+}
+
+const emit = defineEmits(['refresh'])
+const addBill = async () => {
+  if (Number.isNaN(Number(state.amount)) || state.amount === '') {
+    showToast('请输入正确的金额');
+    return
+  }
+  const params = {
+    amount: state.amount,
+    date: new Date(state.date.join('-')).getTime(),
+    pay_type: state.payType === 'expense' ? 1 : 2,
+    remark: state.remark,
+    type_id: state.currentType.id,
+    type_name: state.currentType.name,
+  }
+  const res = await axios.post('/api/bill/add', params)  // 朝后端发请求
+  show.value = false
+  // 促使父组件重新请求数据
+  emit('refresh')
+
+  // 清空数据
+  state.amount = ''
+  state.remark = ''
+  state.currentType = state.expense[0]
+  state.date = formateData(new Date())
+  state.payType = 'expense'
+  console.log(res);
+}
+defineExpose({
+  show
+})
 </script>
 
 <style lang="less" scoped>
