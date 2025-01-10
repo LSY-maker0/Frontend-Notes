@@ -1,22 +1,32 @@
 <template>
   <van-popup v-model:show="show" position="bottom" round>
-    <van-date-picker v-model="currentDate" title="选择日期" :min-date="minDate" :max-date="maxDate"
-      :columns-type="columnsType" @cancel="() => show = false" @confirm="selectDate" />
+    <van-date-picker
+      v-model="currentDate"
+      title="选择年月"
+      :min-date="minDate"
+      :max-date="maxDate"
+      @cancel="() => show = false"
+      :columns-type="columnsType"
+      @confirm="selectTime"
+    />
   </van-popup>
 </template>
 
 <script setup>
-import { ref } from "vue"
-const show = ref(false)
+import { ref } from 'vue';
+
+const show = ref(false);
 const columnsType = ['year', 'month'];
-const minDate = new Date(2020, 0, 1)
-const maxDate = new Date(2025, 5, 1)
+const minDate = new Date(2020, 0)
+const maxDate = new Date()
 const currentDate = ref([new Date()])
 
-const emits = defineEmits(['selectDate'])
-const selectDate = () => {
-  emits('selectDate', currentDate.value); // 触发 selectDate 事件，并将 currentDate 作为参数
-  show.value = false; // 关闭弹窗
+const emits = defineEmits(['handleTime'])
+const selectTime = ({selectedValues, selectedOptions, selectedIndexes}) => {
+  // console.log(currentDate.value);
+  // console.log(selectedValues);
+  emits('handleTime', selectedValues);
+  show.value = false;
 }
 
 defineExpose({
@@ -24,4 +34,6 @@ defineExpose({
 })
 </script>
 
-<style lang="less" scoped></style>
+<style lang="less" scoped>
+
+</style>

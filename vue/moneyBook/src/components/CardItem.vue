@@ -1,17 +1,23 @@
 <template>
   <van-cell-group>
     <div class="head">
-      <div class="date">{{ billItem.date.split('-')[1] }}月{{ billItem.date.split('-')[2] }}日</div>
+      <div class="date">{{billItem.date.split('-')[1]}}月{{billItem.date.split('-')[2]}}日</div>
       <div class="money">
-        <span><i>出</i>{{ expense }}</span>
-        <span><i>入</i>{{ income }}</span>
+        <span><i>出</i>{{expense}}</span>
+        <span><i>入</i>{{income}}</span>
       </div>
     </div>
-    <van-cell v-for="item in billItem.bills" :key="item.id" :title="item.type_name"
-      :value="`${item.pay_type === 1 ? '-' : '+'}${item.amount}`" :label="`${formateHour(+item.date)} ${item.remark}`"
-      :value-class="`${item.pay_type === 1 ? 'expense' : 'cart-income'}`" @click="goDetail(item)">
+    <van-cell 
+      v-for="item in billItem.bills" 
+      :key="item.id" 
+      :title="item.type_name" 
+      :value="`${item.pay_type === 1 ? '-' : '+'}${item.amount}`" 
+      :label="`${formateHour(+item.date)} ${item.remark}`"
+      :value-class="`${item.pay_type === 1? 'expense' : 'cart-income'}`"
+      @click="goDetail(item)"
+    >
       <template #icon>
-        <div class="icon" :class="{ 'income': item.pay_type === 2 }">
+        <div class="icon" :class="{'income': item.pay_type === 2}">
           <i class="iconfont icon-shouye"></i>
         </div>
       </template>
@@ -21,7 +27,7 @@
 </template>
 
 <script setup>
-import { computed } from 'vue'
+import { ref, defineProps, computed } from 'vue'
 import { formateHour } from '@/utils/date.js'
 import { useRouter } from 'vue-router'
 
@@ -52,42 +58,31 @@ const income = computed(() => {
   return res.toFixed(2)
 })
 
-
 const router = useRouter()
 const goDetail = (item) => {
-  console.log(item)
-  // 跳转到账单详情页
-  router.push({
-    path: 'detail',
-    query: {
-      id: item.id
-    }
-  })
+  // console.log(item);
+  router.push({path: '/detail', query: {id: item.id}})
 }
 
 
 </script>
 
 <style lang="less" scoped>
-.head {
+.head{
   height: 60px;
   display: flex;
   justify-content: space-between;
   padding: 0 15px;
   align-items: center;
   background-color: #f9f9f9;
-
-  .date {
+  .date{
     font-size: 16px;
   }
-
-  .money {
+ .money{
     font-size: 14px;
-
-    span {
+    span{
       margin-left: 15px;
-
-      i {
+      i{
         display: inline-block;
         margin-right: 5px;
         font-weight: 200;
@@ -100,8 +95,7 @@ const goDetail = (item) => {
     }
   }
 }
-
-.icon {
+.icon{
   width: 30px;
   height: 30px;
   background-color: #37a762;
@@ -111,18 +105,15 @@ const goDetail = (item) => {
   display: flex;
   justify-content: center;
   align-items: center;
-
-  .iconfont {
+  .iconfont{
     color: #fff;
   }
-
-  &.income {
+  &.income{
     background-color: #f2b63b;
   }
 }
-
-:deep(.cart-income) {
-  color: #f2b63b !important;
+:deep(.cart-income){
+  color: #f2b63b!important;
 }
 </style>
 <!-- <style>

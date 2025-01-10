@@ -2,21 +2,19 @@
   <van-popup v-model:show="show" position="bottom" round closeable>
     <div class="pop">
       <div class="content">
-        <div class="all" :class="{ 'active': id === 'all' }" @click="chooseType({ id: 'all' })">全部类型</div>
+        <div class="all" :class="{'active': id === 'all'}" @click="chooseType({id: 'all'})">全部类型</div>
 
         <div class="list">
           <div class="title">支出</div>
           <div class="exponse-wrap item">
-            <p v-for="item in expense" :class="{ 'active': id === item.id }" :key="item.id" @click="chooseType(item)">
-              {{ item.name }}</p>
+            <p v-for="item in expense" :class="{'active': id === item.id}" :key="item.id" @click="chooseType(item)">{{item.name}}</p>
           </div>
         </div>
 
         <div class="list">
           <div class="title">收入</div>
           <div class="income-wrap item">
-            <p v-for="item in income" :class="{ 'active': id === item.id }" :key="item.id" @click="chooseType(item)">
-              {{ item.name }}</p>
+            <p v-for="item in income" :class="{'active': id === item.id}" :key="item.id" @click="chooseType(item)">{{item.name}}</p>
           </div>
         </div>
 
@@ -34,7 +32,7 @@ const expense = ref([]);
 const income = ref([]);
 
 // 获取所有的类型
-onMounted(async () => {
+onMounted(async() => {
   const res = await axios.get('/api/type/list')
   // console.log(res.data.list);
   expense.value = res.data.list.filter(item => item.type === '1');
@@ -59,36 +57,30 @@ defineExpose({
 </script>
 
 <style lang="less" scoped>
-.pop {
+.pop{
   max-height: 70vh;
   background-color: #f5f5f5;
-
-  .content {
+  .content{
     padding: 20px;
     font-size: 16px;
-
-    .all {
+    .all{
       display: inline-block;
       padding: 14px 20px;
       background-color: #fff;
       border-radius: 2px;
     }
-
-    .list {
+    .list{
       margin-top: 10px;
-
-      .title {
+      .title{
         font-size: 14px;
         color: #999;
         margin: 10px 0;
       }
-
-      .item {
+      .item{
         display: grid;
         grid-template-columns: repeat(3, 1fr);
         gap: 10px;
-
-        p {
+        p{
           text-align: center;
           padding: 14px 0;
           background-color: #fff;
@@ -99,7 +91,7 @@ defineExpose({
   }
 }
 
-.active {
+.active{
   background-color: rgb(54, 169, 98) !important;
   color: #fff !important;
 }

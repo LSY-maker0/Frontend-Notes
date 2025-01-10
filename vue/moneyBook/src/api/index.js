@@ -13,7 +13,7 @@ axios.defaults.headers.post['Content-Type'] = 'application/json'
 // 响应拦截器 （该项目中每一个请求发出去后，后端发回来的响应都会先走这里）
 axios.interceptors.response.use(res => {
   // 每个接口的错误情况统一处理
-  if (typeof (res.data) !== 'object') {
+  if (typeof(res.data) !== 'object' ) {
     showFailToast('服务端异常！请稍候重试')
     return Promise.reject(res)
   }

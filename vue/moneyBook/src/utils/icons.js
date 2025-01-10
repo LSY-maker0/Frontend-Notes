@@ -11,8 +11,9 @@ const icons = {
   "服饰": "icon-fushi",
   "日用": "icon-riyongcopy",
   "学习": "icon-xuexi",
-  "奖金": "icon-jiangjinjilu",
+  "奖金": "icon-jiangjin",
   "退款": "icon-tuikuanshouhou",
   "医疗": "icon-yiliao",
 }
+
 export default icons

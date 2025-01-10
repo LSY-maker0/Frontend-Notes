@@ -1,5 +1,5 @@
 <template>
-  <van-nav-bar :title="title" left-arrow @click-left="goBack" />
+  <van-nav-bar :title="title" left-arrow @click-left="goBack"/>
 </template>
 
 <script setup>
@@ -18,4 +18,6 @@ const goBack = () => {
 }
 </script>
 
-<style lang="less" scoped></style>
+<style lang="less" scoped>
+
+</style>

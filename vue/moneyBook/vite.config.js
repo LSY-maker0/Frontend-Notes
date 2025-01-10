@@ -7,7 +7,7 @@ export default defineConfig({
   plugins: [vue()],
   resolve: {
     alias: {
-      '@': path.resolve(__dirname, 'src') // 重定向src到根目录    绝对路径下面的 src
+      '@': path.resolve(__dirname, 'src')
     }
   }
 })

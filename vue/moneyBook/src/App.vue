@@ -7,12 +7,12 @@
 
 <script setup>
 import NavBar from '@/components/NavBar.vue';
-import { reactive, ref } from 'vue';
+import { reactive } from 'vue';
 import { useRouter } from 'vue-router';
 
 const state = reactive({
   menu: ['/home', '/data', '/setting'],
-  show: false
+  show: false,
 });
 
 // 是否显示底部导航栏，取决于当前路由是否在菜单中
@@ -24,4 +24,6 @@ router.beforeEach((to, from, next) => {
 
 </script>
 
-<style lang="scss" scoped></style>
+<style lang="scss" scoped>
+
+</style>

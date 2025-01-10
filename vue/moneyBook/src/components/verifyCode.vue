@@ -1,11 +1,11 @@
 <template>
   <div>
-    <canvas @click="changeImgCode" ref="canvasRef" :width="props.width" :height="props.height"></canvas>
+    <canvas @click="changeImgCode" ref="canvasRef" :width="props.width" :height="height"></canvas>
   </div>
 </template>
 
 <script setup>
-import { reactive, onMounted, ref, defineExpose, toRef } from 'vue'
+import { reactive, defineProps, onMounted, ref, defineExpose, toRef } from 'vue'
 
 const props = defineProps({
   width: {
@@ -21,7 +21,6 @@ const props = defineProps({
     default: 4
   }
 })
-
 const state = reactive({
   pool: 'abcdefghijklmnopqrstuvwxyz0123456789',
   imgCode: ''
@@ -33,14 +32,13 @@ onMounted(() => {
 
 // 生成验证码
 const canvasRef = ref(null)
-
 const createImgCode = () => {
   // 获取画布
   const ctx = canvasRef.value.getContext('2d')
   // 填充颜色
-  ctx.fillstyle = randomColor(160, 220)
+  ctx.fillStyle = randomColor(160, 220)
   // 填充位置
-  ctx.fillRect(0, 0, props.width, props.height)  // (0,0) -> (props.width, props.height)
+  ctx.fillRect(0, 0, props.width, props.height)
   // 填充文字
   let imgCode = ''
   let length = props.length
@@ -60,7 +58,6 @@ const createImgCode = () => {
     ctx.fillText(text, -10, -15)
     ctx.restore()
   }
-
   // 绘制干扰线
   for (let i = 0; i < 5; i++) {
     ctx.beginPath()
@@ -70,40 +67,40 @@ const createImgCode = () => {
     ctx.closePath()
     ctx.stroke()
   }
-
   // 绘制干扰点
   for (let i = 0; i < 40; i++) {
     ctx.beginPath()
-    ctx.arc(randomNum(0, props.width), randomNum(0, props.height), 1, 0, Math.PI * 2)
+    ctx.arc(randomNum(0, props.width), randomNum(0, props.height), 1, 0, 2 * Math.PI)
     ctx.fillStyle = randomColor(150, 200)
     ctx.closePath()
-    ctx.fill()  // 放到画布上面
+    ctx.fill()
   }
 
-  return imgCode  // 返回验证码
+  return imgCode
 }
 
-// 生成一个 min 到 max 的随机数
 const randomNum = (min, max) => {
-  return parseInt(Math.random() * (max - min)) + min;  // 只要整数
+  return parseInt(Math.random() * (max - min) + min)
 }
 const randomColor = (min, max) => {
   const r = randomNum(min, max)
   const g = randomNum(min, max)
   const b = randomNum(min, max)
-  return `rgb(${r},${g},${b})`   // rgb(0,0,0)
+  return `rgb(${r},${g},${b})`  // rgb(0,0,0)
 }
+
 
 const changeImgCode = () => {
   state.imgCode = createImgCode()
 }
 
-
 // 暴露给父组件
 const verifyCode = toRef(state, 'imgCode')
-defineExpose({   // 抛出
+defineExpose({
   verifyCode: verifyCode
 })
 </script>
 
-<style lang="less" scoped></style>
+<style lang="less" scoped>
+
+</style>
