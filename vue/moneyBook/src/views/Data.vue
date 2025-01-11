@@ -1,22 +1,22 @@
 <template>
   <div class="data">
-    <div class="head">
+    <div class="head" :style="{ 'background-color': state.type === 'expense' ? '#37a762' : '#f2b63b' }">
       <div class="title">
         <div class="date" @click="() => { show = true }">{{ currentDate[0] }}年{{ currentDate[1] }}月 <van-icon
             name="calendar-o" /></div>
         <div class="type">
-          <span class="active" @click="expense">支出</span>
-          <span @click="income">入账</span>
+          <span :class="{ 'active': state.type === 'expense' }" @click="expenseType(currentDate)">支出</span>
+          <span :class="{ 'active': state.type === 'income' }" @click="incomeType(currentDate)">入账</span>
         </div>
       </div>
       <div class="total">
-        <p class="title">共支出</p>
-        <p class="num">¥{{ state.totalExpense }}</p>
+        <p class="title">{{ state.type === 'expense' ? '总支出' : '总收入' }}</p>
+        <p class="num">¥{{ state.type === 'expense' ? state.totalExpense : state.totalIncome }}</p>
       </div>
     </div>
     <div class="content">
       <div class="structure">
-        <p class="title">支出构成</p>
+        <p class="title">{{ state.type === 'expense' ? '支出构成' : '入账构成' }}</p>
         <div class="echarts" ref="echartsRef"></div>
       </div>
     </div>
@@ -38,9 +38,6 @@ import { CanvasRenderer } from 'echarts/renderers';
 import axios from '@/api/index.js';
 import formateDate from '@/utils/Date.js';
 
-
-
-
 echarts.use([
   PieChart,
   CanvasRenderer
@@ -57,7 +54,8 @@ const state = reactive({
   totalExpense: 0,
   totalIncome: 0,
   expenseList: [],
-  incomeList: []
+  incomeList: [],
+  type: 'expense'
 })
 const show = ref(false)
 const currentDate = ref(['2025', '01']);
@@ -74,6 +72,20 @@ const selectDate = (currentDate) => {
   show.value = false
 }
 
+const incomeType = (currentDate) => {
+  state.type = 'income'
+  // console.log(111);
+  date.value = `${currentDate[0]}-${currentDate[1]}`
+  getData(date.value)
+}
+
+const expenseType = (currentDate) => {
+  state.type = 'expense'
+  date.value = `${currentDate[0]}-${currentDate[1]}`
+  getData(date.value)
+}
+
+
 
 const getData = async (date) => {
   const res = await axios.get(`api/bill/data?date=${date}`);
@@ -88,12 +100,21 @@ const getData = async (date) => {
 
   // console.log(state.expenseList);
   const data = []
-  state.expenseList.forEach(item => {
-    data.push({
-      value: item.number,
-      name: item.type_name,
+  if (state.type === 'expense') {
+    state.expenseList.forEach(item => {
+      data.push({
+        value: item.number,
+        name: `${item.type_name} ${(item.number / state.totalExpense * 100).toFixed(2)}%`,
+      })
     })
-  })
+  } else {
+    state.incomeList.forEach(item => {
+      data.push({
+        value: item.number,
+        name: `${item.type_name} ${(item.number / state.totalIncome * 100).toFixed(2)}%`,
+      })
+    })
+  }
   data.sort((a, b) => b.value - a.value)
   loadPie(data)
 }
@@ -110,8 +131,11 @@ const loadPie = (data) => {
         itemStyle: {
           color: (obj) => {
             let len = data.length
-            return `rgba(54,169,98,${(len + 3 - obj.dataIndex) / (len + 3).toFixed(1)})`
-
+            if (state.type === 'expense') {
+              return `rgba(54,169,98,${(len + 3 - obj.dataIndex) / (len + 3).toFixed(1)})`
+            } else {
+              return `rgba(242,182,59,${(len + 3 - obj.dataIndex) / (len + 3).toFixed(1)})`
+            }
           },
           borderRadius: 4,
           borderColor: '#fff',
@@ -146,7 +170,6 @@ const loadPie = (data) => {
 .data {
   .head {
     padding: 50px 20px;
-    background-color: #37a762;
     color: #fff;
     font-size: 16px;
     font-weight: 300;
@@ -158,13 +181,14 @@ const loadPie = (data) => {
       .type {
         span {
           margin-left: 10px;
+          padding: 5px 10px;
+          border-radius: 5px;
         }
 
         span.active {
-          padding: 5px 10px;
-          border-radius: 5px;
-          background-color: rgb(69, 178, 113);
+          background-color: rgba(255, 255, 255, 0.2);
         }
+
       }
     }
 

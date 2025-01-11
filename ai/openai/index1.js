@@ -2,7 +2,8 @@ import OpenAI from "openai";
 import fs from "fs"
 
 //在运行环境中读取 github 的 token
-const token = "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"
+const token = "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"
+// const token = process.env["GITHUB_TOKEN"];
 const endpoint = "https://models.inference.ai.azure.com";
 const modelName = "gpt-4o"
 
@@ -19,21 +20,25 @@ async function main() {
     temperature: 1.0,
     top_p: 1.0,
     messages: [
-      { role: 'system', content: '你是一个详细描述图片的好帮手。' },
+      { role: 'system', content: '你可以详细识别出书的书名' },
       {
         role: 'user', content: [
-          { type: 'text', text: '这张图片中有什么？' },
+          { type: 'text', text: '我想知道这张图片中所有书本的书名' },
           {
             type: 'image_url', image_url: {
-              url: getImageDataUrl("test.jpg", "jpg"),
-              detail: 'low'
+              url: getImageDataUrl("book.jpg", "jpg"),
+              detail: 'high'
             }
           }
         ]
       },
+      // { role: 'system', content: '你是一个艺术家' },
+      // { role: 'user', content: '我想开一家花店，请你帮我想一个好听的名字' }
     ]
   })
+  // console.log(response.choices[0].message.content);
   console.log(response.choices[0].message.content);
+
 }
 
 main()
