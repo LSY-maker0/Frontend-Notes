@@ -19,6 +19,9 @@ import { useCarStore } from '../store/car.js'
 
 const carStore = useCarStore()
 
+console.log(carStore);
+
+
 // console.log(carStore.$state.listArr);
 
 const addCar = (item) => {

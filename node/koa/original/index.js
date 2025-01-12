@@ -1,7 +1,7 @@
 const http = require('http')
 
 // req请求体，
-http.createServer((req, res) => {
+http.createServer((req, res) => {  //req（请求对象）和res（响应对象）
   // console.log(req.headers)
   // res.end('后端返回数据 hello world')
   if (req.url === '/home') {
@@ -12,5 +12,4 @@ http.createServer((req, res) => {
 
 }).listen(3000, () => {
   console.log('server is running');
-
 })

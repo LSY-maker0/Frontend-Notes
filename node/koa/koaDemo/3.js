@@ -3,24 +3,25 @@ const app = new Koa()
 
 const one = (ctx, next) => {
   console.log(1);
-  // next() // 直接调用下一个中间件
+  next() // 直接调用下一个中间件
   console.log(2);
   // next() 写这就可以继续执行
 }
 const two = (ctx, next) => {
   console.log(3);
-  // next()
+  next()
   console.log(4);
 }
 const three = (ctx, next) => {
   console.log(5);
-  // next()
+  next()
   console.log(6);
 }
 
 app.use(one)
-app.use(two)
+
 app.use(three)
+app.use(two)
 
 app.listen(3000)
 

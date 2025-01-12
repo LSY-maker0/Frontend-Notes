@@ -12,17 +12,15 @@ const main = (ctx) => {
 
   if (ctx.url === '/home') {
     ctx.response.type = 'html'
-    // ctx.body = fs.readFileSync('./koaDemo/assets/template.html')    // 读取文件
+    ctx.body = fs.readFileSync('./assets/template.html')    // 读取文件
 
-    ctx.body = fs.createReadStream('./koaDemo/assets/template.html')    // 十六进制
+    // ctx.body = fs.createReadStream('./koaDemo/assets/template.html')    // 十六进制
   }
 }
 
 
 app.use(main)
 
-
 app.listen(3000, () => {
   console.log('服务器启动成功');
-
 })

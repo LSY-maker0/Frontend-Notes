@@ -20,14 +20,14 @@ async function main() {
     temperature: 1.0,
     top_p: 1.0,
     messages: [
-      { role: 'system', content: '你可以详细识别出书的书名' },
+      { role: 'system', content: '你是一个详细准确描述图片的好帮手' },
       {
         role: 'user', content: [
-          { type: 'text', text: '我想知道这张图片中所有书本的书名' },
+          { type: 'text', text: '帮我把这张图片上的书名准确地一一识别出来' },
           {
             type: 'image_url', image_url: {
               url: getImageDataUrl("book.jpg", "jpg"),
-              detail: 'high'
+              detail: 'auto'
             }
           }
         ]

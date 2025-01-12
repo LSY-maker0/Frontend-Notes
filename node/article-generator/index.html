@@ -91,12 +91,12 @@
       <div>
         最小字数：
         <input id="min" type="range" min="500" max="5000" value="2000">
-        <span>2000</span>
+        <span class="minNum"></span>
       </div>
       <div>
         最大字数：
         <input id="max" type="range" min="1000" max="10000" value="5000">
-        <span>5000</span>
+        <span class="maxNum"></span>
       </div>
       <div class="title">
         <span>标题：</span>
@@ -112,20 +112,32 @@
 
   <script type="module">
     import { createRandomPicker } from './lib/random.js'
-    import { generate } from './lib/generator.js'
+    import { generate } from './lib/generate.js'
 
     const titleEl = document.getElementById('title');
     const generateBtn = document.getElementById('generate');
     const anotherTitleBtn = document.getElementById('anotherTitle');
+    const min = document.getElementById('min');
+    const max = document.getElementById('max');
     const config = { min: 2000, max: 5000 };
-    const article = document.querySelector('article');// 自执行函数的前一行要打分号
+    const article = document.querySelector('article'); // 自执行函数的前一行要打分号
+    const minNum = document.querySelector('.minNum');
+    const maxNum = document.querySelector('.maxNum');
+    minNum.textContent = config.min
+    maxNum.textContent = config.max;
+
 
     (async function () {
-      // 获取到所有标题
-      const corpus = await (await fetch('./corpus/data.json')).json()//这个json是fetch自带的方法也是异步
-      const pickTitle = createRandomPicker(corpus.title)// 这是个函数可以用来切换标题
+      // 获取到所有的标题
+      const corpus = await (await fetch('./corpus/data.json')).json() //这个json是fetch自带的方法也是异步
+      // console.log(corpus);
+      const pickTitle = createRandomPicker(corpus.title) // 这是个函数可以用来切换标题
+      // console.log(pickTitle());
+
       // 默认的标题
       titleEl.value = pickTitle()
+      const text = generate(titleEl.value, { corpus, ...config })
+      article.innerHTML = `<section>${text.join('</section><section>')}</section>`
 
       // 切换标题
       anotherTitleBtn.addEventListener('click', () => {
@@ -137,6 +149,17 @@
         const text = generate(titleEl.value, { corpus, ...config })
         article.innerHTML = `<section>${text.join('</section><section>')}</section>`
       })
+
+      min.addEventListener('input', () => {
+        minNum.textContent = min.value;
+        config.min = parseInt(min.value);
+      })
+
+      max.addEventListener('input', () => {
+        maxNum.textContent = max.value;
+        config.max = parseInt(max.value);
+      })
+
     })()
   </script>
 </body>
