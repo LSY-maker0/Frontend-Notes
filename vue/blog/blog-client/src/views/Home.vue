@@ -91,12 +91,18 @@
         </div>
       </div>
     </div>
-    <div class="home-model__right"></div>
+    <div class="home-model__right">
+      <Category></Category>
+      <callme class="mt32"></callme>
+    </div>
+
   </div>
+
 </template>
 
 <script setup>
-
+import Category from '../components/Category.vue';
+import Callme from '../components/Callme.vue';
 </script>
 
 <style lang="less" scoped>
@@ -231,6 +237,10 @@
 
   .home-model__right {
     flex: 0 0 390px;
+
+    .mt32 {
+      margin-top: 32px;
+    }
   }
 }
 </style>

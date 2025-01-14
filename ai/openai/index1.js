@@ -20,10 +20,10 @@ async function main() {
     temperature: 1.0,
     top_p: 1.0,
     messages: [
-      { role: 'system', content: '你是一个详细准确描述图片的好帮手' },
+      { role: 'system', content: '你是一个用来识别书脊上的书名和作者的工具' },
       {
         role: 'user', content: [
-          { type: 'text', text: '帮我把这张图片上的书名准确地一一识别出来' },
+          { type: 'text', text: '帮我识别书架图片上每一本书的书名作者等信息' },
           {
             type: 'image_url', image_url: {
               url: getImageDataUrl("book.jpg", "jpg"),
@@ -32,11 +32,8 @@ async function main() {
           }
         ]
       },
-      // { role: 'system', content: '你是一个艺术家' },
-      // { role: 'user', content: '我想开一家花店，请你帮我想一个好听的名字' }
     ]
   })
-  // console.log(response.choices[0].message.content);
   console.log(response.choices[0].message.content);
 
 }
