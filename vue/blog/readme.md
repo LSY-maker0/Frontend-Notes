@@ -8,4 +8,5 @@
 # 后端
 1. 初始化项目 （npm init -y）
 2. 安装 koa 框架 （npm i koa）
-3. 
+3. 安装 koa-router 框架（npm i koa-router）
+ 定义路由，封装路由的使用
