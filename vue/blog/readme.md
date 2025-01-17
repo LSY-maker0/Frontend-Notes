@@ -10,3 +10,19 @@
 2. 安装 koa 框架 （npm i koa）
 3. 安装 koa-router 框架（npm i koa-router）
  定义路由，封装路由的使用
+4. 定义 MySQL 的配置文件
+5. 封装数据库连接
+6. 封装 xxx 接口要执行的数据库操作的函数 
+
+
+
+
+# 跨域
+- 浏览器的同源策略
+ 1. 协议相同
+ 2. 域名相同
+ 3. 端口相同
+http://   localhost   :3000    /article/getNewsArticleList
+ 协议         域名      端口     路径
+
+ - 跨域是浏览器不接受后端的响应数据 

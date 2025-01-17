@@ -28,7 +28,7 @@ const allServices = {
 
 // 获取最新文章列表
 const getNewsArticleList = () => {
-  let _sql = 'SELECT * FROM article ORDER BY created_at DESC LIMIT 4;'
+  let _sql = 'SELECT * FROM article ORDER BY create_time DESC LIMIT 4;'
   return allServices.query(_sql)
 }
 

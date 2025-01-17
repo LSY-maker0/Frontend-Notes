@@ -18,72 +18,15 @@
       <div class="news-article">
         <div class="title">最新文章</div>
         <div class="article-list">
-          <div class="article-item">
+          <div class="article-item" v-for="item in newArticleList" :key="item.id">
             <div class="article-pic">
-              <img src="https://t7.baidu.com/it/u=803955309,4273540432&fm=193&f=GIF" alt="">
+              <img :src="item.article_cover_pic" alt="">
             </div>
             <div class="article-desc">
-              <div class="name">深入理解React Hooks的原理与实践</div>
-              <div class="introduce">探讨React Hooks的工作原理，以及在实际项目中的最佳
-                实践方案...</div>
+              <div class="name">{{ item.title }}</div>
+              <div class="introduce">{{ item.article_desc }}</div>
               <div class="time">
-                <span>2023-05-10</span>
-                <router-link to="/detail">阅读更多</router-link>
-              </div>
-            </div>
-          </div>
-          <div class="article-item">
-            <div class="article-pic">
-              <img src="https://t7.baidu.com/it/u=803955309,4273540432&fm=193&f=GIF" alt="">
-            </div>
-            <div class="article-desc">
-              <div class="name">深入理解React Hooks的原理与实践</div>
-              <div class="introduce">探讨React Hooks的工作原理，以及在实际项目中的最佳
-                实践方案...</div>
-              <div class="time">
-                <span>2023-05-10</span>
-                <router-link to="/detail">阅读更多</router-link>
-              </div>
-            </div>
-          </div>
-          <div class="article-item">
-            <div class="article-pic">
-              <img src="https://t7.baidu.com/it/u=803955309,4273540432&fm=193&f=GIF" alt="">
-            </div>
-            <div class="article-desc">
-              <div class="name">深入理解React Hooks的原理与实践</div>
-              <div class="introduce">探讨React Hooks的工作原理，以及在实际项目中的最佳
-                实践方案...</div>
-              <div class="time">
-                <span>2023-05-10</span>
-                <router-link to="/detail">阅读更多</router-link>
-              </div>
-            </div>
-          </div>
-          <div class="article-item">
-            <div class="article-pic">
-              <img src="https://t7.baidu.com/it/u=803955309,4273540432&fm=193&f=GIF" alt="">
-            </div>
-            <div class="article-desc">
-              <div class="name">深入理解React Hooks的原理与实践</div>
-              <div class="introduce">探讨React Hooks的工作原理，以及在实际项目中的最佳
-                实践方案...</div>
-              <div class="time">
-                <span>2023-05-10</span>
-                <router-link to="/detail">阅读更多</router-link>
-              </div>
-            </div>
-          </div>
-          <div class="article-item">
-            <div class="article-pic">
-              <img src="https://t7.baidu.com/it/u=803955309,4273540432&fm=193&f=GIF" alt="">
-            </div>
-            <div class="article-desc">
-              <div class="name">深入理解React Hooks的原理与实践</div>
-              <div class="introduce">探讨React Hooks的工作原理，以及在实际项目中的最佳
-                实践方案...</div>
-              <div class="time">
-                <span>2023-05-10</span>
+                <span>{{ formateDate(item.create_time) }}</span>
                 <router-link to="/detail">阅读更多</router-link>
               </div>
             </div>
@@ -101,8 +44,20 @@
 </template>
 
 <script setup>
-import Category from '../components/Category.vue';
-import Callme from '../components/Callme.vue';
+import Category from '@/components/Category.vue';
+import Callme from '@/components/Callme.vue';
+import { getNewsArticleList } from '@/api';
+import { onMounted, ref } from 'vue';
+import { formateDate } from '../utils/formateDate.js';
+
+const newArticleList = ref([])
+
+onMounted(async () => {
+  const res = await getNewsArticleList()
+  console.log(res);
+  newArticleList.value = res.data
+})
+
 </script>
 
 <style lang="less" scoped>
@@ -110,6 +65,7 @@ import Callme from '../components/Callme.vue';
   padding: 26px 104px 48px 104px;
   background-color: #F9FAFB;
   display: flex;
+  min-height: calc(100vh - 210px);
 
   .home-content__left {
     flex: 1;
@@ -240,6 +196,12 @@ import Callme from '../components/Callme.vue';
 
     .mt32 {
       margin-top: 32px;
+    }
+  }
+
+  @media screen and (max-width: 1200px) {
+    .home-model__right {
+      display: none;
     }
   }
 }
