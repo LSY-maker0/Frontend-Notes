@@ -32,6 +32,33 @@ const getNewsArticleList = () => {
   return allServices.query(_sql)
 }
 
+// 获取文章分类
+const getAllArticleCategory = () => {
+  let _sql = `SELECT 
+             t.id,
+             t.name,
+             COUNT(at.article_id) AS article_count
+          FROM 
+             tags t
+          LEFT JOIN 
+             article_tags at ON t.id = at.tag_id
+          GROUP BY 
+             t.id,
+             t.name
+          ORDER BY 
+             article_count DESC;`
+  return allServices.query(_sql)
+}
+
+
+// 获取所有文章
+const getAllArticleList = ({ page, size }) => {
+
+}
+
+
 module.exports = {
-  getNewsArticleList
+  getNewsArticleList,
+  getAllArticleCategory,
+  getAllArticleList
 }

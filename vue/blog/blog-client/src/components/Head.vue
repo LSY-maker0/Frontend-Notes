@@ -54,17 +54,25 @@ const inputSearch = ref('')
         width: 100%;
       }
     }
-  }
 
-  .link {
-    margin-left: 32px;
+    .link {
+      margin-left: 32px;
 
-    a {
-      font-size: 16px;
-      color: #374151;
-      margin-right: 24px;
+      a {
+        font-size: 16px;
+        color: #374151;
+        margin-right: 24px;
+
+        &.router-link-exact-active {
+          color: #8E6FF7;
+          font-size: 18px;
+          font-weight: 600;
+        }
+      }
     }
   }
+
+
 
   .contorl {
     display: flex;

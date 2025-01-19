@@ -4,3 +4,13 @@ import axios from "./axios.js"
 export const getNewsArticleList = async () => {
   return await axios.get('/article/getNewsArticleList')
 }
+
+// 获取文章分类
+export const getAllArticleCategory = async () => {
+  return await axios.get('/article/getAllArticleCategory')
+}
+
+// 获取文章列表
+export const getAllArticleList = async ({ page = 1, size = 5 }) => {
+  return await axios.get('/article/getAllArticleList', { params: { page, size } })
+}

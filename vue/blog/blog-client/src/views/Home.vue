@@ -1,49 +1,58 @@
 <template>
   <div class="blog-home">
-    <div class="home-content__left">
-      <div class="user-info">
-        <div class="avatar">
-          <img src="@/assets/vue.svg" alt="">
-        </div>
-        <div class="user-desc">
-          <p class="name"> 蜗牛 </p>
-          <p class="describle">全栈开发工程师，专注于Web开发和人工智能技术，热爱分享技术经验和学习心得。</p>
-          <p class="tag">
-            <span>前端开发</span>
-            <span>人工智能</span>
-            <span>Python</span>
-          </p>
-        </div>
-      </div>
-      <div class="news-article">
-        <div class="title">最新文章</div>
-        <div class="article-list">
-          <div class="article-item" v-for="item in newArticleList" :key="item.id">
-            <div class="article-pic">
-              <img :src="item.article_cover_pic" alt="">
+    <layoutLeftRight>
+      <template v-slot:left>
+        <div class="home-content__left">
+          <div class="user-info">
+            <div class="avatar">
+              <img src="@/assets/user_pic.png" alt="">
             </div>
-            <div class="article-desc">
-              <div class="name">{{ item.title }}</div>
-              <div class="introduce">{{ item.article_desc }}</div>
-              <div class="time">
-                <span>{{ formateDate(item.create_time) }}</span>
-                <router-link to="/detail">阅读更多</router-link>
+            <div class="user-desc">
+              <p class="name"> 六个点 </p>
+              <p class="describle">全栈开发工程师，专注于Web开发和人工智能技术，热爱分享技术经验和学习心得。</p>
+              <p class="tag">
+                <span>前端开发</span>
+                <span>人工智能</span>
+                <span>Python</span>
+              </p>
+            </div>
+          </div>
+          <div class="news-article">
+            <div class="title">最新文章</div>
+            <div class="article-list">
+              <div class="article-item" v-for="item in newArticleList" :key="item.id">
+                <div class="article-pic">
+                  <img :src="item.article_cover_pic" alt="">
+                </div>
+                <div class="article-desc">
+                  <div class="name">{{ item.title }}</div>
+                  <div class="introduce">{{ item.article_desc }}</div>
+                  <div class="time">
+                    <span>{{ formateDate(item.create_time) }}</span>
+                    <router-link to="/detail">阅读更多</router-link>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
         </div>
-      </div>
-    </div>
-    <div class="home-model__right">
-      <Category></Category>
-      <callme class="mt32"></callme>
-    </div>
+      </template>
+      <template v-slot:right>
+        <div class="home-model__right">
+          <Category></Category>
+          <callme class="mt32"></callme>
+        </div>
+      </template>
+    </layoutLeftRight>
+
+
 
   </div>
 
 </template>
 
 <script setup>
+import layoutLeftRight from '@/components/layoutLeftRight.vue'
 import Category from '@/components/Category.vue';
 import Callme from '@/components/Callme.vue';
 import { getNewsArticleList } from '@/api';
@@ -54,7 +63,7 @@ const newArticleList = ref([])
 
 onMounted(async () => {
   const res = await getNewsArticleList()
-  console.log(res);
+  // console.log(res);
   newArticleList.value = res.data
 })
 
@@ -62,14 +71,7 @@ onMounted(async () => {
 
 <style lang="less" scoped>
 .blog-home {
-  padding: 26px 104px 48px 104px;
-  background-color: #F9FAFB;
-  display: flex;
-  min-height: calc(100vh - 210px);
-
   .home-content__left {
-    flex: 1;
-    margin-right: 32px;
 
     .user-info {
       padding: 24px;
@@ -188,14 +190,6 @@ onMounted(async () => {
           }
         }
       }
-    }
-  }
-
-  .home-model__right {
-    flex: 0 0 390px;
-
-    .mt32 {
-      margin-top: 32px;
     }
   }
 
