@@ -5,7 +5,7 @@
         <div class="home-content__left">
           <div class="user-info">
             <div class="avatar">
-              <img src="@/assets/user_pic.png" alt="">
+              <img src="@/assets/avatar.png" alt="">
             </div>
             <div class="user-desc">
               <p class="name"> 六个点 </p>

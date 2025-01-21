@@ -3,30 +3,29 @@
     <div class="title">最新文章</div>
     <layoutLeftRight>
       <template v-slot:left>
-        <div class="article-card">
-          <div class="name">深入理解 JavaScript 闭包</div>
-          <div class="desc">闭包是 JavaScript 中一个强大而复杂的特性。本文将深入探讨闭包的概念、用途以及潜在的陷
-            阱，帮助你更好地理解和运用这一重要的编程技巧。闭包是 JavaScript 中一个强大而复杂的特性。本文将深入探讨闭包的概念、用途以及潜在的陷
-            阱，帮助你更好地理解和运用这一重要的编程技巧。</div>
+        <div class="article-card" @click="goDetail(item.id)" v-for="item in articleList" :key="item.id">
+          <div class="name">{{ item.title }}</div>
+          <div class="desc">{{ item.article_desc }}</div>
           <div class="control">
             <div class="control-left">
               <div class="item">
                 <i class="iconfont icon-rili"></i>
-                <span>2023-06-15 </span>
+                <span>{{ formateDate(item.create_time) }} </span>
               </div>
               <div class="item">
                 <i class="iconfont icon-yuedu"></i>
-                <span>3245 阅读 </span>
+                <span>{{ item.read }} 阅读 </span>
               </div>
               <div class="item">
                 <i class="iconfont icon-dianzan"></i>
-                <span>100 点赞 </span>
+                <span>{{ item.like_num }} 点赞 </span>
               </div>
             </div>
             <div class="control-right">
-              <div class="tag" :style="{ background: randomColor(150, 250), color: randomColor(0, 100) }">JavaScript
+              <div v-if="item.tag_names" class="tag" v-for="tag in item.tag_names.split(',')"
+                :style="{ background: randomColor(150, 250), color: randomColor(0, 100) }">
+                {{ tag }}
               </div>
-              <div class="tag">vue</div>
             </div>
           </div>
         </div>
@@ -46,14 +45,64 @@ import layoutLeftRight from '@/components/layoutLeftRight.vue';
 import Category from '@/components/Category.vue';
 import Callme from '@/components/Callme.vue';
 import { randomColor } from '@/utils/randomColor.js';
+import { formateDate } from '@/utils/formateDate';
 import { getAllArticleList } from '@/api';
-import { onMounted } from 'vue';
+import { onMounted, ref } from 'vue';
+import { useRouter } from 'vue-router';
+
+const articleList = ref([])
+const totalPage = ref(0)
+const page = ref(1)
+const size = 5
+
+onMounted(async () => {
+  getData()
+})
 
 // 获取文章列表
-onMounted(async () => {
-  const res = await getAllArticleList({ page: 1, size: 5 })
+const getData = async () => {
+  const res = await getAllArticleList({ page: page.value, size: size })
   console.log(res);
+  articleList.value = [...articleList.value, ...res.data]   // 将新请求到的五条数据拼接
+  totalPage.value = res.totalPage
+}
+
+// 下一页
+// 监听滚动事件，判断是否滚动到底部
+window.addEventListener('scroll', function () {
+  // 获取视口高度
+  const windowHeight = window.innerHeight || document.documentElement.clientHeight;
+  // 获取文档总高度
+  const docHeight = Math.max(
+    document.body.scrollHeight, document.documentElement.scrollHeight,
+    document.body.offsetHeight, document.documentElement.offsetHeight,
+    document.body.clientHeight, document.documentElement.clientHeight
+  );
+  // 获取当前滚动位置
+  const scrollPosition = window.pageYOffset || document.documentElement.scrollTop;
+
+  // 判断是否触底
+  if (scrollPosition + windowHeight >= docHeight) {
+    // console.log('滚动到底部');
+    // 在这里可以执行加载更多数据等操作
+    getNextPage()
+  }
 })
+
+
+const getNextPage = () => {
+  if (page.value >= totalPage.value) {   // 已经是最后一页
+    return
+  }
+  page.value++
+  getData()
+}
+
+
+const router = useRouter()
+const goDetail = (id) => {
+  router.push({ path: '/detail', query: { id: id } })
+}
 
 </script>
 
@@ -76,6 +125,12 @@ onMounted(async () => {
     box-sizing: border-box;
     border-radius: 16px;
     box-shadow: 0px 4px 6px -1px rgba(0, 0, 0, 0.1), 0px 2px 4px -2px rgba(0, 0, 0, 0.1);
+    margin-bottom: 32px;
+    cursor: pointer;
+
+    &:hover {
+      box-shadow: 0px 4px 6px -1px rgba(0, 0, 0, 0.2), 0px 2px 4px -2px rgba(0, 0, 0, 0.2);
+    }
 
     .name {
       font-weight: 700;

@@ -14,3 +14,8 @@ export const getAllArticleCategory = async () => {
 export const getAllArticleList = async ({ page = 1, size = 5 }) => {
   return await axios.get('/article/getAllArticleList', { params: { page, size } })
 }
+
+// 根据 id 获取文章详情
+export const getArticleDetailById = async (id) => {
+  return await axios.get('/article/getArticleDetailById', { params: { id } })
+}
