@@ -62,7 +62,7 @@ onMounted(async () => {
 // 获取文章列表
 const getData = async () => {
   const res = await getAllArticleList({ page: page.value, size: size })
-  console.log(res);
+  // console.log(res);
   articleList.value = [...articleList.value, ...res.data]   // 将新请求到的五条数据拼接
   totalPage.value = res.totalPage
 }

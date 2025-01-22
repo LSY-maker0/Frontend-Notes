@@ -88,11 +88,19 @@ const getArticleDetailById = (id) => {
 }
 
 
+// 登录
+const userLogin = (username, password) => {
+  let _sql = `SELECT * FROM users WHERE username='${username}' AND password='${password}'`
+  return allServices.query(_sql)
+}
+
+
 module.exports = {
   getNewsArticleList,
   getAllArticleCategory,
   getAllArticleList,
   getAllArticleCount,
   oneArticleTags,
-  getArticleDetailById
+  getArticleDetailById,
+  userLogin
 }

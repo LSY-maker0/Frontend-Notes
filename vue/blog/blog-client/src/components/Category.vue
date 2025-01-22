@@ -16,7 +16,7 @@ const categoryList = ref([])
 
 onMounted(async () => {
   const res = await getAllArticleCategory()
-  console.log(res);
+  // console.log(res);
   categoryList.value = res.data
 })
 

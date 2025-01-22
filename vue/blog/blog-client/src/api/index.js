@@ -19,3 +19,7 @@ export const getAllArticleList = async ({ page = 1, size = 5 }) => {
 export const getArticleDetailById = async (id) => {
   return await axios.get('/article/getArticleDetailById', { params: { id } })
 }
+
+export const userLogin = async (params) => {
+  return await axios.post('/user/login', params)
+}

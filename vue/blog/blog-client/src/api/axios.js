@@ -1,6 +1,5 @@
 // 封装 axios  做一些公共的配置，以及错误统一处理
 import axios from 'axios';
-import { ElMessage } from 'element-plus'
 
 axios.defaults.baseURL = 'http://localhost:3000';
 axios.defaults.headers.post['Content-Type'] = 'application/json';   // 响应头 告诉浏览器后端返回的数据格式是 json 格式
