@@ -1,6 +1,7 @@
 // 导入模块
 const mysql = require('mysql2/promise');
 const dataBase = require('../config/index.js');
+const article = require('../router/article.js');
 
 // 创建连接池
 const pool = mysql.createPool({
@@ -94,6 +95,8 @@ const userLogin = (username, password) => {
   return allServices.query(_sql)
 }
 
+
+// 点赞
 
 module.exports = {
   getNewsArticleList,

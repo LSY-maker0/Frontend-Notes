@@ -70,6 +70,7 @@ import { getArticleDetailById } from '@/api';
 import { formateDate } from '@/utils/formateDate.js';
 import { randomColor } from '@/utils/randomColor.js';
 import { isLogin } from '@/utils/isLogin.js';
+import { addLikeApi } from '@/api/index.js';
 
 const route = useRoute()
 // console.log(route.query.id);
@@ -82,10 +83,12 @@ onMounted(async () => {
   articleDetail.value = res.data;
 })
 
-const addlike = () => {
+const addlike = async () => {
   // 点赞，向后端发送一个请求，把文章 id 传过去，用户的 id 也传过去
   // 登录问题
   if (isLogin()) {  // 登录了
+    const res = await addLikeApi({ article_id: route.query.id })
+    console.log(res);
 
   } else {
     ElMessage({

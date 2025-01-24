@@ -20,6 +20,12 @@ export const getArticleDetailById = async (id) => {
   return await axios.get('/article/getArticleDetailById', { params: { id } })
 }
 
+// 用户登录
 export const userLogin = async (params) => {
   return await axios.post('/user/login', params)
 }
+
+// 点赞
+export const addLikeApi = async (params) => {
+  return await axios.get('/article/addLike', { params })
+} 

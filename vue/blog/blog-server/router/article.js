@@ -1,7 +1,8 @@
 // 定义跟文章相关的接口
 const Router = require('koa-router')
 const router = new Router()
-const { getNewsArticleList, getAllArticleCategory, getAllArticleList, getAllArticleCount, oneArticleTags, getArticleDetailById } = require('../controllers/index.js');
+const { getNewsArticleList, getAllArticleCategory, getAllArticleList, getAllArticleCount, oneArticleTags, getArticleDetailById, addLike } = require('../controllers/index.js');
+const { verify } = require('../utils/jwt.js')
 // 路由前缀
 router.prefix('/article')
 
@@ -110,7 +111,7 @@ router.get('/getArticleDetailById', async (ctx, next) => {
   const { id } = ctx.query
   try {
     const res = await getArticleDetailById(id)
-    console.log(res);
+    // console.log(res);
 
     if (res.length) {
       ctx.body = {
@@ -134,6 +135,20 @@ router.get('/getArticleDetailById', async (ctx, next) => {
   }
 })
 
+
+// 文章点赞 （校验 token）
+router.get('/addLike', verify(), async (ctx, next) => {
+  // 文章id，用户id
+  const { article_id } = ctx.query
+  const { user_id } = ctx.user_id
+  try {
+    const res = await addLike(article_id, user_id)
+    console.log(res);
+
+  } catch (error) {
+
+  }
+})
 
 module.exports = {
   articleRouter: router

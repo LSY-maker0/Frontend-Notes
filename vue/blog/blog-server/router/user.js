@@ -1,6 +1,7 @@
 const Router = require('koa-router');
 const router = new Router()
 const { userLogin } = require('../controllers')
+const { sign } = require('../utils/jwt.js')
 
 router.prefix('/user')
 
@@ -15,12 +16,17 @@ router.post('/login', async (ctx, next) => {
         id: res[0].id,
         avatar: res[0].avatar
       }
+      const token = sign({
+        id: res[0].id,
+        username: res[0].username
+      })
+      // console.log(token);
 
       ctx.body = {
         code: 200,
         data: data,
         msg: '登录成功',
-        token: 'your_token'  // 假设返回 token
+        token: `${token}`  // 假设返回 token
       }
     } else {
       ctx.body = {

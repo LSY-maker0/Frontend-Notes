@@ -46,9 +46,12 @@
 import { ref } from 'vue'
 import md5 from 'md5'
 import { userLogin } from '@/api'
+import { useRouter } from 'vue-router'
 
 const username = ref('')
 const password = ref('')
+const remember = ref(false)
+const router = useRouter()
 
 const login = async () => {
   if (username.value === '' || password.value === '') {
@@ -57,8 +60,20 @@ const login = async () => {
   }
   // 发送登录请求
   const res = await userLogin({ username: username.value, password: md5(password.value) })
-  console.log(res);
+  // console.log(res);
 
+  // 是不是记住我
+  if (remember.value) {
+    localStorage.setItem('token', res.token)
+  } else {
+    localStorage.removeItem('token')
+    sessionStorage.setItem('token', res.token)
+  }
+  localStorage.setItem('userinfo', JSON.stringify(res))
+  // 登录成功
+  ElMessage.success('登录成功');
+  // 跳转到首页
+  router.back();
 }
 </script>
 
