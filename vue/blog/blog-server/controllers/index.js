@@ -1,7 +1,6 @@
 // 导入模块
 const mysql = require('mysql2/promise');
 const dataBase = require('../config/index.js');
-const article = require('../router/article.js');
 
 // 创建连接池
 const pool = mysql.createPool({
@@ -97,6 +96,57 @@ const userLogin = (username, password) => {
 
 
 // 点赞
+const addLike = async (article_id, user_id) => {
+  // 往artcle_user表插入数据
+  let _sql1 = `INSERT INTO article_user (user_id, article_id)
+      SELECT ${user_id}, ${article_id}
+      WHERE NOT EXISTS (
+          SELECT 1 FROM article_user WHERE user_id=${user_id} AND article_id=${article_id}
+      );`
+
+  let _sql2 = `UPDATE article
+    SET like_num = like_num + (SELECT CASE WHEN ROW_COUNT() > 0 THEN 1 ELSE 0 END)
+    WHERE id=${article_id};`
+
+  const res = await allServices.query(_sql1)
+  if (res.affectedRows === 1) {
+    return allServices.query(_sql2)
+  }
+
+  return Promise.resolve({ msg: '这篇文章您已赞过' })
+  // return await Promise.all([allServices.query(_sql1), allServices.query(_sql2)])
+}
+
+// 评论
+const addComment = (article_id, comment, user_id) => {
+
+  const create_time = new Date().getTime().toString()
+  let _sql = `INSERT INTO comment (create_time, article_id, comment_val, user_id) VALUES (${create_time}, ${article_id}, '${comment}', ${user_id});`
+  return allServices.query(_sql)
+}
+
+
+// 获取评论
+const getCommentList = (id) => {
+  let sql = `
+  SELECT 
+    c.id AS comment_id,
+    c.comment_val AS comment_content,
+    c.create_time AS comment_created_at, 
+    u.id AS user_id,
+    u.username AS user_username,  
+    u.nickname AS user_nickname,
+    u.avatar AS user_avatar
+  FROM 
+    comment c
+  JOIN 
+    users u ON c.user_id = u.id
+  WHERE 
+    c.article_id = ${id}
+  ORDER BY 
+    c.create_time DESC; `
+  return allServices.query(sql)
+}
 
 module.exports = {
   getNewsArticleList,
@@ -105,5 +155,8 @@ module.exports = {
   getAllArticleCount,
   oneArticleTags,
   getArticleDetailById,
-  userLogin
+  userLogin,
+  addLike,
+  addComment,
+  getCommentList
 }

@@ -28,4 +28,14 @@ export const userLogin = async (params) => {
 // 点赞
 export const addLikeApi = async (params) => {
   return await axios.get('/article/addLike', { params })
-} 
+}
+
+// 评论
+export const addCommentApi = async (params) => {
+  return await axios.post('/article/addComment', params)
+}
+
+// 获取评论数据
+export const getCommentList = async (article_id) => {
+  return await axios.get('/article/getCommentList', { params: { article_id } })
+}

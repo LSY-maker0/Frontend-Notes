@@ -40,3 +40,14 @@ http://   localhost   :3000    /article/getNewsArticleList
 1. 纯前端判断，判断本地存储中是否有 token （这种方案是不严谨的）
 2. 后端判断，判断 token 是否有效
 3. 前后端都判断，（用户没有登录，且没有耍小聪明的情况下，可以少发一个请求）
+
+# get VS post
+1. get 请求的参数是拼接在 url 后面的，而 post 请求的参数是放在请求体中的
+2. 浏览器对 get 请求的参数长度有限制，而 post 请求的参数的长度没有限制
+
+
+# 防止 xss 攻击
+const { JSDOM } = require('jsdom');
+const DOMPurify = require('dompurify');
+
+将用户提交的内容进行过滤

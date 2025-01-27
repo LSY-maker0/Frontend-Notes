@@ -1,8 +1,11 @@
 // 定义跟文章相关的接口
 const Router = require('koa-router')
 const router = new Router()
-const { getNewsArticleList, getAllArticleCategory, getAllArticleList, getAllArticleCount, oneArticleTags, getArticleDetailById, addLike } = require('../controllers/index.js');
+const { getNewsArticleList, getAllArticleCategory, getAllArticleList, getAllArticleCount, oneArticleTags, getArticleDetailById, addLike, addComment, getCommentList } = require('../controllers/index.js');
 const { verify } = require('../utils/jwt.js')
+const { sanitizeComment } = require('../utils/xss.js')
+
+
 // 路由前缀
 router.prefix('/article')
 
@@ -140,13 +143,98 @@ router.get('/getArticleDetailById', async (ctx, next) => {
 router.get('/addLike', verify(), async (ctx, next) => {
   // 文章id，用户id
   const { article_id } = ctx.query
-  const { user_id } = ctx.user_id
+  const user_id = ctx.user_id
   try {
     const res = await addLike(article_id, user_id)
+    if (res.affectedRows) {
+      ctx.body = {
+        code: 200,
+        data: 'success',
+        msg: '点赞成功'
+      }
+    } else {
+      ctx.body = {
+        code: 200,
+        data: null,
+        msg: res.msg
+      }
+    }
+  } catch (error) {
+    ctx.body = {
+      code: 500,
+      data: error,
+      msg: '服务器异常'
+    }
+  }
+})
+
+// 评论
+router.post('/addComment', verify(), async (ctx, next) => {
+  const { article_id, comment } = ctx.request.body
+  const user_id = ctx.user_id
+  if (!sanitizeComment(comment)) {
+    ctx.body = {
+      code: 400,
+      data: null,
+      msg: '评论内容包含非法字符'
+    }
+    return
+  }
+  try {
+    const res = await addComment(article_id, sanitizeComment(comment), user_id)
     console.log(res);
+    if (res.affectedRows === 1) {
+      ctx.body = {
+        code: 200,
+        data: 'success',
+        msg: '评论成功'
+      }
+    } else {
+      ctx.body = {
+        code: 200,
+        data: null,
+        msg: '评论失败'
+      }
+    }
+  } catch (error) {
+    ctx.body = {
+      code: 500,
+      data: error,
+      msg: '服务器异常'
+    }
+  }
+})
+
+
+// 获取文章评论
+router.get('/getCommentList', async (ctx, next) => {
+  const { article_id } = ctx.query
+  console.log(ctx.query);
+
+  try {
+    // 将该 article_id 的评论查询出来，并关联用户表
+    // 按照时间倒序排列
+    const res = await getCommentList(article_id)
+    if (res.length) {
+      ctx.body = {
+        code: 200,
+        data: res,
+        msg: '查询成功'
+      }
+    } else {
+      ctx.body = {
+        code: 200,
+        data: [],
+        msg: '暂无数据'
+      }
+    }
 
   } catch (error) {
-
+    ctx.body = {
+      code: 500,
+      data: error,
+      msg: '服务器异常'
+    }
   }
 })
 
