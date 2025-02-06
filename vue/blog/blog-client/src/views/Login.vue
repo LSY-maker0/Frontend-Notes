@@ -94,8 +94,7 @@ const login = async () => {
     box-sizing: border-box;
 
     .login-logo {
-      width: 150px;
-      height: 40px;
+      width: 200px;
 
       img {
         width: 100%;

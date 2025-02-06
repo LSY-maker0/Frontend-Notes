@@ -30,12 +30,26 @@
 
 <script setup>
 import { Search } from '@element-plus/icons-vue'
-import { ref } from 'vue'
+import { ref, onMounted } from 'vue'
 import { isLogin } from '@/utils/isLogin.js'
 import baseAvatar from '@/assets/default-avatar.png'
 
 const inputSearch = ref('')
-const userInfo = JSON.parse(localStorage.getItem('userInfo'))
+const userInfo = ref({ avatar: baseAvatar }); // 设置默认头像
+// const userInfo = JSON.parse(localStorage.getItem('userInfo'))
+
+onMounted(() => {
+  const storedUserInfo = localStorage.getItem('userInfo');
+  if (storedUserInfo) {
+    try {
+      const parsedUserInfo = JSON.parse(storedUserInfo);
+      userInfo.value = { ...parsedUserInfo, avatar: parsedUserInfo.avatar || baseAvatar };
+    } catch (error) {
+      console.error('Failed to parse userInfo:', error);
+      // 如果解析失败，使用默认值或处理异常
+    }
+  }
+});
 
 </script>
 
@@ -58,7 +72,7 @@ const userInfo = JSON.parse(localStorage.getItem('userInfo'))
     align-items: center;
 
     .logo {
-      width: 50px;
+      width: 180px;
 
       img {
         width: 100%;
