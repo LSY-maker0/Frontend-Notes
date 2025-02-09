@@ -16,15 +16,20 @@ const routes = [
     component: () => import('@/views/Menu.vue'),
   },
   {
-    path: '/setting',
-    name: 'Setting',
-    component: () => import('@/views/Setting.vue'),
+    path: '/community',
+    name: 'Community',
+    component: () => import('@/views/Community.vue'),
   },
   {
     path: '/person',
     name: 'Person',
     component: () => import('@/views/Person.vue'),
   },
+  {
+    path: '/identify',
+    name: 'Identify',
+    component: () => import('@/views/Identify.vue'),
+  }
 ]
 
 const router = createRouter({
