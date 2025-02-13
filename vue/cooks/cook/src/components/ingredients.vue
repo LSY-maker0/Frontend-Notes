@@ -6,7 +6,7 @@
         <div class="bar" style="width: 90%;"></div>
       </div>
       <div class="match-info">
-        90% 匹配度
+        90%匹配度
       </div>
     </div>
     <div class="other">

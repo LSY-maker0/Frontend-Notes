@@ -25,7 +25,9 @@
           <img src="@/assets/recommend.svg" alt="Function 1">
           <p>菜谱推荐</p>
         </li>
-        <li>
+        <li @click="() => {
+          router.push({ path: '/cookStep' });
+        }">
           <img src="@/assets/step.svg" alt="Function 1">
           <p>烹饪步骤</p>
         </li>

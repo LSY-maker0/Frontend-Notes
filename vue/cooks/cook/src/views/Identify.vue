@@ -3,6 +3,7 @@
 
   <div class="pic">
     <van-uploader v-model="fileList" multiple :max-count="1" :preview-size="['9.16rem', '7.46rem']" />
+    <!-- <van-button v-if="fileList.length > 0" type="primary" size="large" @click="onRecognize">开始识别</van-button> -->
   </div>
   <ingredients></ingredients>
 </template>
@@ -17,6 +18,19 @@ const onClickLeft = () => {
 }
 
 const fileList = ref([]);
+
+// const onRecognize = async () => {
+//   if (fileList.value.length > 0) {
+//     const formData = new FormData();
+//     formData.append('image', fileList.value[0].file);
+//     const response = await fetch('/api/recognize', {
+//       method: 'POST',
+//       body: formData,
+//     });
+//     const result = await response.json();
+//     console.log(result);
+//   }
+// }
 
 </script>
 

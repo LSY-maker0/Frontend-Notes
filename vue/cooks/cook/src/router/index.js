@@ -29,6 +29,11 @@ const routes = [
     path: '/identify',
     name: 'Identify',
     component: () => import('@/views/Identify.vue'),
+  },
+  {
+    path: '/cookstep',
+    name: 'cookStep',
+    component: () => import('@/views/cookStep.vue'),
   }
 ]
 
