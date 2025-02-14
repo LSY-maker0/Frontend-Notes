@@ -1,20 +1,20 @@
 <template>
   <div class="title">
-    <div class="name">西红柿</div>
+    <div class="name">{{ res.name }}</div>
     <div class="match">
       <div class="progress">
-        <div class="bar" style="width: 90%;"></div>
+        <div class="bar" :style="{ width: res.match }"></div>
       </div>
       <div class="match-info">
-        90%匹配度
+        {{ res.match }}匹配度
       </div>
     </div>
     <div class="other">
       <div class="first">
-        番茄
+        {{ res.similar[0] }}
       </div>
       <div class="second">
-        圣女果
+        {{ res.similar[1] }}
       </div>
     </div>
   </div>
@@ -28,29 +28,17 @@
     <div class="content">
       <div v-if="flag === 'nutrition'" class="content-part">
         <ul>
-          <li>
-            <div class="part">蛋白质</div>
-            <div class="value">1.2g</div>
-          </li>
-          <li>
-            <div class="part">脂肪</div>
-            <div class="value">0.2g</div>
-          </li>
-          <li>
-            <div class="part">碳水化合物</div>
-            <div class="value">4.3g</div>
-          </li>
-          <li>
-            <div class="part">热量</div>
-            <div class="value">18kcal/100g</div>
+          <li v-for="(value, key) in res.nutrition">
+            <div class="part">{{ key }}</div>
+            <div class="value">{{ value }}</div>
           </li>
         </ul>
       </div>
       <div v-if="flag === 'tips'" class="content-tips">
-        西红柿富含维生素C、番茄红素和纤维，有助于增强免疫、保护心脏和皮肤健康，促进消化，适合日常食用，但胃酸过多者应适量。
+        {{ res.tips }}
       </div>
       <div v-if="flag === 'storage'" class="content-store">
-        西红柿宜存放在阴凉通风处，避免阳光直射。成熟度高的可冷藏于冰箱，但不宜久存，最佳食用期为3-5天内，以保持新鲜和营养。
+        {{ res.store }}
       </div>
     </div>
 
@@ -74,6 +62,19 @@ const flag = ref('nutrition'); // 默认显示营养成分
 const change = (item) => {
   flag.value = item
 }
+
+const props = defineProps({
+  data: {
+    type: Object,
+    default: ''
+  }
+})
+
+const res = props.data
+console.log('dhawihdoada' + res);
+console.log(res);
+
+
 
 </script>
 
