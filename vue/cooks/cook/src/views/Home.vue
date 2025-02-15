@@ -58,7 +58,7 @@ import router from '@/router/index.js';
   background-color: #F0F1F2;
 
   .head {
-    height: 1.5rem;
+    height: 56px;
     display: flex;
     align-items: center;
     background: #FFFFFF;
