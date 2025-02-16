@@ -19,6 +19,7 @@ import ingredients from '@/components/ingredients.vue'
 import { ref } from 'vue'
 import { main } from '@/utils/foodRecognize.js'
 import { showSuccessToast } from 'vant'
+import axios from 'axios'
 
 const onClickLeft = () => {
   router.back()
@@ -56,6 +57,33 @@ const handleAfterRead = (file) => {
     fileList.value = [file];
   }
 }
+
+
+// const onRecognize = async (file) => {
+//   if (fileList.value.length > 0) {
+//     loading.value = true;
+//     try {
+//       // 获取Base64编码的图片数据
+//       const base64Image = await getBase64(fileList.value[0].file);
+//       const msg = {
+//         // imageUrl: base64Image
+//       }
+//       const res = await axios.post('http://localhost:3000/deepseek/recognize', msg, {
+//         headers: {
+//           'Content-Type': 'application/json'
+//         }
+//       })
+//       console.log(res);
+//       resultData.value = res;
+//       loading.value = false;
+//       showSuccessToast('识别完成')
+//       result.value = true;
+//     } catch (e) {
+//       console.error('There was an error uploading the image!', e);
+//     }
+//   }
+// }
+
 
 const onRecognize = async () => {
   if (fileList.value.length > 0) {

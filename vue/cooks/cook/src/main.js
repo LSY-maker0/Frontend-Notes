@@ -5,7 +5,7 @@ import { Button } from 'vant';
 import 'vant/lib/index.css';
 import 'lib-flexible/flexible.js'
 import router from "@/router"
-import { Tabbar, TabbarItem, Icon, NavBar, Uploader, Progress, Popup, Loading, Field, Form } from 'vant';
+import { Tabbar, TabbarItem, Icon, NavBar, Uploader, Progress, Popup, Loading, Field, Form, CellGroup } from 'vant';
 
 const app = createApp(App)
 
@@ -21,5 +21,6 @@ app.use(Popup);
 app.use(Loading);
 app.use(Field);
 app.use(Form);
+app.use(CellGroup);
 
 app.mount('#app')
