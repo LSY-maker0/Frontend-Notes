@@ -3,11 +3,20 @@
   <div class="main">
     <foodStep></foodStep>
   </div>
+  <van-button @click="add" type="primary" size="large">添加到我的食谱</van-button>
 </template>
 
 <script setup>
 import foodStep from '@/components/foodStep.vue'
 import router from '@/router/index.js'
+
+const add = () => {
+  // 向后端发送一个请求，用户的 id
+  // 登录问题
+
+  // 跳去登录页面
+
+}
 </script>
 
 <style lang="less" scoped>

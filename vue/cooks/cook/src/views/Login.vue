@@ -15,9 +15,9 @@
       <van-form @submit="onLogin">
         <van-cell-group inset>
           <van-field v-model="username" label-width="50px" name="username" label="用户名" placeholder="请输入用户名"
-            :rules="[{ required: true, message: '请填写用户名' }]" />
+            :rules="[{ required: true, message: '请填写用户名' }]" style="margin-bottom: 8px;" />
           <van-field v-model="password" label-width="50px" type="password" name="password" label="密码" placeholder="密码"
-            :rules="[{ required: true, message: '请填写密码' }]" />
+            :rules="[{ required: true, message: '请填写密码' }]" style="margin-bottom: 8px;" />
         </van-cell-group>
         <div>
           <van-button round block type="primary" native-type="submit" style="background-color: #FF6B35;">
@@ -30,9 +30,9 @@
       <van-form @submit="onRegister">
         <van-cell-group inset>
           <van-field v-model="username" label-width="50px" name="username" label="用户名" placeholder="请输入用户名"
-            :rules="[{ required: true, message: '请填写用户名' }]" />
+            :rules="[{ required: true, message: '请填写用户名' }]" style="margin-bottom: 8px;" />
           <van-field v-model="password" label-width="50px" type="password" name="password" label="密码" placeholder="密码"
-            :rules="[{ required: true, message: '请填写密码' }]" />
+            :rules="[{ required: true, message: '请填写密码' }]" style="margin-bottom: 8px;" />
           <van-field v-model="verifyCode" type="text" name="verifyCode" placeholder="验证码"
             :rules="[{ required: true, message: '请填写验证码' }]">
             <template #button>
@@ -164,12 +164,6 @@ const onLogin = async (values) => {
   .register {
     margin-top: 12px;
 
-    van-field {
-      label-class {
-        color: #9CA3AF;
-        font-size: 0.24rem;
-      }
-    }
   }
 
 }

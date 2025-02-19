@@ -1,0 +1,57 @@
+<!-- <!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+
+<body>
+  <li><a href="#/home">首页</a></li>
+  <li><a href="#/about">关于</a></li>
+
+  <div id="app"></div>
+
+
+  <script>
+    const routes = [
+      {
+        path: '/home',
+        component: () => {
+          return "<h1>首页页面</h1>"
+        }
+      },
+      {
+        path: '/about',
+        component: () => {
+          return "<h1>about页面</h1>"
+        }
+      },
+    ]
+
+    const app = document.getElementById('app')
+
+    window.addEventListener('hashchange', () => {
+      const localhash = window.location.hash
+      // console.log(localhash);
+      routerView(localhash)
+    })
+
+    // 监听页面加载完毕
+    window.addEventListener('DOMContentLoaded', () => {
+      routerView(location.hash)
+    })
+
+    // 去 routes 数组中查找 localHash 值在哪一项中
+    // 如果找到了，就将这一项中的component执行结果放到 app 容器中
+    const routerView = (localhash) => {
+      const index = routes.findIndex((item) => {
+        return '#' + item.path === localhash
+      })
+      app.innerHTML = routes[index].component()
+    }
+  </script>
+</body>
+
+</html> -->

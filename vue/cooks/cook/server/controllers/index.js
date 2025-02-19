@@ -1,10 +1,10 @@
-import mysql from 'mysql2/promise';
-const dataBase = require('../config/dataBase.js');
+const mysql = require('mysql2/promise');
+const dataBase = require('../config/index.js');
 
 // 创建连接池
 const pool = mysql.createPool({
   host: dataBase.HOST,
-  user: dataBase.USER,
+  user: dataBase.USERNAME,
   password: dataBase.PASSWORD,
   database: dataBase.DATABASE,
   port: dataBase.PORT
@@ -26,6 +26,10 @@ const allServices = {
 
 // 获取全部菜谱
 const getAllCooks = () => {
-  let _sql = `select * from user`
+  let _sql = `select * from cooks`
   return allServices.query(_sql)
+}
+
+module.exports = {
+  getAllCooks
 }

@@ -1,6 +1,9 @@
 const Koa = require('koa')
 const app = new Koa()
 const useRouters = require('./router/index.js')
+const cors = require('@koa/cors');
+
+app.use(cors()); // 引入cors中间件，解决跨域问题
 
 useRouters(app)
 
