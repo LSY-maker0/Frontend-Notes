@@ -9,12 +9,21 @@
 <script setup>
 import foodStep from '@/components/foodStep.vue'
 import router from '@/router/index.js'
+import { isLogin } from '@/utils/isLogin.js'
+import { showSuccessToast, showToast } from 'vant';
+
 
 const add = () => {
   // 向后端发送一个请求，用户的 id
   // 登录问题
-
   // 跳去登录页面
+  if (isLogin()) {
+
+  } else {
+    router.push({ path: '/login' })
+    showToast('请先登录')
+  }
+
 
 }
 </script>
