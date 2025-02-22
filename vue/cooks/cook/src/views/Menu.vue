@@ -1,71 +1,56 @@
 <template>
   <div class="title">
     我的食谱
-    <div class="add">
+    <div class="add" @click="() => { router.push({ path: '/cookstep' }); }">
       +
     </div>
   </div>
   <van-search v-model="value" shape="round" placeholder="搜索食谱" />
   <div class="main">
-    <div class="item">
+    <div @click="foodDetail(item.id)" v-for="item in data" class="item">
       <div class="pic">
-        <img src="../assets/mpdf_image.png" alt="">
+        <img :src=item.image alt="">
         <div class="time">
-          <i class="iconfont icon-shijian"></i>45分钟
+          <i class="iconfont icon-shijian"></i>{{ item.time }}分钟
         </div>
       </div>
       <div class="content">
         <div class="note">
-          <div class="name">麻婆豆腐</div>
-          <div class="degree">简单</div>
+          <div class="name">{{ item.name }}</div>
+          <div class="degree">{{ item.difficulty }}</div>
         </div>
-        <p>川味经典，麻辣鲜香的下饭神器</p>
-      </div>
-    </div>
-    <div class="item">
-      <div class="pic">
-        <img src="../assets/mpdf_image.png" alt="">
-        <div class="time">
-          <i class="iconfont icon-shijian"></i>45分钟
-        </div>
-      </div>
-      <div class="content">
-        <div class="note">
-          <div class="name">麻婆豆腐</div>
-          <div class="degree">简单</div>
-        </div>
-        <p>川味经典，麻辣鲜香的下饭神器</p>
-      </div>
-    </div>
-    <div class="item">
-      <div class="pic">
-        <img src="../assets/mpdf_image.png" alt="">
-        <div class="time">
-          <i class="iconfont icon-shijian"></i>45分钟
-        </div>
-      </div>
-      <div class="content">
-        <div class="note">
-          <div class="name">麻婆豆腐</div>
-          <div class="degree">简单</div>
-        </div>
-        <p>川味经典，麻辣鲜香的下饭神器</p>
+        <p>{{ item.description }}</p>
       </div>
     </div>
   </div>
 
 
-
-
 </template>
 
 <script setup>
-// import { getAllCooks } from '@/api/index.js'
-// import { onMounted } from 'vue';
-// onMounted(async () => {
-//   const res = await getAllCooks()
-//   console.log(res);
-// })
+import { getAllCooks } from '@/api/index.js'
+import { onMounted, ref } from 'vue';
+import { useRouter } from 'vue-router'
+
+const router = useRouter()
+const data = ref({})
+
+onMounted(async () => {
+  const userInfoString = localStorage.getItem('userInfo');
+  const userInfo = JSON.parse(userInfoString)
+  // console.log(userInfo.id);
+
+  const res = await getAllCooks(userInfo.id)
+  console.log(res);
+  data.value = res.data
+
+})
+
+const foodDetail = async (id) => {
+  const token = localStorage.getItem('token')
+  router.push({ path: '/foodDetail', query: { id: id, token: token } })
+  // router.push(`/foodDetail/${id}`)
+}
 
 </script>
 
@@ -111,6 +96,8 @@
     .pic {
       width: 100%;
       position: relative;
+      height: 160px;
+      overflow: hidden;
 
       img {
         width: 100%;
@@ -162,7 +149,6 @@
       }
 
       p {
-        margin-top: 8px;
         font-weight: 400;
         font-size: 14px;
         color: #4B5563;

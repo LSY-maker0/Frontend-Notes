@@ -1,10 +1,11 @@
 <template>
   <div class="title">
     <div class="name">
-      红烧排骨
+      {{ data.name }}
     </div>
     <div class="time">
-      <i class="iconfont icon-shijian1"></i>总时长 35分钟
+      <i class="iconfont icon-shijian1"></i>总时长 {{ data.time }}分钟
+      <i class="iconfont icon-nandukong-copy"></i>难度系数 {{ data.difficulty }}
     </div>
   </div>
   <div class="pic">
@@ -17,42 +18,37 @@
     <div class="sort">
       <div class="ingredient-main">
         <p>主料</p>
-        <div class="item">
-          <div class="name">排骨</div>
-          <div class="amount">300克</div>
+        <div v-for="key in Object.keys(data.material)" :key="key" class="item">
+          <div class="name">{{ key }}</div>
+          <div class="amount">{{ data.material[key] }}</div>
         </div>
       </div>
       <div class="ingredient-taste">
         <p>调味料</p>
-        <div class="item">
-          <div class="name">生抽</div>
-          <div class="amount">15ml</div>
-        </div>
-        <div class="item">
-          <div class="name">料酒</div>
-          <div class="amount">10ml</div>
+        <div v-for="key in Object.keys(props.msg.flavor)" class="item">
+          <div class="name">{{ key }}</div>
+          <div class="amount">{{ props.msg.flavor[key] }}</div>
         </div>
       </div>
     </div>
-
   </div>
   <div class="step">
     <div class="step-title">烹饪步骤</div>
-    <div class="step-container">
+    <div v-for="item in data.steps" class="step-container">
       <div class="step-item">
-        <div class="step-number">1</div>
+        <div class="step-number">{{ item.step }}</div>
         <div class="step-content">
           <div class="picture">
             <img src="@/assets/steps.png" alt="">
           </div>
-          <p>清洗排骨</p>
-          <div class="desc">将排骨用清水冲洗干净，沥干水分, 将排骨用清水冲洗干净，沥干水分</div>
+          <p>{{ item.name }}</p>
+          <div class="desc">{{ item.description }}</div>
           <div class="time-temp">
             <div class="mount">
-              <i class="iconfont icon-shijian1"></i>5分钟
+              <i class="iconfont icon-shijian1"></i>{{ item.time }}
             </div>
             <div class="temp">
-              <i class="iconfont icon-wendu"></i>常温
+              <i class="iconfont icon-wendu"></i>{{ item.temp }}
             </div>
           </div>
         </div>
@@ -64,14 +60,23 @@
       烹饪小贴士
     </div>
     <div class="tips-container">
-      <p><i class="iconfont icon-weibiaoti-"></i>焯水时加入适量姜片可以去腥</p>
-      <p><i class="iconfont icon-weibiaoti-"></i>炖煮时火候要控制得当，火太大容易煮散</p>
-      <p><i class="iconfont icon-weibiaoti-"></i>最后收汁时可以加入适量白糖提鲜</p>
+      <p v-for="item in data.tips"><i class="iconfont icon-weibiaoti-"></i>{{ item.description }}</p>
     </div>
   </div>
 </template>
 
 <script setup>
+import { ref, watch } from 'vue'
+
+const data = ref({})
+const props = defineProps({
+  msg: {
+    type: Object,
+    required: true
+  }
+})
+data.value = props.msg
+
 
 </script>
 
@@ -100,6 +105,10 @@
 
     i {
       margin-right: 5px;
+    }
+
+    .icon-nandukong-copy {
+      margin-left: 20px;
     }
   }
 }
@@ -275,6 +284,7 @@
 
     p {
       margin-bottom: 8px;
+      line-height: 20px;
 
       i {
         margin-right: 5px;

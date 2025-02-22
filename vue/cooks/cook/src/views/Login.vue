@@ -12,15 +12,20 @@
       <div :class="{ 'active': currentTag === 'register' }" @click="changeTag('register')">注册</div>
     </div>
     <div class="login" v-if="currentTag === 'login'">
-      <van-form @submit="onLogin">
+      <van-form>
         <van-cell-group inset>
-          <van-field v-model="username" label-width="50px" name="username" label="用户名" placeholder="请输入用户名"
-            :rules="[{ required: true, message: '请填写用户名' }]" style="margin-bottom: 8px;" />
+          <van-field v-model="username" label-width="50px" name="username" label="账号" placeholder="请输入账号"
+            style="margin-bottom: 8px;" />
           <van-field v-model="password" label-width="50px" type="password" name="password" label="密码" placeholder="密码"
-            :rules="[{ required: true, message: '请填写密码' }]" style="margin-bottom: 8px;" />
+            style="margin-bottom: 8px;" />
         </van-cell-group>
+        <div class="remember-forget">
+          <div class="remember" @click="toggleCheckbox"><input type="checkbox" v-model="isChecked"
+              style="width: 14.5px;height: 14.5px;">记住我</div>
+          <div class="forget">忘记密码？</div>
+        </div>
         <div>
-          <van-button round block type="primary" native-type="submit" style="background-color: #FF6B35;">
+          <van-button @click="login" round block type="primary" native-type="submit" style="background-color: #FF6B35;">
             登录
           </van-button>
         </div>
@@ -29,12 +34,11 @@
     <div class="register" v-else>
       <van-form @submit="onRegister">
         <van-cell-group inset>
-          <van-field v-model="username" label-width="50px" name="username" label="用户名" placeholder="请输入用户名"
-            :rules="[{ required: true, message: '请填写用户名' }]" style="margin-bottom: 8px;" />
+          <van-field v-model="username" label-width="50px" name="username" label="账号" placeholder="请输入账号"
+            style="margin-bottom: 8px;" />
           <van-field v-model="password" label-width="50px" type="password" name="password" label="密码" placeholder="密码"
-            :rules="[{ required: true, message: '请填写密码' }]" style="margin-bottom: 8px;" />
-          <van-field v-model="verifyCode" type="text" name="verifyCode" placeholder="验证码"
-            :rules="[{ required: true, message: '请填写验证码' }]">
+            style="margin-bottom: 8px;" />
+          <van-field v-model="verifyCode" type="text" name="verifyCode" placeholder="验证码">
             <template #button>
               <verifyImg ref="verifyImgRef" />
             </template>
@@ -54,44 +58,67 @@
 
 
 <script setup>
-import { ref } from 'vue'
+import { ref } from 'vue';
 import verifyImg from '@/components/verifyCode.vue';
+import { showFailToast, showSuccessToast } from 'vant';
+import md5 from 'js-md5';
+import { userLogin } from '@/api/index.js'
+import { useRouter } from 'vue-router';
+
+const username = ref('')
+const password = ref('')
 
 const currentTag = ref('login')
+const isChecked = ref(false)
+const router = useRouter()
 const changeTag = (tag) => {
   currentTag.value = tag
 }
+const toggleCheckbox = () => {
+  isChecked.value = !isChecked.value
+}
 
-const onRegister = (values) => {
-  // console.log('submit', values);
-  // console.log(verifyImgRef.value.verifyCode);
-  // 发注册的接口请求
-  if (values.verifyCode === verifyImgRef.value.verifyCode) {  // 允许注册
-    // 将账号和密码发送给后端
-    axios.post('/api/register', {
-      username: values.username,
-      password: values.password
-    }).then(res => {
-      console.log(res);
-      showSuccessToast(res.msg)
-      currentTag.value = 'login';
-    })
 
+// const onRegister = (values) => {
+//   // console.log('submit', values);
+//   // console.log(verifyImgRef.value.verifyCode);
+//   // 发注册的接口请求
+//   if (values.verifyCode === verifyImgRef.value.verifyCode) {  // 允许注册
+//     // 将账号和密码发送给后端
+//     axios.post('/api/register', {
+//       username: values.username,
+//       password: values.password
+//     }).then(res => {
+//       console.log(res);
+//       showSuccessToast(res.msg)
+//       currentTag.value = 'login';
+//     })
+
+//   }
+// };
+
+const login = async () => {
+  if (username.value === '' || password.value === '') {
+    showFailToast('账号或密码为空');
+    return;
   }
-};
+  // 发送登录请求
+  const res = await userLogin({ username: username.value, password: md5(password.value) })
+  console.log(res);
 
-const onLogin = async (values) => {
-  console.log(values);
-  // '/api/user/login'
 
-  const res = await axios.post('/api/login', {
-    username: values.username,
-    password: values.password
-  })
-  // 保存 token
-  localStorage.setItem('token', res.data.token);
-  router.push('/home')
+  if (isChecked.value) {
+    localStorage.setItem('token', res.token)
+  } else {
+    localStorage.removeItem('token')
+    sessionStorage.setItem('token', res.token)
+  }
 
+  localStorage.setItem('userInfo', JSON.stringify(res.data))
+
+  showSuccessToast('登录成功');
+
+  router.back();
 }
 </script>
 
@@ -163,7 +190,27 @@ const onLogin = async (values) => {
   .login,
   .register {
     margin-top: 12px;
+  }
 
+  .login {
+    .remember-forget {
+      margin: 16px 0;
+      padding: 0 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 14px;
+
+      .remember {
+        color: #4B5563;
+        display: flex;
+        align-items: center;
+      }
+
+      .forget {
+        color: #FF6B35
+      }
+    }
   }
 
 }

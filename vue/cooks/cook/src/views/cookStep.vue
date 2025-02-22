@@ -1,24 +1,70 @@
 <template>
   <van-nav-bar title="烹饪步骤" left-text="返回" left-arrow @click-left="() => { router.back() }" />
-  <div class="main">
-    <foodStep></foodStep>
+  <div v-if="display" class="inputCook">
+    <div class="pic">
+      <img src="../assets/inputCook.png" alt="">
+    </div>
+    <input type="text" placeholder="请输入菜品名称" v-model="dishName">
+    <van-button class="btn" type="primary" color="#FF6B6B" @click="cookStep">开始生成</van-button>
   </div>
-  <van-button @click="add" type="primary" size="large">添加到我的食谱</van-button>
+  <div v-else class="main">
+    <foodStep :msg="data"></foodStep>
+    <van-button @click="add" type="primary" size="large">添加到我的食谱</van-button>
+  </div>
 </template>
 
 <script setup>
 import foodStep from '@/components/foodStep.vue'
 import router from '@/router/index.js'
 import { isLogin } from '@/utils/isLogin.js'
-import { showSuccessToast, showToast } from 'vant';
+import { showSuccessToast, showToast, showLoadingToast, closeToast } from 'vant';
+import { ref } from 'vue'
+import { generateStep, addCook } from '@/api'
 
+const dishName = ref('')
+const display = ref(true)
+const data = ref(null)
 
-const add = () => {
+const cookStep = async () => {
+  // 显示加载中的提示
+  showLoadingToast('AI生成步骤中');
+
+  try {
+    const res = await generateStep(dishName.value);
+
+    if (res && res.data) {
+      closeToast();
+      data.value = res.data;
+      display.value = false;
+      // 请求成功后显示成功的提示
+      showSuccessToast('生成步骤成功');
+    } else {
+      // 如果没有返回有效的数据，显示错误信息
+      showToast('未能获取到烹饪步骤，请稍后再试');
+    }
+  } catch (error) {
+    // 请求失败时显示错误信息
+    console.error('请求失败:', error);
+    showToast('请求失败，请检查网络连接');
+  }
+};
+
+const add = async () => {
   // 向后端发送一个请求，用户的 id
   // 登录问题
   // 跳去登录页面
   if (isLogin()) {
+    const res = await addCook({
+      userId: 1, // 获取用户 id
+      steps: data.value
+    })
+    console.log(res);
 
+    if (res) {
+      showSuccessToast(res.message)
+    } else {
+      showToast(res.message)
+    }
   } else {
     router.push({ path: '/login' })
     showToast('请先登录')
@@ -29,6 +75,43 @@ const add = () => {
 </script>
 
 <style lang="less" scoped>
+.inputCook {
+  margin: 10px 20px;
+
+  .pic {
+    height: 200px;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+
+    img {
+      height: 100%;
+      margin: 0 auto;
+    }
+  }
+
+  input {
+    width: 100%;
+    height: 45px;
+    border: 1px solid #E5E7EB;
+    border-radius: 12px;
+    padding: 0 16px;
+    box-sizing: border-box;
+    font-size: 15px;
+  }
+
+  ::placeholder {
+    color: #9CA3AF;
+    font-size: 15px;
+    font-weight: normal;
+  }
+
+  .btn {
+    margin-top: 20px;
+    width: 100%;
+  }
+}
+
 .main {
   background-color: #F0F1F2; // 设置整个页面的背景颜色
   min-height: 100vh; // 确保有足够的高度覆盖整个视口

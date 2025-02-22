@@ -26,7 +26,7 @@
           <p>菜谱推荐</p>
         </li>
         <li @click="() => {
-          router.push({ path: '/cookStep' });
+          router.push({ path: '/cookstep' });
         }">
           <img src="@/assets/step.svg" alt="Function 1">
           <p>烹饪步骤</p>
@@ -50,6 +50,17 @@
 <script setup>
 import recommend from '@/components/recommend.vue';
 import router from '@/router/index.js';
+import axios from '@/api/axios.js';
+
+// const step = async () => {
+//   // 发送请求
+//   const msg = {
+//     role: "user",
+//     content: "1+1等于几"
+//   }
+//   const res = await axios.post('http://localhost:3000/cook/cookStep', msg)
+//   // console.log(res);
+// }
 
 </script>
 

@@ -3,7 +3,7 @@ import { createRouter, createWebHistory } from "vue-router";
 const routes = [
   {
     path: '/',
-    redirect: '/login',
+    redirect: '/home',
   },
   {
     path: '/home',
@@ -39,6 +39,12 @@ const routes = [
     path: '/login',
     name: 'Login',
     component: () => import('@/views/Login.vue'),
+  },
+  {
+    path: '/foodDetail',
+    name: 'foodDetail',
+    component: () => import('@/views/foodDetail.vue'),
+    props: route => ({ id: route.query.id, token: route.query.token }) // 使用查询参数作为 props
   }
 ]
 

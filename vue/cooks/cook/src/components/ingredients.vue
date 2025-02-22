@@ -57,6 +57,7 @@
 <script setup>
 import { ref } from 'vue'
 import foodCard from '@/components/foodCard.vue';
+
 const flag = ref('nutrition'); // 默认显示营养成分
 
 const change = (item) => {

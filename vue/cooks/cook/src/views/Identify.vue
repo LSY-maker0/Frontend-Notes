@@ -19,7 +19,6 @@ import ingredients from '@/components/ingredients.vue'
 import { ref } from 'vue'
 import { main } from '@/utils/foodRecognize.js'
 import { showSuccessToast } from 'vant'
-import axios from 'axios'
 
 const onClickLeft = () => {
   router.back()
