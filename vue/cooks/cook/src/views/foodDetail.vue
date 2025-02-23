@@ -6,15 +6,14 @@
 <script setup>
 import foodStep from '@/components/foodStep.vue'
 import { onMounted, ref } from 'vue'
-import { useRoute, useRouter } from 'vue-router'
+import { useRoute } from 'vue-router'
+import router from '@/router/index.js';
 import { getCookById } from '@/api/index.js'
 import { isLogin } from '@/utils/isLogin.js'
 
 
 // 当前路由信息
 const route = useRoute()
-// 路由实例对象
-const router = useRouter()
 
 const flag = ref(false)
 const data = ref({})

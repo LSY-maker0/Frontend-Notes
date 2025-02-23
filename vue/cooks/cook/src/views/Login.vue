@@ -63,14 +63,13 @@ import verifyImg from '@/components/verifyCode.vue';
 import { showFailToast, showSuccessToast } from 'vant';
 import md5 from 'js-md5';
 import { userLogin } from '@/api/index.js'
-import { useRouter } from 'vue-router';
+import router from '@/router/index.js';
 
 const username = ref('')
 const password = ref('')
 
 const currentTag = ref('login')
 const isChecked = ref(false)
-const router = useRouter()
 const changeTag = (tag) => {
   currentTag.value = tag
 }

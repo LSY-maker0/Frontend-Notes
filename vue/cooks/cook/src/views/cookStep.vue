@@ -18,12 +18,23 @@ import foodStep from '@/components/foodStep.vue'
 import router from '@/router/index.js'
 import { isLogin } from '@/utils/isLogin.js'
 import { showSuccessToast, showToast, showLoadingToast, closeToast } from 'vant';
-import { ref } from 'vue'
+import { ref, onMounted } from 'vue'
+import { useRoute } from 'vue-router'
 import { generateStep, addCook } from '@/api'
 
+const route = useRoute()
 const dishName = ref('')
 const display = ref(true)
 const data = ref(null)
+
+// 检查是否通过路径或查询参数传递了菜名
+onMounted(() => {
+  const passedDishName = route.query.dishName;
+  if (passedDishName) {
+    dishName.value = decodeURIComponent(passedDishName); // 解码可能的URL编码
+    cookStep(); // 自动调用方法开始生成步骤
+  }
+});
 
 const cookStep = async () => {
   // 显示加载中的提示

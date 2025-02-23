@@ -238,6 +238,69 @@ router.get('/getCookById', verify(), async (ctx, next) => {
   }
 })
 
+// deepseek获取每日推荐
+router.get('/getRecommend', async (ctx, next) => {
+  console.log(111);
+
+  const msg = '请帮我推荐一道菜，并提供以下信息：该菜的图片URL、菜品名称、简短描述（8个字）、制作所需时间、制作难度等级。请将这些信息以JSON格式返回。例如{"image":"https://imgs.699pic.com/images/500/712/940.jpg!list1x.v2","name":"菜品名称","description":"菜品描述（8个字，优雅一点）,"time":"制作时长","difficulty":"制作难度"}'
+  const data = {
+    model: 'deepseek-r1:1.5b', // 模型名称
+    messages: [
+      {
+        role: 'user', // 角色
+        content: msg
+      }
+    ],
+    stream: false // 是否流式返回
+  }
+  // 跟 deepseek 模型进行通信
+  const response = await axios.post("http://localhost:11434/api/chat", data)
+  // console.log(response.data.message.content);
+
+  const content = response.data.message.content;
+  // 使用正则表达式移除<think>标签和其内部的所有内容
+  const cookData = content.replace(/<think>[\s\S]*<\/think>\s*/gi, '').trim();
+  const jsonStart = '```json';
+  const jsonEnd = '```';
+  try {
+    let cleanJsonString = cookData.replace(jsonStart, '').replace(jsonEnd, '').trim();
+    const msg = JSON.parse(cleanJsonString)
+    console.log(msg);
+
+    ctx.body = {
+      code: 200,
+      data: msg,
+      message: '查询成功'
+    }
+  } catch (error) {
+    ctx.body = {
+      code: 500,
+      message: '返回数据格式有误'
+    }
+  }
+})
+
+
+// 根据id删除某个菜
+router.delete('/deleteCookById', verify(), async (ctx, next) => {
+  console.log(1111111111);
+
+  const { id } = ctx.query
+  const username = ctx.username
+
+  try {
+    await deleteCook(id, username)
+    ctx.body = {
+      code: 200,
+      message: '删除成功'
+    }
+  } catch (error) {
+    ctx.body = {
+      code: 500,
+      message: '服务器异常'
+    }
+  }
+})
 
 module.exports = {
   cookRouter: router

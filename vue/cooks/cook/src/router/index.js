@@ -31,9 +31,10 @@ const routes = [
     component: () => import('@/views/Identify.vue'),
   },
   {
-    path: '/cookstep',
+    path: '/cookStep',
     name: 'cookStep',
     component: () => import('@/views/cookStep.vue'),
+    props: route => ({ dishName: route.query.dishName }) // 使用查询参数作为 props
   },
   {
     path: '/login',

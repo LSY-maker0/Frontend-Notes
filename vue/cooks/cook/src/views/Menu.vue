@@ -23,16 +23,13 @@
       </div>
     </div>
   </div>
-
-
 </template>
 
 <script setup>
 import { getAllCooks } from '@/api/index.js'
 import { onMounted, ref } from 'vue';
-import { useRouter } from 'vue-router'
+import router from '@/router/index.js';
 
-const router = useRouter()
 const data = ref({})
 
 onMounted(async () => {
@@ -47,7 +44,7 @@ onMounted(async () => {
 })
 
 const foodDetail = async (id) => {
-  const token = localStorage.getItem('token')
+  const token = localStorage.getItem('token') || sessionStorage.getItem('token')
   router.push({ path: '/foodDetail', query: { id: id, token: token } })
   // router.push(`/foodDetail/${id}`)
 }

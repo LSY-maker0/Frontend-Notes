@@ -57,7 +57,6 @@ const handleAfterRead = (file) => {
   }
 }
 
-
 // const onRecognize = async (file) => {
 //   if (fileList.value.length > 0) {
 //     loading.value = true;

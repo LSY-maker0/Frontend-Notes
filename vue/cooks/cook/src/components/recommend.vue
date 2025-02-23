@@ -6,14 +6,14 @@
         <img src="@/assets/tomatoes.png" alt="">
       </div>
       <div class="msg">
-        <p>经典红烧肉</p>
-        <span>传统美味，入口即化</span>
+        <p>红烧牛肉</p>
+        <span>鲜嫩多汁，色香味俱全。</span>
         <div class="other">
-          <div class="collect">
-            <i class="iconfont icon-shoucang"></i>58收藏
-          </div>
-          <div class="time">
+          <div>
             <i class="iconfont icon-shijian"></i>45分钟
+          </div>
+          <div class="difficulty">
+            <i class="iconfont icon-shoucang"></i>难度：中等
           </div>
         </div>
       </div>
@@ -22,7 +22,16 @@
 </template>
 
 <script setup>
+// import { ref } from 'vue'
 
+// const data = ref({})
+// const props = defineProps({
+//   msg: {
+//     type: Object,
+//     required: true
+//   }
+// })
+// data.value = props.msg
 </script>
 
 <style lang="less" scoped>
@@ -78,7 +87,7 @@
         height: 0.67rem;
         line-height: 0.67rem;
 
-        .time {
+        .difficulty {
           margin-left: 18px;
 
           .iconfont {

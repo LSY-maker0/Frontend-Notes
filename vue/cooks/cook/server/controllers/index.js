@@ -76,6 +76,8 @@ const getCookById = (id, username) => {
   return allServices.query(_sql)
 }
 
+// 根据id删除某个菜
+
 
 module.exports = {
   getAllCooks,

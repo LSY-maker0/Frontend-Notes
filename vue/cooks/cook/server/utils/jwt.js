@@ -8,7 +8,7 @@ function sign(option) {
 
 function verify() {
   return async (ctx, next) => {
-    let token = ctx.query.token
+    let token = ctx.query.token || ctx.request.headers.authorization
     console.log(token);
 
     if (token) {

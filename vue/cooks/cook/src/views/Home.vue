@@ -33,7 +33,7 @@
         </li>
       </ul>
     </div>
-    <recommend></recommend>
+    <recommend @click="router.push({ path: '/cookStep', query: { dishName: '西红柿炒蛋' } })"></recommend>
     <div class="tip">
       <div class="title">
         健康小贴士
@@ -50,17 +50,16 @@
 <script setup>
 import recommend from '@/components/recommend.vue';
 import router from '@/router/index.js';
-import axios from '@/api/axios.js';
+import { getRecommend } from '@/api'
+import { onMounted, ref } from 'vue';
 
-// const step = async () => {
-//   // 发送请求
-//   const msg = {
-//     role: "user",
-//     content: "1+1等于几"
-//   }
-//   const res = await axios.post('http://localhost:3000/cook/cookStep', msg)
-//   // console.log(res);
-// }
+// const data = ref('')
+
+// onMounted(async () => {
+//   const res = await getRecommend()
+//   console.log(res)
+//   data.value = res.data
+// })
 
 </script>
 
@@ -171,6 +170,7 @@ import axios from '@/api/axios.js';
     }
 
     .text {
+      padding: 25px;
       font-weight: 400;
       font-size: 14px;
       color: #374151;
