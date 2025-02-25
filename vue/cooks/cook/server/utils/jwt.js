@@ -8,17 +8,14 @@ function sign(option) {
 
 function verify() {
   return async (ctx, next) => {
-    let token = ctx.query.token || ctx.request.headers.authorization
-    console.log(token);
+    let token = ctx.request.headers.authorization
+    // console.log(token);
 
     if (token) {
       // 校验
       try {
-        console.log(token);
-
         const decoded = jwt.verify(token, 'abc')
         if (decoded.username) {    // 合法的 token
-          // console.log(decoded.username);  // 用户的账号
           ctx.username = decoded.username
           await next()
         }

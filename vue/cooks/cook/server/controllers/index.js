@@ -37,10 +37,10 @@ const userLogin = (username, password) => {
 }
 
 // 添加一个菜谱
-const addCook = async (userId, data) => {
+const addCook = async (username, data) => {
   // 不需要对整个 data 进行序列化，只需要序列化特定字段
   const params = [
-    userId,
+    username,
     data.name,           // 直接从 data 对象中获取值
     data.time,
     data.image,

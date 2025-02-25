@@ -164,13 +164,13 @@ router.get('/generateStep', async (ctx) => {
 })
 
 // 获取我的食谱
-router.get('/getAllCooks', async (ctx, next) => {
+router.get('/getAllCooks', verify(), async (ctx, next) => {
   try {
     const { id } = ctx.query
+    console.log(id);
+
 
     const res = await getAllCooks(id)
-    // console.log(res);
-    // console.log(JSON.stringify(res[0].steps[1].name));
     if (res.length) {
       ctx.body = {
         code: 200,
@@ -194,10 +194,14 @@ router.get('/getAllCooks', async (ctx, next) => {
 })
 
 // 添加一个食谱
-router.post('/addCook', async (ctx, next) => {
-  const { userId, steps } = ctx.request.body
+router.post('/addCook', verify(), async (ctx, next) => {
+  const { steps } = ctx.request.body
+  const username = ctx.username
+  console.log(username);
 
-  const res = await addCook(userId, steps)
+  const res = await addCook(username, steps)
+  console.log(res);
+
   try {
     ctx.body = {
       code: 200,
@@ -214,12 +218,8 @@ router.post('/addCook', async (ctx, next) => {
 
 // 根据id获取菜谱
 router.get('/getCookById', verify(), async (ctx, next) => {
-  // const { id, token } = ctx.query
-  // console.log(id, token);
-  // console.log(ctx.username);
   const { id } = ctx.query
   const username = ctx.username
-
   const res = await getCookById(id, username)
   console.log(res);
 

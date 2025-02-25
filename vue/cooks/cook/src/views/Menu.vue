@@ -33,19 +33,27 @@ import router from '@/router/index.js';
 const data = ref({})
 
 onMounted(async () => {
+  // 判断是否登录了
+  // 获取用户信息
+  const token = localStorage.getItem('token') || sessionStorage.getItem('token')
+  if (!token) {
+    router.push('/login')
+    return
+  }
+
   const userInfoString = localStorage.getItem('userInfo');
   const userInfo = JSON.parse(userInfoString)
-  // console.log(userInfo.id);
 
-  const res = await getAllCooks(userInfo.id)
+  const res = await getAllCooks(userInfo.id)   // 改为用户名
+  if (!res) {
+    router.push('/login')
+  }
   console.log(res);
   data.value = res.data
-
 })
 
 const foodDetail = async (id) => {
-  const token = localStorage.getItem('token') || sessionStorage.getItem('token')
-  router.push({ path: '/foodDetail', query: { id: id, token: token } })
+  router.push({ path: '/foodDetail', query: { id } })
   // router.push(`/foodDetail/${id}`)
 }
 

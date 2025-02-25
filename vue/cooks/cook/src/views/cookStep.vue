@@ -66,7 +66,6 @@ const add = async () => {
   // 跳去登录页面
   if (isLogin()) {
     const res = await addCook({
-      userId: 1, // 获取用户 id
       steps: data.value
     })
     console.log(res);

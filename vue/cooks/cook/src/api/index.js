@@ -23,7 +23,7 @@ export const generateStep = async (cookName) => {
 
 // 添加生成的菜谱
 export const addCook = async (params) => {
-  // console.log(params);
+  console.log(params);
   return await axios.post('/cook/addCook', params)
 }
 
@@ -36,13 +36,11 @@ export const getCookById = async (id, token) => {
 }
 
 // 获取每日推荐
-
 export const getRecommend = async () => {
   return await axios.get('/cook/getRecommend')
 }
 
 // 根据id删除一道菜名
-
 export const deleteCookById = async (id, token) => {
   return await axios.delete('/cook/deleteCookById', {
     params: { id, token }

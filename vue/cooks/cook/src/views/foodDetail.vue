@@ -22,7 +22,7 @@ onMounted(async () => {
   if (isLogin()) {
     console.log(route.query.token);
 
-    const res = await getCookById(route.query.id, route.query.token)
+    const res = await getCookById(route.query.id)
     data.value = res.data;
     flag.value = true;
     console.log(data.value);
