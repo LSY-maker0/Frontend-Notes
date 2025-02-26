@@ -44,7 +44,7 @@ onMounted(async () => {
   const userInfoString = localStorage.getItem('userInfo');
   const userInfo = JSON.parse(userInfoString)
 
-  const res = await getAllCooks(userInfo.id)   // 改为用户名
+  const res = await getAllCooks(userInfo.id)
   if (!res) {
     router.push('/login')
   }

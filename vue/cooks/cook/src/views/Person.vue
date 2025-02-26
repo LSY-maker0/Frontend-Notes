@@ -16,9 +16,6 @@
 
   <div v-show="flag" class="function">
     <div @click="change" class="item">
-      切换账号
-    </div>
-    <div @click="exit" class="item">
       退出账号
     </div>
   </div>

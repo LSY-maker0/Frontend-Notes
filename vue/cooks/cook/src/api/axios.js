@@ -8,6 +8,8 @@ import { showToast } from 'vant';
 
 // 请求拦截  （带个 token 过去）
 axios.interceptors.request.use(req => {
+  console.log(1111111111111);
+
   // 在发送请求之前做些什么 
   let token = localStorage.getItem('token') || sessionStorage.getItem('token')
   if (token) {

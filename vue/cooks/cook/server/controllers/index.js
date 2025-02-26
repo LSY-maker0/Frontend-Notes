@@ -30,11 +30,34 @@ const getAllCooks = (id) => {
   return allServices.query(_sql)
 }
 
-// 判断是否存在
+// 登录存在
 const userLogin = (username, password) => {
   let _sql = `select * from users where username='${username}' and password='${password}';`
   return allServices.query(_sql)
 }
+
+// 注册
+const userRegister = async (username, password) => {
+  // 检查用户名是否存在的SQL查询
+  let checkSql = `SELECT COUNT(*) AS count FROM users WHERE username = ?`;
+
+  // 执行查询
+  let result = await allServices.query(checkSql, [username]);
+
+  // 检查查询结果
+  if (result[0].count > 0) {
+    // 用户名已存在
+    return {
+      code: 202,
+      message: '该用户名已存在'
+    }
+  } else {
+    // 用户名不存在，执行插入操作
+    let insertSql = `INSERT INTO users (username, password) VALUES (?, ?)`;
+    return await allServices.query(insertSql, [username, password]);
+  }
+};
+
 
 // 添加一个菜谱
 const addCook = async (username, data) => {
@@ -83,5 +106,6 @@ module.exports = {
   getAllCooks,
   userLogin,
   addCook,
-  getCookById
+  getCookById,
+  userRegister
 }

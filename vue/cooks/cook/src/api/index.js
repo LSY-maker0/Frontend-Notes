@@ -9,10 +9,17 @@ export const getAllCooks = async (id) => {
 }
 
 // 登录接口
-
 export const userLogin = async (params) => {
   return await axios.post('/user/login', params)
 }
+
+// 注册接口
+
+export const userRegister = async (params) => {
+  return await axios.post('/user/userRegister', params)
+}
+
+
 
 // 根据菜名生成步骤
 export const generateStep = async (cookName) => {
@@ -23,7 +30,6 @@ export const generateStep = async (cookName) => {
 
 // 添加生成的菜谱
 export const addCook = async (params) => {
-  console.log(params);
   return await axios.post('/cook/addCook', params)
 }
 

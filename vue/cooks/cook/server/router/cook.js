@@ -197,10 +197,10 @@ router.get('/getAllCooks', verify(), async (ctx, next) => {
 router.post('/addCook', verify(), async (ctx, next) => {
   const { steps } = ctx.request.body
   const username = ctx.username
-  console.log(username);
+  // console.log(username);
 
   const res = await addCook(username, steps)
-  console.log(res);
+  console.log(res, 1111);
 
   try {
     ctx.body = {
@@ -221,7 +221,6 @@ router.get('/getCookById', verify(), async (ctx, next) => {
   const { id } = ctx.query
   const username = ctx.username
   const res = await getCookById(id, username)
-  console.log(res);
 
   try {
     ctx.body = {

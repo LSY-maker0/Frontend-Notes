@@ -1,7 +1,7 @@
 // 定义跟用户相关的路由
 const Router = require('koa-router');
 const router = new Router();
-const { userLogin } = require('../controllers/index.js'); // 引入 userLogin 
+const { userLogin, userRegister } = require('../controllers/index.js'); // 引入 userLogin 
 const { sign } = require('../utils/jwt.js');
 
 router.prefix('/user')
@@ -46,6 +46,33 @@ router.post('/login', async (ctx, next) => {
       message: '服务器异常'
     }
   }
+})
+
+router.post('/userRegister', async (ctx, next) => {
+  const { username, password } = ctx.request.body
+  console.log(username, password);
+  const res = await userRegister(username, password)
+  console.log(res);
+
+  try {
+    if (res.code === 400) {
+      ctx.body = {
+        code: 202,
+        message: '用户名已存在'
+      }
+    } else {
+      ctx.body = {
+        code: 200,
+        message: '注册成功'
+      }
+    }
+  } catch {
+    ctx.body = {
+      code: 500,
+      message: '服务器异常'
+    }
+  }
+
 })
 
 module.exports = {

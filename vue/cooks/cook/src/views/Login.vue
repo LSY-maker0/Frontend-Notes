@@ -32,13 +32,13 @@
       </van-form>
     </div>
     <div class="register" v-else>
-      <van-form @submit="onRegister">
+      <van-form>
         <van-cell-group inset>
           <van-field v-model="username" label-width="50px" name="username" label="账号" placeholder="请输入账号"
             style="margin-bottom: 8px;" />
           <van-field v-model="password" label-width="50px" type="password" name="password" label="密码" placeholder="密码"
             style="margin-bottom: 8px;" />
-          <van-field v-model="verifyCode" type="text" name="verifyCode" placeholder="验证码">
+          <van-field v-model="verifycode" type="text" name="verifyCode" placeholder="验证码">
             <template #button>
               <verifyImg ref="verifyImgRef" />
             </template>
@@ -46,7 +46,8 @@
         </van-cell-group>
 
         <div style="margin: 16px;">
-          <van-button round block type="primary" native-type="submit" style="background-color: #FF6B35;">
+          <van-button @click="register" round block type="primary" native-type="submit"
+            style="background-color: #FF6B35;">
             注册
           </van-button>
         </div>
@@ -62,11 +63,14 @@ import { ref } from 'vue';
 import verifyImg from '@/components/verifyCode.vue';
 import { showFailToast, showSuccessToast } from 'vant';
 import md5 from 'js-md5';
-import { userLogin } from '@/api/index.js'
+import { userLogin, userRegister } from '@/api/index.js'
 import router from '@/router/index.js';
 
 const username = ref('')
 const password = ref('')
+const verifyImgRef = ref(null)
+
+const verifycode = ref('')
 
 const currentTag = ref('login')
 const isChecked = ref(false)
@@ -76,25 +80,6 @@ const changeTag = (tag) => {
 const toggleCheckbox = () => {
   isChecked.value = !isChecked.value
 }
-
-
-// const onRegister = (values) => {
-//   // console.log('submit', values);
-//   // console.log(verifyImgRef.value.verifyCode);
-//   // 发注册的接口请求
-//   if (values.verifyCode === verifyImgRef.value.verifyCode) {  // 允许注册
-//     // 将账号和密码发送给后端
-//     axios.post('/api/register', {
-//       username: values.username,
-//       password: values.password
-//     }).then(res => {
-//       console.log(res);
-//       showSuccessToast(res.msg)
-//       currentTag.value = 'login';
-//     })
-
-//   }
-// };
 
 const login = async () => {
   if (username.value === '' || password.value === '') {
@@ -119,6 +104,21 @@ const login = async () => {
 
   router.back();
 }
+
+const register = async () => {
+  // console.log('submit', values);
+  // console.log(verifyImgRef.value.verifyCode);
+  // 发注册的接口请求
+  if (verifycode.value === verifyImgRef.value.verifyCode) {  // 允许注册
+    // 将账号和密码发送给后端
+    const res = await userRegister({ username: username.value, password: md5(password.value) })
+    console.log(res);
+    showSuccessToast(res.message)
+    if (res.code === 200) {
+      currentTag.value = 'login';
+    }
+  }
+};
 </script>
 
 <style lang="less" scoped>
