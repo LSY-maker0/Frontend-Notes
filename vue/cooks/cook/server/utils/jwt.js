@@ -17,10 +17,8 @@ function verify() {
         const decoded = jwt.verify(token, 'abc')
         // console.log(decoded);
 
-
-        if (decoded.username) {    // 合法的 token
-          ctx.username = decoded.username
-          console.log(ctx.username);
+        if (decoded.userId) {    // 合法的 token
+          ctx.userId = decoded.userId
           await next()
         }
 

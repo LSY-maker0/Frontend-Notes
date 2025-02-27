@@ -9,7 +9,8 @@
  3. 如何监听 url 变更
 
  - hash 路由：
- #/home 在浏览器的url中出现 # 号，# 后面的内容会被看作是一个 hash 值，hash 值得变化不会引起页面的
+ #/home 在浏览器的url中出现 # 号，# 后面的内容会被看作是一个 hash 值，hash 值得变化不会引起页面的重新加载
+ 从而直接监听 hashchange 来判断要展示对应的组件
 
 - history 路由：
  首先阻止 a 标签的默认行为，然后使用 history.pushState() 来改变 url 路径，它是不会引起页面重新加载的，

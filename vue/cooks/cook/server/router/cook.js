@@ -166,8 +166,11 @@ router.get('/generateStep', async (ctx) => {
 // 获取我的食谱
 router.get('/getAllCooks', verify(), async (ctx, next) => {
   try {
+    console.log('b');
+
     const { id } = ctx.query
     console.log(id);
+    console.log('a');
 
 
     const res = await getAllCooks(id)
@@ -196,11 +199,10 @@ router.get('/getAllCooks', verify(), async (ctx, next) => {
 // 添加一个食谱
 router.post('/addCook', verify(), async (ctx, next) => {
   const { steps } = ctx.request.body
-  const username = ctx.username
-  // console.log(username);
+  const userId = ctx.userId
+  console.log(userId, 22222);
 
-  const res = await addCook(username, steps)
-  console.log(res, 1111);
+  const res = await addCook(userId, steps)
 
   try {
     ctx.body = {

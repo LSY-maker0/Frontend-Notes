@@ -65,7 +65,10 @@ const add = async () => {
   // 登录问题
   // 跳去登录页面
   if (isLogin()) {
+    const userInfoString = localStorage.getItem('userInfo');
+    const userInfo = JSON.parse(userInfoString)
     const res = await addCook({
+      userId: userInfo.id,
       steps: data.value
     })
     console.log(res);
