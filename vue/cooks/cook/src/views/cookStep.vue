@@ -9,7 +9,7 @@
   </div>
   <div v-else class="main">
     <foodStep :msg="data"></foodStep>
-    <van-button @click="add" type="primary" size="large">添加到我的食谱</van-button>
+    <van-button v-debounce @click="add" type="primary" size="large">添加到我的食谱</van-button>
   </div>
 </template>
 
@@ -17,7 +17,7 @@
 import foodStep from '@/components/foodStep.vue'
 import router from '@/router/index.js'
 import { isLogin } from '@/utils/isLogin.js'
-import { showSuccessToast, showToast, showLoadingToast, closeToast } from 'vant';
+import { showSuccessToast, showToast, showLoadingToast, closeToast, showFailToast } from 'vant';
 import { ref, onMounted } from 'vue'
 import { useRoute } from 'vue-router'
 import { generateStep, addCook } from '@/api'
@@ -73,8 +73,10 @@ const add = async () => {
     })
     console.log(res);
 
-    if (res) {
+    if (res.note === 2) {
       showSuccessToast(res.message)
+    } else if (res.note === 1) {
+      showFailToast(res.message);
     } else {
       showToast(res.message)
     }

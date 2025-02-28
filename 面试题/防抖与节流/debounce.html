@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+
+<body>
+  <button id="btn">提交</button>
+
+  <script>
+    const btn = document.getElementById("btn");
+
+
+    function handle(e, a, b) {
+      console.log('向后端发请求');
+      console.log(e);
+
+    }
+
+    btn.addEventListener("click", debounce(handle, 1000))
+
+    function debounce(fn, wait) {     // 防抖
+      let timer = null
+      return function (...args) {
+        if (timer) clearTimeout(timer)
+        timer = setTimeout(() => {
+          fn.call(this, ...args)
+          // fn.apply(this, args)
+        }, wait)
+      }
+    }
+  </script>
+</body>
+
+</html>

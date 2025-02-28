@@ -7,9 +7,9 @@ const endpoint = "https://models.inference.ai.azure.com";
 const modelName = "gpt-4o"
 
 export async function main(base64Image) {
-  // const client = new OpenAI({
-  //   baseURL: endpoint, apiKey: token, dangerouslyAllowBrowser: true
-  // });
+  // // const client = new OpenAI({
+  // //   baseURL: endpoint, apiKey: token, dangerouslyAllowBrowser: true
+  // // });
 
   // // 使用传入的base64Image来构造image_url
   // const response = await client.chat.completions.create({
@@ -28,7 +28,7 @@ export async function main(base64Image) {
   //           - 提供该食材的四种最主要的营养成分；
   //           - 给出一条大约150字左右的健康提示；
   //           - 建议合适的存储方法；
-  //           - 推荐两个包含此食材的菜谱，每个菜谱应包括图片、名字和一个约50字的概述。
+  //           - 推荐两个包含此食材的菜谱，每个菜谱应包括图片（返回url地址）、名字和一个约50字的概述。
   //           请以JSON格式返回上述所有信息。键用英文，分别为{name,match,similar,nutrition,tips,store,recommend:{image,name,desc}},值用中文,}`
   //         },
   //         {

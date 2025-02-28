@@ -7,7 +7,8 @@
   </div>
   <van-search v-model="value" shape="round" placeholder="搜索食谱" />
   <div class="main">
-    <div @click="foodDetail(item.id)" v-for="item in data" class="item">
+    <div @mousedown="handleTouchStart" @mouseup="handleTouchEnd" @mouseleave="handleMouseLeave"
+      @click="foodDetail(item.id)" v-for="item in data" class="item">
       <div class="pic">
         <img :src=item.image alt="">
         <div class="time">
@@ -21,6 +22,9 @@
         </div>
         <p>{{ item.description }}</p>
       </div>
+    </div>
+    <div v-if="showDeleteButton" class="delete-container">
+      <button class="delete-button" @click="handleDelete">删除</button>
     </div>
   </div>
 </template>
@@ -51,6 +55,28 @@ onMounted(async () => {
   console.log(res);
   data.value = res.data
 })
+
+
+const handleTouchStart = (event) => {
+  // 开始计时
+  this.longPressTimeout = setTimeout(() => {
+    this.showDeleteButton = true;
+  }, this.timeoutDuration);
+}
+const handleTouchEnd = () => {
+  // 清除计时器
+  clearTimeout(this.longPressTimeout);
+}
+const handleMouseLeave = () => {
+  // 如果鼠标离开了div，确保清除计时器
+  clearTimeout(this.longPressTimeout);
+}
+const handleDelete = () => {
+  // 处理删除操作
+  console.log('删除被点击');
+  // 可以在这里加入删除逻辑
+  this.showDeleteButton = false; // 操作完成后隐藏删除按钮
+}
 
 const foodDetail = async (id) => {
   router.push({ path: '/foodDetail', query: { id } })

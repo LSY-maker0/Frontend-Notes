@@ -58,36 +58,55 @@ const userRegister = async (username, password) => {
   }
 };
 
-
-// 添加一个菜谱
-const addCook = async (username, data) => {
-  // 不需要对整个 data 进行序列化，只需要序列化特定字段
-  const params = [
-    username,
-    data.name,           // 直接从 data 对象中获取值
-    data.time,
-    data.image,
-    JSON.stringify(data.material), // 序列化 material 字段
-    JSON.stringify(data.flavor),   // 序列化 flavor 字段
-    JSON.stringify(data.steps),    // 序列化 steps 字段
-    data.difficulty,
-    data.description,
-    JSON.stringify(data.tips)      // 序列化 tips 字段
-  ];
-
-  // 构建SQL插入语句
-  const insertQuery = `
-    INSERT INTO cooks 
-    (userId, name, time, image, material, flavor, steps, difficulty, description, tips) 
-    VALUES 
-    (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+const addCook = async (userId, data) => {
+  // 构建SQL查询语句，用于检查是否存在具有相同 steps.name 的记录
+  const checkQuery = `
+    SELECT * FROM cooks 
+    WHERE JSON_CONTAINS(steps, JSON_OBJECT('name', ?));
   `;
 
-  // 假设 allServices.query 方法能够安全地执行预编译的SQL语句
-  return await allServices.query({
-    sql: insertQuery,
-    values: params
+  // 尝试查找具有相同 steps.name 的记录
+  const existingRecords = await allServices.query({
+    sql: checkQuery,
+    values: [data.steps.find(step => step.name).name] // 假设 steps 是一个数组，且每个元素都有一个 'name' 属性
   });
+
+  if (existingRecords.length > 0) {
+    // 如果找到匹配的记录，返回已存在该菜名的信息
+    return { note: 1, message: "已添加该食谱", cook: existingRecords[0] };
+  } else {
+    // 如果没有找到匹配的记录，按原计划插入新数据
+
+    // 不需要对整个 data 进行序列化，只需要序列化特定字段
+    const params = [
+      userId,
+      data.name,           // 直接从 data 对象中获取值
+      data.time,
+      data.image,
+      JSON.stringify(data.material), // 序列化 material 字段
+      JSON.stringify(data.flavor),   // 序列化 flavor 字段
+      JSON.stringify(data.steps),    // 序列化 steps 字段
+      data.difficulty,
+      data.description,
+      JSON.stringify(data.tips)      // 序列化 tips 字段
+    ];
+
+    // 构建SQL插入语句
+    const insertQuery = `
+      INSERT INTO cooks 
+      (userId, name, time, image, material, flavor, steps, difficulty, description, tips) 
+      VALUES 
+      (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+    `;
+
+    // 执行插入操作
+    await allServices.query({
+      sql: insertQuery,
+      values: params
+    });
+
+    return { note: 2, message: "添加成功" };
+  }
 };
 
 // 根据id获取单个菜

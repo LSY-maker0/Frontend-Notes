@@ -1,6 +1,9 @@
 <template>
   <div class="bg">
     <img src="@/assets/login-bgc.png" alt="">
+    <div @click="goBack" class="back">
+      <i class="iconfont icon-fanhui"></i>
+    </div>
   </div>
   <div class="login-register">
     <div class="logo">
@@ -59,6 +62,7 @@
 
 
 <script setup>
+
 import { ref } from 'vue';
 import verifyImg from '@/components/verifyCode.vue';
 import { showFailToast, showSuccessToast } from 'vant';
@@ -74,6 +78,9 @@ const verifycode = ref('')
 
 const currentTag = ref('login')
 const isChecked = ref(false)
+const goBack = () => {
+  router.push('home')
+}
 const changeTag = (tag) => {
   currentTag.value = tag
 }
@@ -130,6 +137,24 @@ const register = async () => {
 
   img {
     width: 100%;
+  }
+
+  .back {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    width: 30px;
+    height: 30px;
+    line-height: 30px;
+    text-align: center;
+    border-radius: 50%;
+    background-color: rgba(255, 255, 255, 0.2);
+    ;
+
+    i {
+      color: #FFF;
+      font-size: 15px;
+    }
   }
 }
 

@@ -166,13 +166,7 @@ router.get('/generateStep', async (ctx) => {
 // 获取我的食谱
 router.get('/getAllCooks', verify(), async (ctx, next) => {
   try {
-    console.log('b');
-
     const { id } = ctx.query
-    console.log(id);
-    console.log('a');
-
-
     const res = await getAllCooks(id)
     if (res.length) {
       ctx.body = {
@@ -198,16 +192,29 @@ router.get('/getAllCooks', verify(), async (ctx, next) => {
 
 // 添加一个食谱
 router.post('/addCook', verify(), async (ctx, next) => {
-  const { steps } = ctx.request.body
-  const userId = ctx.userId
-  console.log(userId, 22222);
+  const { userId, steps } = ctx.request.body
+  console.log(steps.name);
 
   const res = await addCook(userId, steps)
 
   try {
-    ctx.body = {
-      code: 200,
-      message: '添加成功'
+    if (res.note === 1) {
+      ctx.body = {
+        code: 200,
+        note: res.note,
+        message: '已经添加过'
+      }
+    } else if (res) {
+      ctx.body = {
+        code: 200,
+        note: res.note,
+        message: '添加成功'
+      }
+    } else {
+      ctx.body = {
+        code: 500,
+        message: '添加失败'
+      }
     }
   } catch {
     ctx.body = {
