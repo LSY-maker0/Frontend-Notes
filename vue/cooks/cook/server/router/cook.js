@@ -5,7 +5,7 @@ const router = new Router();
 const axios = require('axios')
 const { verify } = require('../utils/jwt.js');
 
-const { getAllCooks, addCook, getCookById } = require('../controllers/index.js');
+const { getAllCooks, addCook, getCookById, deleteCook } = require('../controllers/index.js');
 
 router.prefix('/cook')
 
@@ -290,9 +290,7 @@ router.get('/getRecommend', async (ctx, next) => {
 
 
 // 根据id删除某个菜
-router.delete('/deleteCookById', verify(), async (ctx, next) => {
-  console.log(1111111111);
-
+router.get('/deleteCookById', async (ctx, next) => {
   const { id } = ctx.query
   const username = ctx.username
 

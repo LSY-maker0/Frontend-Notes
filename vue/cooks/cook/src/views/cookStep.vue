@@ -9,7 +9,7 @@
   </div>
   <div v-else class="main">
     <foodStep :msg="data"></foodStep>
-    <van-button v-debounce @click="add" type="primary" size="large">添加到我的食谱</van-button>
+    <van-button v-debounce="add" type="primary" size="large">添加到我的食谱</van-button>
   </div>
 </template>
 
@@ -78,7 +78,7 @@ const add = async () => {
     } else if (res.note === 1) {
       showFailToast(res.message);
     } else {
-      showToast(res.message)
+      showFailToast(res.message)
     }
   } else {
     router.push({ path: '/login' })

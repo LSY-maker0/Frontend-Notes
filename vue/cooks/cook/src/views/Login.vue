@@ -11,8 +11,8 @@
     </div>
     <p>发现美味，分享生活</p>
     <div class="tab">
-      <div :class="{ 'active': currentTag === 'login' }" @click="changeTag('login')">登录</div>
-      <div :class="{ 'active': currentTag === 'register' }" @click="changeTag('register')">注册</div>
+      <div v-debounce :class="{ 'active': currentTag === 'login' }" @click="changeTag('login')">登录</div>
+      <div v-debounce :class="{ 'active': currentTag === 'register' }" @click="changeTag('register')">注册</div>
     </div>
     <div class="login" v-if="currentTag === 'login'">
       <van-form>
@@ -120,10 +120,14 @@ const register = async () => {
     // 将账号和密码发送给后端
     const res = await userRegister({ username: username.value, password: md5(password.value) })
     console.log(res);
-    showSuccessToast(res.message)
-    if (res.code === 200) {
+    if (res.note === 2) {
+      showSuccessToast(res.message)
       currentTag.value = 'login';
+    } else {
+      showFailToast(res.message)
     }
+  } else {
+    showFailToast('验证码不正确')
   }
 };
 </script>

@@ -7,10 +7,10 @@
   </div>
   <van-search v-model="value" shape="round" placeholder="搜索食谱" />
   <div class="main">
-    <div @mousedown="handleTouchStart" @mouseup="handleTouchEnd" @mouseleave="handleMouseLeave"
-      @click="foodDetail(item.id)" v-for="item in data" class="item">
+    <div v-longpress="handleLongPress" @click.stop="foodDetail(item.id)" v-for="item in data" :key="item.id"
+      class="item">
       <div class="pic">
-        <img :src=item.image alt="">
+        <img :src="item.image" alt="">
         <div class="time">
           <i class="iconfont icon-shijian"></i>{{ item.time }}分钟
         </div>
@@ -22,17 +22,17 @@
         </div>
         <p>{{ item.description }}</p>
       </div>
-    </div>
-    <div v-if="showDeleteButton" class="delete-container">
-      <button class="delete-button" @click="handleDelete">删除</button>
+      <!-- 删除按钮 -->
+      <button class="delete-btn" @click.stop="deleteCook(item.id, item.name)">删除</button>
     </div>
   </div>
 </template>
 
 <script setup>
-import { getAllCooks } from '@/api/index.js'
+import { getAllCooks, deleteCookById } from '@/api/index.js'
 import { onMounted, ref } from 'vue';
 import router from '@/router/index.js';
+import { showConfirmDialog } from 'vant'
 
 const data = ref({})
 
@@ -57,30 +57,28 @@ onMounted(async () => {
 })
 
 
-const handleTouchStart = (event) => {
-  // 开始计时
-  this.longPressTimeout = setTimeout(() => {
-    this.showDeleteButton = true;
-  }, this.timeoutDuration);
-}
-const handleTouchEnd = () => {
-  // 清除计时器
-  clearTimeout(this.longPressTimeout);
-}
-const handleMouseLeave = () => {
-  // 如果鼠标离开了div，确保清除计时器
-  clearTimeout(this.longPressTimeout);
-}
-const handleDelete = () => {
-  // 处理删除操作
-  console.log('删除被点击');
-  // 可以在这里加入删除逻辑
-  this.showDeleteButton = false; // 操作完成后隐藏删除按钮
-}
-
 const foodDetail = async (id) => {
   router.push({ path: '/foodDetail', query: { id } })
   // router.push(`/foodDetail/${id}`)
+}
+const handleLongPress = () => {
+  console.log('long press');
+}
+
+const deleteCook = async (id, name) => {
+  showConfirmDialog({
+    message:
+      `确认删除 ${name} 这道菜吗`,
+  })
+    .then(async () => {
+      // on confirm
+      const res = await deleteCookById(id)
+      console.log(res);
+
+    })
+    .catch(() => {
+      // on cancel
+    });
 }
 
 </script>
@@ -186,6 +184,37 @@ const foodDetail = async (id) => {
         line-height: 24px;
       }
     }
+  }
+
+  /* 应用全阴影 */
+  .longpress-active {
+    box-shadow: 0 0 15px rgba(0, 0, 0, .5);
+    position: relative;
+  }
+
+  /* 删除按钮样式 */
+  .longpress-active .delete-btn {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 80px;
+    height: 80px;
+    background-color: red;
+    color: white;
+    border: none;
+    border-radius: 50%;
+    padding: 0;
+    cursor: pointer;
+    font-size: 16px;
+  }
+
+  /* 默认情况下隐藏删除按钮 */
+  .delete-btn {
+    display: none;
   }
 }
 </style>

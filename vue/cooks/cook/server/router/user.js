@@ -52,17 +52,19 @@ router.post('/userRegister', async (ctx, next) => {
   const { username, password } = ctx.request.body
   console.log(username, password);
   const res = await userRegister(username, password)
-  console.log(res);
+  // console.log(res);
 
   try {
-    if (res.code === 400) {
+    if (res.note === 1) {
       ctx.body = {
-        code: 202,
+        code: 200,
+        note: res.note,
         message: '用户名已存在'
       }
     } else {
       ctx.body = {
         code: 200,
+        note: 2,
         message: '注册成功'
       }
     }

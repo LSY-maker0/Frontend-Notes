@@ -1,7 +1,9 @@
 import debounce from "./debounce.js";
+import longpress from "./longpress.js";
 
 const directive = {
-  debounce
+  debounce,
+  longpress
 }
 
 export default {

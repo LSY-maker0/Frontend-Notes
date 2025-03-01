@@ -35,9 +35,9 @@ export const addCook = async (params) => {
 
 
 // 根据id获取一道菜
-export const getCookById = async (id, token) => {
+export const getCookById = async (id) => {
   return await axios.get('/cook/getCookById', {
-    params: { id, token }
+    params: { id }
   })
 }
 
@@ -47,10 +47,12 @@ export const getRecommend = async () => {
 }
 
 // 根据id删除一道菜名
-export const deleteCookById = async (id, token) => {
-  return await axios.delete('/cook/deleteCookById', {
-    params: { id, token }
+export const deleteCookById = async (id) => {
+  return await axios.get('/cook/deleteCookById', {
+    params: { id }
   })
 }
+
+
 
 

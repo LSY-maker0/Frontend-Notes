@@ -48,7 +48,7 @@ const userRegister = async (username, password) => {
   if (result[0].count > 0) {
     // 用户名已存在
     return {
-      code: 202,
+      note: 1,
       message: '该用户名已存在'
     }
   } else {
@@ -58,17 +58,18 @@ const userRegister = async (username, password) => {
   }
 };
 
+// 根据用户id添加改道菜
 const addCook = async (userId, data) => {
-  // 构建SQL查询语句，用于检查是否存在具有相同 steps.name 的记录
+  // 构建SQL查询语句，用于检查是否存在具有相同 userId 和 steps.name 的记录
   const checkQuery = `
     SELECT * FROM cooks 
-    WHERE JSON_CONTAINS(steps, JSON_OBJECT('name', ?));
+    WHERE userId = ? AND JSON_CONTAINS(steps, JSON_OBJECT('name', ?)) > 0;
   `;
 
-  // 尝试查找具有相同 steps.name 的记录
+  // 尝试查找具有相同 userId 和 steps.name 的记录
   const existingRecords = await allServices.query({
     sql: checkQuery,
-    values: [data.steps.find(step => step.name).name] // 假设 steps 是一个数组，且每个元素都有一个 'name' 属性
+    values: [userId, data.steps.find(step => step.name).name] // 假设 steps 是一个数组，且每个元素都有一个 'name' 属性
   });
 
   if (existingRecords.length > 0) {
@@ -119,6 +120,10 @@ const getCookById = (id, username) => {
 }
 
 // 根据id删除某个菜
+const deleteCook = async (id) => {
+  let _sql = `DELETE FROM cooks WHERE id = '${id}';`
+  return allServices.query(_sql)
+}
 
 
 module.exports = {
@@ -126,5 +131,6 @@ module.exports = {
   userLogin,
   addCook,
   getCookById,
-  userRegister
+  userRegister,
+  deleteCook
 }
