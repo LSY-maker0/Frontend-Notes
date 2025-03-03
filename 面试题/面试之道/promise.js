@@ -61,6 +61,7 @@ class MyPromise {
         setTimeout(() => {
           try {
             const result = onFulfilled(this.value) // 作为异步任务
+            // 判断回调函数的返回结果是否是promise  也就是上面 return B() 的情况
             if (result instanceof MyPromise) {
               newPromise = result
             }

@@ -63,21 +63,21 @@
 在函数执行完毕后，它的执行上下文对象要被销毁
 
 当函数 A 内部声明了一个函数 B，函数 B 被拿到 A 的外部调用，为了同时满足以上两个规则，函数 A 的执行上下文被销毁后会遗留下来一个对象空间，
-用来存放函数 B 有权访问的所有变量。
+用来存放函数 B 有权访问的所有变量，这个对象空间被称为闭包。
 
 
 # 拷贝
-  - 浅拷贝：拷贝得到的新对象会受原对象的影响 
+  - 浅拷贝：拷贝得到的新对象会受原对象的影响
     - 1. Object.assign()
     - 2. Object.create()
     - 3. 展开运算符 ...
-    - 4. 数组的 slice()  concat()
+    - 4. slice,concat
 
   - 深拷贝：拷贝得到的新对象不会受原对象的影响
-   1. JSON.parse(JSON.stringify(obj))
-   2. 递归拷贝
-   3. structuredClone()
-   4. new MessageChannel()
+    1. JSON.parse(JSON.stringify(obj))
+    2. 递归拷贝
+    3. structuredClone()
+    4. new MessageChannel()
 
 
 # 原型
@@ -128,6 +128,10 @@
 # proxy
  - es6 新增的一个特性, 用来代理对象，代理对象上的读取、设置、函数调用等13种行为。vue3 主要依靠proxy实现响应式。
 
+# reflect
+ - 新版本的 Object， 将来会打造在Object上面的方法加到reflect上面去
+ - 相比于传统的 Object 错误的处理机制更加优雅
+
 
 # map, filter, reduce, forEach
 map: 遍历数组，将数组中的每一项都执行一次回调函数，返回一个新的数组
@@ -135,6 +139,10 @@ filter: 遍历数组，将数组中满足条件的那些项保留到新数组，
 reduce: 接受两个参数，第一个是回调，第二个是回调中的第一个参数，遍历数组，将每次返回的值作为下一次回调的第一个参数
 
 forEach: 无法使用传统的控制语句（break， return）来终止循环
+
+# es6 新增的方法 
+let const 变量，数组，对象解构赋值，对于常见的字符串，数字，数组，函数，对象新增加了一些方法，Symbol，Set和Map数据结构，
+Proxy，Reflect，Promise对象，Iterator迭代器，for...of ，Generator，async/await，class
 
 
 # 异步
