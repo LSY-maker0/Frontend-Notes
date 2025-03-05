@@ -1,5 +1,6 @@
 const path = require('path')
 const HtmlWebpackPlugin = require('html-webpack-plugin')
+const { VueLoaderPlugin } = require('vue-loader')
 
 module.exports = {
   mode: 'development',   // 开发模式
@@ -8,7 +9,37 @@ module.exports = {
     path: path.resolve(__dirname, 'dist'),
     filename: 'js/[name].js'
   },
+  module: {
+    rules: [
+      {
+        test: /\.vue$/,
+        use: 'vue-loader'
+      },
+      {
+        tes: /\.css$/,
+        use: ['style-loader', 'css-loader']
+      },
+      {
+        test: /\.js$/,
+        exclude: /node_modules/,
+        use: ['babel-loader']
+      }
+    ]
+  },
   plugins: [
-    new HtmlWebpackPlugin(),
-  ]
+    new HtmlWebpackPlugin({
+      template: path.resolve(__dirname, './index.html'),
+      filename: 'index.html',
+      title: 'learn Webpack'
+    }),
+    new VueLoaderPlugin()
+  ],
+  devServer: {
+    static: {
+      directory: path.resolve(__dirname, './dist'),
+    },
+    port: 5173,
+    open: true,
+    hot: true
+  }
 }

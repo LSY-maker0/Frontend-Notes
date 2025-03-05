@@ -24,8 +24,65 @@ const getModuleInfo = (file) => {
   const { code } = babel.transformFromAst(ast, null, {
     presets: ["@babel/preset-env"]
   })
-  console.log(code);
-
+  // console.log(code);
+  const moduleInfo = { file, deps, code }
+  return moduleInfo
 }
 
-getModuleInfo('./src/index.js');
+
+
+// 递归获取依赖
+const parseModules = (file) => {
+  const entry = getModuleInfo(file)
+  const temp = [entry]
+  for (let i = 0; i < temp.length; i++) {
+    const deps = temp[i].deps
+    if (deps) {
+      for (const key in deps) {    // './add.js'
+        if (deps.hasOwnProperty(key)) {
+          temp.push(getModuleInfo(deps[key]))
+        }
+      }
+    }
+  }
+  const depsGraph = {}
+  temp.forEach((item) => {
+    depsGraph[item.file] = {
+      deps: item.deps,
+      code: item.code
+    }
+  })
+  console.log(depsGraph);
+  return depsGraph
+}
+
+
+// 解析 require 与 exports 关键字
+const bundle = (file) => {
+  const depsGraph = JSON.stringify(parseModules(file))
+
+  return `(function (graph) {
+    function require(file) {
+      function absRequire(relPath) {
+        return require(graph[file].deps[relPath])
+      }
+      var exports = {};
+
+      (function (require, exports, code) {
+        eval(code)
+      })(absRequire, exports, graph[file].code)
+
+      return exports
+    }
+    require('${file}')
+  })(${depsGraph})`
+}
+
+const content = bundle('./src/index.js')
+// console.log(content);
+
+fs.mkdirSync('./dist')
+fs.writeFileSync('./dist/main.js', content)
+
+// parseModules('./src/index.js')
+

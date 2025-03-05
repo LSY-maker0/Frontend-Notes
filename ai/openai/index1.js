@@ -20,16 +20,16 @@ async function main() {
     temperature: 1.0,
     top_p: 1.0,
     messages: [
-      { role: 'system', content: '你是一个用来识别书脊上的书名和作者的工具' },
+      { role: 'system', content: '帮我找一张图片，返回url地址' },
       {
         role: 'user', content: [
-          { type: 'text', text: '帮我识别书架图片上每一本书的书名作者等信息' },
-          {
-            type: 'image_url', image_url: {
-              url: getImageDataUrl("book.jpg", "jpg"),
-              detail: 'auto'
-            }
-          }
+          { type: 'text', text: '帮我找一张图片，返回url地址' },
+          // {
+          //   type: 'image_url', image_url: {
+          //     url: getImageDataUrl("book.jpg", "jpg"),
+          //     detail: 'auto'
+          //   }
+          // }
         ]
       },
     ]
