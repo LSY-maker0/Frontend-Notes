@@ -21,6 +21,7 @@ import { showSuccessToast, showToast, showLoadingToast, closeToast, showFailToas
 import { ref, onMounted } from 'vue'
 import { useRoute } from 'vue-router'
 import { generateStep, addCook } from '@/api'
+import { generatorImg } from '@/utils/foodRecognize.js'
 
 const route = useRoute()
 const dishName = ref('')
@@ -42,6 +43,16 @@ const cookStep = async () => {
 
   try {
     const res = await generateStep(dishName.value);
+    console.log(res);
+    for (let i = 0; i < res.data.steps.length; i++) {
+      console.log(111);
+      console.log(res.data.steps[i].name);
+
+      let imgUrl = await generatorImg(`帮我生成${res.data.steps[i].name}这个做菜步骤的图片`)
+      console.log(imgUrl);
+
+      res.data.steps[i].image_url = imgUrl
+    }
 
     if (res && res.data) {
       closeToast();

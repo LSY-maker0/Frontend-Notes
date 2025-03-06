@@ -19,7 +19,7 @@
     </div>
   </div>
 
-  <div class="card">
+  <div class="menu-content">
     <ul class="select">
       <li @click="change('nutrition')" :class="{ active: flag === 'nutrition' }">营养成分</li>
       <li @click="change('tips')" :class="{ active: flag === 'tips' }">健康提示</li>
@@ -46,17 +46,22 @@
 
   <div class="recommend">
     <div class="topic">推荐菜谱</div>
-    <div class="content">
-      <food-card />
-      <food-card />
+    <div class="content-parts">
+      <div v-for="item in res.recommend" class="card">
+        <div class="pic">
+          <img :src="item.image" :alt="item.name">
+        </div>
+        <div class="contents">
+          <h2>{{ item.name }}</h2>
+          <p>{{ item.desc }}</p>
+        </div>
+      </div>
     </div>
-
   </div>
 </template>
 
 <script setup>
 import { ref } from 'vue'
-import foodCard from '@/components/foodCard.vue';
 
 const flag = ref('nutrition'); // 默认显示营养成分
 
@@ -138,7 +143,7 @@ console.log(res);
 
 }
 
-.card {
+.menu-content {
   background-color: #FFF;
   margin: 0 16px;
   border-bottom: 1px solid #E5E7EB;
@@ -215,8 +220,44 @@ console.log(res);
     color: #1F2937;
   }
 
-  .content {
+  .content-parts {
     display: flex;
+    justify-content: space-around;
+
+    .card {
+      width: 4rem;
+      background: #FFFFFF;
+      padding-bottom: 16px;
+      box-sizing: border-box;
+
+
+      .pic {
+        width: 100%;
+
+        img {
+          width: 100%;
+          height: auto;
+          border-radius: 12px;
+        }
+      }
+
+      .contents {
+        h2 {
+          font-size: 0.38rem;
+          color: #000000;
+          font-weight: 500;
+          margin: 8px 0;
+          display: flex;
+          align-items: center;
+        }
+      }
+
+      p {
+        font-weight: 400;
+        font-size: 12px;
+        color: #6B7280;
+      }
+    }
   }
 }
 </style>

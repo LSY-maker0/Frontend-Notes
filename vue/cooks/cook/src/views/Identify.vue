@@ -17,7 +17,7 @@
 import router from '@/router/index.js'
 import ingredients from '@/components/ingredients.vue'
 import { ref } from 'vue'
-import { main } from '@/utils/foodRecognize.js'
+import { main, generatorImg } from '@/utils/foodRecognize.js'
 import { showSuccessToast } from 'vant'
 
 const onClickLeft = () => {
@@ -39,7 +39,6 @@ function getBase64(file) {
   });
 }
 
-
 // 当文件列表发生变化时调用此函数
 const handleFileChange = (files) => {
   if (files.length === 0) {
@@ -57,31 +56,6 @@ const handleAfterRead = (file) => {
   }
 }
 
-// const onRecognize = async (file) => {
-//   if (fileList.value.length > 0) {
-//     loading.value = true;
-//     try {
-//       // 获取Base64编码的图片数据
-//       const base64Image = await getBase64(fileList.value[0].file);
-//       const msg = {
-//         // imageUrl: base64Image
-//       }
-//       const res = await axios.post('http://localhost:3000/deepseek/recognize', msg, {
-//         headers: {
-//           'Content-Type': 'application/json'
-//         }
-//       })
-//       console.log(res);
-//       resultData.value = res;
-//       loading.value = false;
-//       showSuccessToast('识别完成')
-//       result.value = true;
-//     } catch (e) {
-//       console.error('There was an error uploading the image!', e);
-//     }
-//   }
-// }
-
 
 const onRecognize = async () => {
   if (fileList.value.length > 0) {
@@ -94,26 +68,32 @@ const onRecognize = async () => {
       const res = await main(base64Image);
 
       // 假设res是一个包含多余标记的JSON字符串
-      // let jsonString = res;
+      let jsonString = res;
 
       // 去除```json开头和结尾的```以及换行符
-      // jsonString = jsonString.replace(/^```json\s*|\s*```\s*$/g, '').trim();
+      jsonString = jsonString.replace(/^```json\s*|\s*```\s*$/g, '').trim();
 
       // 将清理后的字符串解析为JSON对象
-      // const data = JSON.parse(jsonString);
+      const data = JSON.parse(jsonString);
 
-      console.log(res); // 现在jsonResponse是一个JavaScript对象
-      resultData.value = res;
+      console.log(data); // 现在data是一个JavaScript对象
+      for (let i = 0; i < data.recommend.length; i++) {
+        // console.log(data.recommend[i].name);
+
+        let imgUrl = await generatorImg(`西红柿`)
+        data.recommend[i].image = imgUrl
+      }
+      resultData.value = data;
       loading.value = false;
       showSuccessToast('识别完成')
       result.value = true;
-
     } catch (error) {
       console.error('There was an error uploading the image!', error);
-
     }
   }
 }
+
+
 
 </script>
 

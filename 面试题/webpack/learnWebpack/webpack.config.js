@@ -16,7 +16,7 @@ module.exports = {
         use: 'vue-loader'
       },
       {
-        tes: /\.css$/,
+        test: /\.css$/,
         use: ['style-loader', 'css-loader']
       },
       {

@@ -17,74 +17,84 @@ router.get('/generateStep', async (ctx) => {
   // const message = `我想做'${cookName}'这道菜，以json格式返回，返回该道菜的总制作时长，图片，主料，调味料，步骤（每个步骤里面包含，属于第几个步骤（一个数字），
   // 图片，该步骤名称，该步骤的描述，该步骤时长，进行该步骤时的温度），该道菜的难度，关于该道菜的一句话简介，以及3个关于烹饪时提示，键分别为：time,image,material,
   // flavor,step[{step,img_url,name,description,time,temp},difficulty,desc,tips[]],如果生成不了图片用https://imgs.699pic.com/images/500/712/940.jpg!list1x.v2代替`
-  const message = `
-我想获取关于"${cookName}"这道菜的详细信息，以严格遵循以下格式的JSON形式返回，确保返回的格式正确,不要加：
-{
-  "time": "该道菜的总制作时长，格式为'XX'，单位分钟",
-  "image": "代表菜品的图片URL。如果无法生成，请使用'https://imgs.699pic.com/images/500/712/940.jpg!list1x.v2'作为默认图片",
-  "material": {
-    "主料名称1": "用量1",   // 该道菜需要用到的食材，以及对应用量 // 举个例子："排骨:xx g"
-    "主料名称2": "用量2"
-    // 可继续添加更多主料
-  },
-  "flavor": {
-    "调味料名称1": "用量1",  // 该道菜需要用到的调味料，以及对应用量   // 举个例子："盐:xx g"
-    "调味料名称2": "用量2"
-    // 可继续添加更多调味料
-  },
-  "steps": [
-    {
-      "step": "1"  // 如果是第四步返回 4 ，第三部返回 3
-      "img_url": "该步骤的图片URL，若无则使用'https://imgs.699pic.com/images/500/712/940.jpg!list1x.v2'代替",
-      "name": "步骤名称",
-      "description": "步骤的具体描述",
-      "time": "该步骤所需时间，格式为'XX分钟'",
-       "temp": "进行该步骤时所需的温度,如小火，大火，常温" // 步骤所需温度描述
-    }
-  ],
-  "difficulty": "该道菜的难度级别，例如'简单'、'中等'、'困难'",
-  "desc": "关于该道菜的一句话优雅的介绍",
-   "tips": [
-    {
-      "tip_id": 1, // 一个阿拉伯数字,第几个
-      "description": "该提示的具体描述" // 提示的描述
-    },
-    // 再添加两个类似的提示对象，总共3个
-    {
-      "tip_id": 2,
-      "description": "该提示的具体描述"
-    },
-    {
-      "tip_id": 3,
-      "description": "该提示的具体描述"
-    }
-  ]
-}
-请根据上述格式提供最接近的数据。
-`;
-  const data = {
-    model: 'deepseek-r1:1.5b', // 模型名称
-    messages: [
-      {
-        role: 'user', // 角色
-        content: '你好'
-      }
-    ],
-    stream: false // 是否流式返回
-  }
-  // 跟 deepseek 模型进行通信
-  const response = await axios.post("http://localhost:11434/api/chat", data)
-  console.log(response.data.message.content);
+  //   const message = `
+  // 我想获取关于"${cookName}"这道菜的详细信息，以严格遵循以下格式的JSON形式返回：
+  // {
+  //   "time": "制作时长",
+  //   "image": "",
+  //   "material": {
+  //     "主料": "用量1",   // 该道菜需要用到的食材，以及对应用量 // 举个例子："排骨:xx g"
+  //     "主料名称2": "用量2"
+  //     // 可继续添加更多主料
+  //   },
+  //   "flavor": {
+  //     "盐": "用量1",  // 该道菜需要用到的调味料，以及对应用量   // 举个例子："盐:xx g"
+  //     "酱油": "用量2"
+  //     // 可继续添加更多调味料
+  //   },
+  //   "steps": [   // 做菜的步骤依依列出来 大概4到6步，每一步为里面的一个对象
+  //     {
+  //       "step": "1"  // 如果是第四步返回 4 ，第三部返回 3
+  //       "img_url": "",
+  //       "name": "步骤名称",
+  //       "description": "步骤的具体描述",
+  //       "time": "该步骤所需时间，格式为'XX分钟'",
+  //        "temp": "进行该步骤时所需的温度,如小火，大火，常温" // 步骤所需温度描述
+  //     }
+  //   ],
+  //   "difficulty": "该道菜的难度级别，例如'简单'、'中等'、'困难'",
+  //   "desc": "关于该道菜的一句话优雅的介绍",
+  //    "tips": [
+  //     {
+  //       "tip_id": 1, // 一个阿拉伯数字,第几个
+  //       "description": "该提示的具体描述" // 提示的描述
+  //     },
+  //     // 再添加两个类似的提示
+  //     {
+  //       "tip_id": 2,
+  //       "description": "该提示的具体描述"
+  //     },
+  //     {
+  //       "tip_id": 3,
+  //       "description": "该提示的具体描述"
+  //     }
+  //   ]
+  // }
+  // 请根据上述格式提供最接近的数据。
+  // `;
+  //   const data = {
+  //     model: 'deepseek-r1:1.5b', // 模型名称
+  //     messages: [
+  //       {
+  //         role: 'user', // 角色
+  //         content: '你好'
+  //       }
+  //     ],
+  //     stream: false // 是否流式返回
+  //   }
+  //   // 跟 deepseek 模型进行通信
+  //   const response = await axios.post("http://localhost:11434/api/chat", data)
+  //   console.log(response.data.message.content);
+  //   console.log(111215456);
 
-  // const content = response.data.message.content;
-  // // 使用正则表达式移除<think>标签和其内部的所有内容
-  // const cookData = content.replace(/<think>[\s\S]*<\/think>\s*/gi, '').trim();
-  // const jsonStart = '```json';
-  // const jsonEnd = '```';
+
+  //   const content = response.data.message.content;
+  //   // 使用正则表达式移除<think>标签和其内部的所有内容
+  //   const cookData = content.replace(/<think>[\s\S]*<\/think>\s*/gi, '').trim();
+  //   const jsonStart = '```json';
+  //   const jsonEnd = '```';
+  //   ctx.body = {
+  //     code: 200,
+  //     msg: 'sdjao'
+  //   }
   // try {
   //   let cleanJsonString = cookData.replace(jsonStart, '').replace(jsonEnd, '').trim();
   //   const msg = JSON.parse(cleanJsonString)
   //   console.log(msg);
+  //   ctx.body = {
+  //     code: 200,
+  //     message: '生成成功'
+  //   }
   // } catch (error) {
   //   ctx.body = {
   //     code: 500,
@@ -94,7 +104,7 @@ router.get('/generateStep', async (ctx) => {
 
 
   const msg = {
-    "name": "红烧排骨",
+    "name": "红烧排骨111",
     "time": "20",
     "image": "https://imgs.699pic.com/images/500/712/940.jpg!list1x.v2",
     "material": {
@@ -109,24 +119,24 @@ router.get('/generateStep', async (ctx) => {
       {
         "step": "1",
         "img_url": "https://imgs.699pic.com/images/500/712/940.jpg!list1x.v2",
-        "name": "小火烤20分钟",
-        "description": "将排骨放入锅中，小火慢烤20分钟至排骨内部酥烂。",
+        "name": "准备排骨",
+        "description": "在锅中加入足够的水，放入排骨，大火煮开后撇去浮沫，焯水2-3分钟，去除血水和杂质",
         "time": "20分钟",
         "temp": "小火"
       },
       {
         "step": "2",
         "img_url": "https://imgs.699pic.com/images/500/712/830.jpg!list1x.v2",
-        "name": "大火15分钟",
-        "description": "将锅烧热，火候大火15分钟，让排骨均匀烤熟。",
+        "name": "炒排骨",
+        "description": "将焯好水的排骨放入锅中，大火快速翻炒，使排骨均匀裹上糖色",
         "time": "15分钟",
         "temp": "大火"
       },
       {
         "step": "3",
         "img_url": "https://imgs.699pic.com/images/500/712/840.jpg!list1x.v2",
-        "name": "转小火8分钟",
-        "description": "将火调到小火，稍微转小火8分钟，让排骨冷却并捞出沥干。",
+        "name": "炖煮",
+        "description": "将大火煮开后转小火，盖上锅盖，慢慢炖煮40-60分钟，直到排骨变得软烂入味",
         "time": "8分钟",
         "temp": "小火"
       }
@@ -158,7 +168,7 @@ router.get('/generateStep', async (ctx) => {
     ctx.body = {
       code: 500,
       data: error,
-      message: '服务器异常'
+      message: '服务器异常啊啊啊啊啊啊啊啊啊啊2'
     }
   }
 })
