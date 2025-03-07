@@ -17,8 +17,9 @@
 import router from '@/router/index.js'
 import ingredients from '@/components/ingredients.vue'
 import { ref } from 'vue'
-import { main, generatorImg } from '@/utils/foodRecognize.js'
+import { main } from '@/utils/foodRecognize.js'
 import { showSuccessToast } from 'vant'
+import axios from 'axios'
 
 const onClickLeft = () => {
   router.back()
@@ -80,7 +81,7 @@ const onRecognize = async () => {
       for (let i = 0; i < data.recommend.length; i++) {
         // console.log(data.recommend[i].name);
 
-        let imgUrl = await generatorImg(`西红柿`)
+        let imgUrl = await generateImg(`${data.recommend[i].name}`)
         data.recommend[i].image = imgUrl
       }
       resultData.value = data;
@@ -93,7 +94,35 @@ const onRecognize = async () => {
   }
 }
 
-
+async function generateImg(msg) {
+  try {
+    const response = await axios.post('https://open.bigmodel.cn/api/paas/v4/images/generations', {
+      model: 'cogview-3-flash',
+      prompt: `${msg}`,
+    }, {
+      headers: {
+        'Authorization': 'b72aef143aa04df5926766760d422d49.DnNbKZcDbEEN3AiQ',
+        'Content-Type': 'application/json'
+      }
+    });
+    console.log(response.data.data[0].url);
+    return response.data.data[0].url;
+  } catch (error) {
+    if (error.response) {
+      // 请求已发出，但服务器响应的状态码不在 2xx 范围内
+      console.error('Error data:', error.response.data);
+      console.error('Error status:', error.response.status);
+      console.error('Error headers:', error.response.headers);
+    } else if (error.request) {
+      // 请求已发出，但没有收到响应
+      console.error('Error request:', error.request);
+    } else {
+      // 发生在设置请求时触发的错误
+      console.error('Error message:', error.message);
+    }
+    throw error; // 抛出错误，以便调用者可以进一步处理
+  }
+}
 
 </script>
 

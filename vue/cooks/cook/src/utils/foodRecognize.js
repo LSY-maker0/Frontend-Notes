@@ -1,6 +1,7 @@
 import OpenAI from "openai";
 import axios from 'axios'
 
+
 //在运行环境中读取 github 的 token
 const token = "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"
 // const token = process.env["GITHUB_TOKEN"];
@@ -123,17 +124,22 @@ export async function main(base64Image) {
 //   }
 // }
 
-// export async function generatorImg(msg) {
+
+// export async function generateImg(msg) {
 //   try {
-//     const response = await axios.post('http://open.bigmodel.cn/api/paas/v4/images/generations', {
+//     const response = await axios.post('https://open.bigmodel.cn/api/paas/v4/images/generations', {
 //       model: 'cogview-3-flash',
-//       prompt: `生成一张${msg}图片`,
+//       prompt: `${msg}`,
+//       // prompt: 'apple'
 //     }, {
 //       // 如果需要的话，添加认证信息，例如：
 //       headers: {
-//         'Authorization': 'Bearer cd97935f613441e3a18f5e5030bb6c71.R21Lr6hDGa8gtpQt'
+//         'Authorization': `Bearer f85259f3a9464d0d85b6080812bdc8a3.okX9RQgv10SugZSi`,
+//         'Content-Type': 'application/json'
 //       }
 //     });
+//     console.log(response.data.data[0].url);
+
 //     return response.data.data[0].url;
 
 //   } catch (error) {
@@ -144,28 +150,39 @@ export async function main(base64Image) {
 
 
 
-
 export async function generateImg(msg) {
   try {
-    const response = await axios({
-      method: 'post',
-      url: 'https://open.bigmodel.cn/api/paas/v4/images/generations',
+    const response = await axios.post('https://open.bigmodel.cn/api/paas/v4/images/generations', {
+      model: 'cogview-3-flash',
+      prompt: `${msg}`,
+    }, {
       headers: {
-        'Authorization': `Bearer cd97935f613441e3a18f5e5030bb6c71.R21Lr6hDGa8gtpQt`,
+        'Authorization': 'b72aef143aa04df5926766760d422d49.DnNbKZcDbEEN3AiQ',
         'Content-Type': 'application/json'
-      },
-      data: {
-        "model": "cogview-3-flash", // 填写需要调用的模型编码
-        "prompt": `${msg}`,
-        "size": "1440x720"
       }
     });
-
-    // 输出生成图片的URL
-    console.log('Generated Image URL:', response.data.data[0].url);
-    return response.data.data[0].url;
+    console.log(response.data.data[0].url);
+    // return response.data.data[0].url;
   } catch (error) {
-    console.error('Error during image generation:', error.response ? error.response.data : error.message);
-    throw error;
+    if (error.response) {
+      // 请求已发出，但服务器响应的状态码不在 2xx 范围内
+      console.error('Error data:', error.response.data);
+      console.error('Error status:', error.response.status);
+      console.error('Error headers:', error.response.headers);
+    } else if (error.request) {
+      // 请求已发出，但没有收到响应
+      console.error('Error request:', error.request);
+    } else {
+      // 发生在设置请求时触发的错误
+      console.error('Error message:', error.message);
+    }
+    throw error; // 抛出错误，以便调用者可以进一步处理
   }
 }
+
+
+let arr = ['西红柿', '牛肉', 'girl']
+for (let i = 0; i < arr.length; i++) {
+  generateImg(`${arr[i]}`)
+}
+

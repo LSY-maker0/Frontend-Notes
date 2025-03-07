@@ -21,7 +21,7 @@ import { showSuccessToast, showToast, showLoadingToast, closeToast, showFailToas
 import { ref, onMounted } from 'vue'
 import { useRoute } from 'vue-router'
 import { generateStep, addCook } from '@/api'
-import { generatorImg } from '@/utils/foodRecognize.js'
+import axios from 'axios'
 
 const route = useRoute()
 const dishName = ref('')
@@ -39,24 +39,36 @@ onMounted(() => {
 
 const cookStep = async () => {
   // 显示加载中的提示
-  showLoadingToast('AI生成步骤中');
+  showLoadingToast({
+    message: 'AI生成步骤中',
+    duration: 0
+  });
 
   try {
-    const res = await generateStep(dishName.value);
-    console.log(res);
-    for (let i = 0; i < res.data.steps.length; i++) {
-      console.log(111);
-      console.log(res.data.steps[i].name);
+    const result = await generateStep(dishName.value);
+    // console.log(result.msg);
+    console.log(result);
 
-      let imgUrl = await generatorImg(`帮我生成${res.data.steps[i].name}这个做菜步骤的图片`)
+
+    const res = JSON.parse(result.msg)
+    console.log(res);
+    let imgurl = await generateImg(`${res.name}`)
+    console.log(imgurl);
+
+    res.image = imgurl
+    for (let i = 0; i < res.steps.length; i++) {
+      console.log(111);
+      console.log(res.steps[i].name);
+
+      const imgUrl = await generateImg(`${res.steps[i].description}`)
       console.log(imgUrl);
 
-      res.data.steps[i].image_url = imgUrl
+      res.steps[i].image_url = imgUrl
     }
 
-    if (res && res.data) {
+    if (res) {
       closeToast();
-      data.value = res.data;
+      data.value = res;
       display.value = false;
       // 请求成功后显示成功的提示
       showSuccessToast('生成步骤成功');
@@ -70,6 +82,36 @@ const cookStep = async () => {
     showToast('请求失败，请检查网络连接');
   }
 };
+
+async function generateImg(msg) {
+  try {
+    const response = await axios.post('https://open.bigmodel.cn/api/paas/v4/images/generations', {
+      model: 'cogview-3-flash',
+      prompt: `${msg}`,
+    }, {
+      headers: {
+        'Authorization': '722546541c7b458c85ac7fa613942e09.93dMzqi9rcHilY0P',
+        'Content-Type': 'application/json'
+      }
+    });
+    console.log(response.data.data[0].url);
+    return response.data.data[0].url;
+  } catch (error) {
+    if (error.response) {
+      // 请求已发出，但服务器响应的状态码不在 2xx 范围内
+      console.error('Error data:', error.response.data);
+      console.error('Error status:', error.response.status);
+      console.error('Error headers:', error.response.headers);
+    } else if (error.request) {
+      // 请求已发出，但没有收到响应
+      console.error('Error request:', error.request);
+    } else {
+      // 发生在设置请求时触发的错误
+      console.error('Error message:', error.message);
+    }
+    throw error; // 抛出错误，以便调用者可以进一步处理
+  }
+}
 
 const add = async () => {
   // 向后端发送一个请求，用户的 id
