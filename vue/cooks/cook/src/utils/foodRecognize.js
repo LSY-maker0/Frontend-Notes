@@ -181,8 +181,4 @@ export async function generateImg(msg) {
 }
 
 
-let arr = ['西红柿', '牛肉', 'girl']
-for (let i = 0; i < arr.length; i++) {
-  generateImg(`${arr[i]}`)
-}
 

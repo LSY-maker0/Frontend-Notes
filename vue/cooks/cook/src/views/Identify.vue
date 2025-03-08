@@ -79,10 +79,16 @@ const onRecognize = async () => {
 
       console.log(data); // 现在data是一个JavaScript对象
       for (let i = 0; i < data.recommend.length; i++) {
-        // console.log(data.recommend[i].name);
+        try {
+          // console.log(data.recommend[i].name);
 
-        let imgUrl = await generateImg(`${data.recommend[i].name}`)
-        data.recommend[i].image = imgUrl
+          let imgUrl = await generateImg(`${data.recommend[i].name}`)
+          data.recommend[i].image = imgUrl
+        } catch (error) {
+          data.recommend[0].image = 'https://aigc-files.bigmodel.cn/api/cogview/20250307234654dbe9f158df4a4a1f_0.png'
+          data.recommend[1].image = 'https://aigc-files.bigmodel.cn/api/cogview/2025030723280738ffa5d7c4e14afa_0.png'
+          console.log("图片生成失败");
+        }
       }
       resultData.value = data;
       loading.value = false;
@@ -93,6 +99,8 @@ const onRecognize = async () => {
     }
   }
 }
+
+
 
 async function generateImg(msg) {
   try {
@@ -108,19 +116,7 @@ async function generateImg(msg) {
     console.log(response.data.data[0].url);
     return response.data.data[0].url;
   } catch (error) {
-    if (error.response) {
-      // 请求已发出，但服务器响应的状态码不在 2xx 范围内
-      console.error('Error data:', error.response.data);
-      console.error('Error status:', error.response.status);
-      console.error('Error headers:', error.response.headers);
-    } else if (error.request) {
-      // 请求已发出，但没有收到响应
-      console.error('Error request:', error.request);
-    } else {
-      // 发生在设置请求时触发的错误
-      console.error('Error message:', error.message);
-    }
-    throw error; // 抛出错误，以便调用者可以进一步处理
+    console.log(error);
   }
 }
 

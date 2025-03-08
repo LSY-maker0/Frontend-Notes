@@ -33,7 +33,7 @@
         </li>
       </ul>
     </div>
-    <recommend @click="router.push({ path: '/cookStep', query: { dishName: '西红柿炒蛋' } })"></recommend>
+    <recommend :msg="data" @click="router.push({ path: '/cookStep', query: { dishName: '西红柿炒蛋' } })"></recommend>
     <div class="tip">
       <div class="title">
         健康小贴士
@@ -53,11 +53,15 @@ import router from '@/router/index.js';
 import { getRecommend } from '@/api'
 import { onMounted, ref } from 'vue';
 
-// const data = ref('')
+const data = ref('')
 
 // onMounted(async () => {
 //   const res = await getRecommend()
 //   console.log(res)
+//   console.log(res.msg);
+
+//   console.log(JSON.parse(res.msg));
+
 //   data.value = res.data
 // })
 

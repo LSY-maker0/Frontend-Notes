@@ -13,18 +13,14 @@ router.prefix('/cook')
 router.get('/generateStep', async (ctx) => {
   const { cookName } = ctx.query
   console.log(cookName);
-
-  // const message = `我想做'${cookName}'这道菜，以json格式返回，返回该道菜的总制作时长，图片，主料，调味料，步骤（每个步骤里面包含，属于第几个步骤（一个数字），
-  // 图片，该步骤名称，该步骤的描述，该步骤时长，进行该步骤时的温度），该道菜的难度，关于该道菜的一句话简介，以及3个关于烹饪时提示，键分别为：time,image,material,
-  // flavor,step[{step,img_url,name,description,time,temp},difficulty,desc,tips[]],如果生成不了图片用https://imgs.699pic.com/images/500/712/940.jpg!list1x.v2代替`
   const message = `
-  我想获取关于"${cookName}"这道菜的详细信息，想要做这道菜，请你提供制作时长，原料（分析出改道菜的材料是什么和对应用量），调味料（分析该道菜需要用到的调味料，以及对应用量），步骤，难度，描述以及提示，以严格遵循以下格式的JSON形式返回：
+  我想获取关于"${cookName}"这道菜的详细信息包括菜名，想要做这道菜，请你提供制作时长，原料（分析出改道菜的材料是什么和对应用量），调味料（分析该道菜需要用到的调味料，以及对应用量），步骤，难度系数，关于该道菜的一句话描述以及三个提示，这些字段不要少了，以严格遵循以下格式的JSON形式返回：
   {
-    "time": "制作时长",
+    "name": "该道菜的名字",
+    "time": "制作时长",  只返回一个数字，单位分钟，但是返回的不要带分钟
     "image": "",
     "material": {
       "材料1":"用量"    // 分析出改道菜所需要的材料和对应用量，该菜用到的全部原料可以多写几个，里面用逗号
-      // 可继续添加更多  可以添加更多，一种材料添加一项
     },
     "flavor": {
       "盐": "用量1",  // 分析该道菜需要用到的调味料，以及对应用量
@@ -42,7 +38,7 @@ router.get('/generateStep', async (ctx) => {
       }
     ],
     "difficulty": "该道菜的难度级别，例如'简单'、'中等'、'困难'",
-    "desc": "关于该道菜的一句话优雅的介绍",
+    "description": "关于该道菜的一句话优雅的介绍",
      "tips": [
       {
         "tip_id": 1, // 一个阿拉伯数字,第几个
@@ -59,7 +55,7 @@ router.get('/generateStep', async (ctx) => {
       }
     ]
   }
-  请根据上述格式提供最接近的数据。  举个例子：
+ 请根据上述格式提供最接近的数据。  举个例子，参考以下模板返回：
 
 {
     "name": "红烧排骨111",
@@ -132,27 +128,13 @@ router.get('/generateStep', async (ctx) => {
   const response = await axios.post("http://localhost:11434/api/chat", data)
 
   const content = response.data.message.content;
-  // console.log(content);
-
-  // 使用正则表达式移除<think>标签和其内部的所有内容
-  // let withoutThinkTag = content.replace(/<think>[\s\S]*?<\/think>/, '');
-  // const str = withoutThinkTag.trim().replace(/^```|```$/g, '');
-  // let result = str.match(/^{[\s\S]*}$/m);
-  // console.log(result);
-
   const text = content
   const startIndex = text.indexOf('{');
   const endIndex = text.lastIndexOf('}') + 1;
   const jsonString = text.substring(startIndex, endIndex);
   console.log(jsonString);
 
-  // // 修正JSON字符串中的错误
-  // // 注意：这里假设只有提供的样例中的那些错误，对于其他未知错误可能需要额外处理
-  // let correctedJsonString = jsonString.replace(/"材料\d+":/g, '"");    // 移除不正确的键名
-  // correctedJsonString = correctedJsonString.replace(/}\s*,/g, '},');   // 修正多余的逗号
-
   try {
-
     ctx.body = {
       code: 200,
       msg: jsonString,
@@ -321,8 +303,6 @@ router.get('/getCookById', verify(), async (ctx, next) => {
 
 // deepseek获取每日推荐
 router.get('/getRecommend', async (ctx, next) => {
-  console.log(111);
-
   const msg = '请帮我推荐一道菜，并提供以下信息：该菜的图片URL、菜品名称、简短描述（8个字）、制作所需时间、制作难度等级。请将这些信息以JSON格式返回。例如{"image":"https://imgs.699pic.com/images/500/712/940.jpg!list1x.v2","name":"菜品名称","description":"菜品描述（8个字，优雅一点）,"time":"制作时长","difficulty":"制作难度"}'
   const data = {
     model: 'deepseek-r1:1.5b', // 模型名称
@@ -340,17 +320,15 @@ router.get('/getRecommend', async (ctx, next) => {
 
   const content = response.data.message.content;
   // 使用正则表达式移除<think>标签和其内部的所有内容
-  const cookData = content.replace(/<think>[\s\S]*<\/think>\s*/gi, '').trim();
-  const jsonStart = '```json';
-  const jsonEnd = '```';
+  const text = content
+  const startIndex = text.indexOf('{');
+  const endIndex = text.lastIndexOf('}') + 1;
+  const jsonString = text.substring(startIndex, endIndex);
+  console.log(jsonString);
   try {
-    let cleanJsonString = cookData.replace(jsonStart, '').replace(jsonEnd, '').trim();
-    const msg = JSON.parse(cleanJsonString)
-    console.log(msg);
-
     ctx.body = {
       code: 200,
-      data: msg,
+      data: jsonString,
       message: '查询成功'
     }
   } catch (error) {

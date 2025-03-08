@@ -12,12 +12,6 @@
       </template>
       我的菜谱
     </van-tabbar-item>
-    <van-tabbar-item to="/community">
-      <template #icon>
-        <i class="iconfont icon-shequ"></i>
-      </template>
-      社区
-    </van-tabbar-item>
     <van-tabbar-item to="/person">
       <template #icon>
         <i class="iconfont icon-icon-person-renwu"></i>

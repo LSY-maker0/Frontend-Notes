@@ -9,7 +9,7 @@
     </div>
   </div>
   <div class="pic">
-    <img src="@/assets/IMG.png" alt="">
+    <img :src=data.image alt="">
   </div>
   <div class="ingredient">
     <div class="ingredient-title">
@@ -39,7 +39,7 @@
         <div class="step-number">{{ item.step }}</div>
         <div class="step-content">
           <div class="picture">
-            <img src="@/assets/steps.png" alt="">
+            <img :src=item.img_url alt="">
           </div>
           <p>{{ item.name }}</p>
           <div class="desc">{{ item.description }}</div>

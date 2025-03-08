@@ -32,9 +32,19 @@
 import { getAllCooks, deleteCookById } from '@/api/index.js'
 import { onMounted, ref } from 'vue';
 import router from '@/router/index.js';
-import { showConfirmDialog } from 'vant'
+import { showConfirmDialog, showSuccessToast, showFailToast } from 'vant'
 
 const data = ref({})
+
+// 定义一个加载数据的函数
+const loadData = async () => {
+  const userInfoString = localStorage.getItem('userInfo');
+  const userInfo = JSON.parse(userInfoString)
+  const res = await getAllCooks(userInfo.id)
+  if (res) {
+    data.value = res.data // 更新data变量，触发视图更新
+  }
+}
 
 onMounted(async () => {
   // 判断是否登录了
@@ -74,10 +84,12 @@ const deleteCook = async (id, name) => {
       // on confirm
       const res = await deleteCookById(id)
       console.log(res);
+      await loadData()
+      showSuccessToast(res.message)
 
     })
     .catch(() => {
-      // on cancel
+      showFailToast(res.message)
     });
 }
 

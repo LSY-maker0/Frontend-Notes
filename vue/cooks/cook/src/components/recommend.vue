@@ -6,7 +6,7 @@
         <img src="@/assets/tomatoes.png" alt="">
       </div>
       <div class="msg">
-        <p>红烧牛肉</p>
+        <p>西红柿炒鸡蛋</p>
         <span>鲜嫩多汁，色香味俱全。</span>
         <div class="other">
           <div>
@@ -22,16 +22,16 @@
 </template>
 
 <script setup>
-// import { ref } from 'vue'
+import { ref } from 'vue'
 
-// const data = ref({})
-// const props = defineProps({
-//   msg: {
-//     type: Object,
-//     required: true
-//   }
-// })
-// data.value = props.msg
+const data = ref({})
+const props = defineProps({
+  msg: {
+    type: Object,
+    required: true
+  }
+})
+data.value = props.msg
 </script>
 
 <style lang="less" scoped>

@@ -48,22 +48,44 @@ const cookStep = async () => {
     const result = await generateStep(dishName.value);
     // console.log(result.msg);
     console.log(result);
+    console.log(result.msg);
+    let res = null
 
+    try {
+      res = JSON.parse(result.msg)
+      console.log(res);
 
-    const res = JSON.parse(result.msg)
-    console.log(res);
-    let imgurl = await generateImg(`${res.name}`)
-    console.log(imgurl);
+    } catch (error) {
+      showToast('生成格式有误，请重试')
+      return
+    }
 
-    res.image = imgurl
+    try {
+      let imgurl = await generateImg(`${res.name}`)
+      console.log(imgurl);
+      res.image = imgurl
+    } catch {
+      res.image = 'https://aigc-files.bigmodel.cn/api/cogview/20250307235443f290102e30d64ee6_0.png'
+    }
+
+    const imageArr = [
+      'https://aigc-files.bigmodel.cn/api/cogview/202503080012041ff32149e3304012_0.png',
+      'https://aigc-files.bigmodel.cn/api/cogview/2025030800120457928dc6bee24af7_0.png',
+      'https://aigc-files.bigmodel.cn/api/cogview/202503080012048c6746c065d945fc_0.png',
+      'https://aigc-files.bigmodel.cn/api/cogview/202503080012048c7cfe2467bd4bdf_0.png',
+      'https://aigc-files.bigmodel.cn/api/cogview/20250308001204ad8da9e3da914087_0.png',
+      'https://aigc-files.bigmodel.cn/api/cogview/202503080012049b1b5875099044a1_0.png'
+    ]
+
     for (let i = 0; i < res.steps.length; i++) {
-      console.log(111);
-      console.log(res.steps[i].name);
-
-      const imgUrl = await generateImg(`${res.steps[i].description}`)
-      console.log(imgUrl);
-
-      res.steps[i].image_url = imgUrl
+      try {
+        const imgUrl = await generateImg(`${res.steps[i].description}`)
+        console.log(imgUrl);
+        res.steps[i].image_url = imgUrl
+      } catch (error) {
+        console.log('模型图片生成失败');
+        res.steps[i].img_url = imageArr[i];
+      }
     }
 
     if (res) {
@@ -72,8 +94,9 @@ const cookStep = async () => {
       display.value = false;
       // 请求成功后显示成功的提示
       showSuccessToast('生成步骤成功');
+      console.log(data.value, 12121212121212);
+
     } else {
-      // 如果没有返回有效的数据，显示错误信息
       showToast('未能获取到烹饪步骤，请稍后再试');
     }
   } catch (error) {
@@ -84,33 +107,18 @@ const cookStep = async () => {
 };
 
 async function generateImg(msg) {
-  try {
-    const response = await axios.post('https://open.bigmodel.cn/api/paas/v4/images/generations', {
-      model: 'cogview-3-flash',
-      prompt: `${msg}`,
-    }, {
-      headers: {
-        'Authorization': '722546541c7b458c85ac7fa613942e09.93dMzqi9rcHilY0P',
-        'Content-Type': 'application/json'
-      }
-    });
-    console.log(response.data.data[0].url);
-    return response.data.data[0].url;
-  } catch (error) {
-    if (error.response) {
-      // 请求已发出，但服务器响应的状态码不在 2xx 范围内
-      console.error('Error data:', error.response.data);
-      console.error('Error status:', error.response.status);
-      console.error('Error headers:', error.response.headers);
-    } else if (error.request) {
-      // 请求已发出，但没有收到响应
-      console.error('Error request:', error.request);
-    } else {
-      // 发生在设置请求时触发的错误
-      console.error('Error message:', error.message);
+  const response = await axios.post('https://open.bigmodel.cn/api/paas/v4/images/generations', {
+    model: 'cogview-3-flash',
+    prompt: `${msg}`,
+  }, {
+    headers: {
+      'Authorization': '722546541c7b458c85ac7fa613942e09.93dMzqi9rcHilY0P',
+      'Content-Type': 'application/json'
     }
-    throw error; // 抛出错误，以便调用者可以进一步处理
-  }
+  });
+  console.log(response.data.data[0].url);
+  return response.data.data[0].url;
+
 }
 
 const add = async () => {

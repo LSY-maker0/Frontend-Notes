@@ -2,7 +2,7 @@ var jwt = require('jsonwebtoken');
 
 function sign(option) {
   return jwt.sign(option, 'abc', {
-    expiresIn: 86400  // 24h过期
+    expiresIn: 86400000  // 24h过期
   });
 }
 
