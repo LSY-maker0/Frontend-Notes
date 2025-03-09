@@ -1,10 +1,10 @@
 import { mutableHandles } from './baseHandlers.js'
-export const reactiveMap = new WeakMapMap()
+export const reactiveMap = new WeakMap()
 export function reactive(target) {
-  return createReactiveObject(target, mutableHandles)
+  return createReactiveObject(target, mutableHandles, reactiveMap)
 }
 
-function createReactiveObject(target, mutableHandles) {   // 创建响应式对象
+function createReactiveObject(target, proxyHandlers, proxyMap) {   // 创建响应式对象
   if (typeof target !== 'object') {
     return target
   }
@@ -12,7 +12,8 @@ function createReactiveObject(target, mutableHandles) {   // 创建响应式对�
   if (existingProxy) {
     return existingProxy
   }
-  const proxy = new Proxy(target, mutableHandles)
+  const proxy = new Proxy(target, proxyHandlers)
   proxyMap.set(target, proxy)
   return proxy
 }
+

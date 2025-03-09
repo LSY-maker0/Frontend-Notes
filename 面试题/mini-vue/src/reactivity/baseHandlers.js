@@ -10,7 +10,6 @@ function createGetter() {
     const res = Reflect.get(target, key, receiver)
     // 在值初次被读取时就要进行依赖收集
     track(target, 'get', key)
-
     if (isObject(res)) {
       return reactive(res)
     }
@@ -26,7 +25,6 @@ function createSetter() {
     return res
   }
 }
-
 
 export const mutableHandles = {
   get,

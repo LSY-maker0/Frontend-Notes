@@ -53,6 +53,11 @@ export const deleteCookById = async (id) => {
   })
 }
 
+export const generateImg = async (msg, size) => {
+  return await axios.get('/cook/generateImg', {
+    params: { msg, size }
+  })
+}
 
 
 

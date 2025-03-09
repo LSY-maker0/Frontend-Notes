@@ -19,7 +19,7 @@ import ingredients from '@/components/ingredients.vue'
 import { ref } from 'vue'
 import { main } from '@/utils/foodRecognize.js'
 import { showSuccessToast } from 'vant'
-import axios from 'axios'
+import { generateImg } from '@/api/index.js'
 
 const onClickLeft = () => {
   router.back()
@@ -80,10 +80,8 @@ const onRecognize = async () => {
       console.log(data); // 现在data是一个JavaScript对象
       for (let i = 0; i < data.recommend.length; i++) {
         try {
-          // console.log(data.recommend[i].name);
-
-          let imgUrl = await generateImg(`${data.recommend[i].name}`)
-          data.recommend[i].image = imgUrl
+          let imgUrl = await generateImg(`${data.recommend[i].name}`, "1024x1024")
+          data.recommend[i].image = imgUrl.url
         } catch (error) {
           data.recommend[0].image = 'https://aigc-files.bigmodel.cn/api/cogview/20250307234654dbe9f158df4a4a1f_0.png'
           data.recommend[1].image = 'https://aigc-files.bigmodel.cn/api/cogview/2025030723280738ffa5d7c4e14afa_0.png'
@@ -99,27 +97,6 @@ const onRecognize = async () => {
     }
   }
 }
-
-
-
-async function generateImg(msg) {
-  try {
-    const response = await axios.post('https://open.bigmodel.cn/api/paas/v4/images/generations', {
-      model: 'cogview-3-flash',
-      prompt: `${msg}`,
-    }, {
-      headers: {
-        'Authorization': 'b72aef143aa04df5926766760d422d49.DnNbKZcDbEEN3AiQ',
-        'Content-Type': 'application/json'
-      }
-    });
-    console.log(response.data.data[0].url);
-    return response.data.data[0].url;
-  } catch (error) {
-    console.log(error);
-  }
-}
-
 </script>
 
 <style lang="less" scoped>

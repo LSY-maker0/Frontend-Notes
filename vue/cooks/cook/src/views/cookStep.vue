@@ -21,7 +21,7 @@ import { showSuccessToast, showToast, showLoadingToast, closeToast, showFailToas
 import { ref, onMounted } from 'vue'
 import { useRoute } from 'vue-router'
 import { generateStep, addCook } from '@/api'
-import axios from 'axios'
+import { generateImg } from '@/api/index.js'
 
 const route = useRoute()
 const dishName = ref('')
@@ -48,8 +48,9 @@ const cookStep = async () => {
     const result = await generateStep(dishName.value);
     // console.log(result.msg);
     console.log(result);
-    console.log(result.msg);
     let res = null
+    console.log(result.msg);
+
 
     try {
       res = JSON.parse(result.msg)
@@ -61,32 +62,41 @@ const cookStep = async () => {
     }
 
     try {
-      let imgurl = await generateImg(`${res.name}`)
+      let imgurl = await generateImg(`${res.name}`, "1344x768")
       console.log(imgurl);
-      res.image = imgurl
+      res.image = imgurl.url
     } catch {
       res.image = 'https://aigc-files.bigmodel.cn/api/cogview/20250307235443f290102e30d64ee6_0.png'
     }
 
-    const imageArr = [
-      'https://aigc-files.bigmodel.cn/api/cogview/202503080012041ff32149e3304012_0.png',
-      'https://aigc-files.bigmodel.cn/api/cogview/2025030800120457928dc6bee24af7_0.png',
-      'https://aigc-files.bigmodel.cn/api/cogview/202503080012048c6746c065d945fc_0.png',
-      'https://aigc-files.bigmodel.cn/api/cogview/202503080012048c7cfe2467bd4bdf_0.png',
-      'https://aigc-files.bigmodel.cn/api/cogview/20250308001204ad8da9e3da914087_0.png',
-      'https://aigc-files.bigmodel.cn/api/cogview/202503080012049b1b5875099044a1_0.png'
-    ]
+    // const imageArr = [
+    //   'https://aigc-files.bigmodel.cn/api/cogview/202503080012041ff32149e3304012_0.png',
+    //   'https://aigc-files.bigmodel.cn/api/cogview/2025030800120457928dc6bee24af7_0.png',
+    //   'https://aigc-files.bigmodel.cn/api/cogview/202503080012048c6746c065d945fc_0.png',
+    //   'https://aigc-files.bigmodel.cn/api/cogview/202503080012048c7cfe2467bd4bdf_0.png',
+    //   'https://aigc-files.bigmodel.cn/api/cogview/20250308001204ad8da9e3da914087_0.png',
+    //   'https://aigc-files.bigmodel.cn/api/cogview/202503080012049b1b5875099044a1_0.png'
+    // ]
 
-    for (let i = 0; i < res.steps.length; i++) {
-      try {
-        const imgUrl = await generateImg(`${res.steps[i].description}`)
-        console.log(imgUrl);
-        res.steps[i].image_url = imgUrl
-      } catch (error) {
-        console.log('模型图片生成失败');
-        res.steps[i].img_url = imageArr[i];
+    // for (let i = 0; i < res.steps.length; i++) {
+    //   try {
+    //     const imgUrl = await generateImg(`${res.steps[i].description}`, "1152x864")
+    //     // console.log(imgUrl);
+    //     res.steps[i].img_url = imgUrl.url
+    //   } catch (error) {
+    //     console.log('模型图片生成失败');
+    //     res.steps[i].img_url = imageArr[i];
+    //   }
+    // }
+
+    async function generateImage() {
+      for (let i = 0; i < res.steps.length; i++) {
+        const imgUrl = await generateImg(`${res.steps[i].description}`, "1152x864")
+        res.steps[i].img_url = imgUrl.url
       }
     }
+
+    await generateImage()
 
     if (res) {
       closeToast();
@@ -105,21 +115,6 @@ const cookStep = async () => {
     showToast('请求失败，请检查网络连接');
   }
 };
-
-async function generateImg(msg) {
-  const response = await axios.post('https://open.bigmodel.cn/api/paas/v4/images/generations', {
-    model: 'cogview-3-flash',
-    prompt: `${msg}`,
-  }, {
-    headers: {
-      'Authorization': '722546541c7b458c85ac7fa613942e09.93dMzqi9rcHilY0P',
-      'Content-Type': 'application/json'
-    }
-  });
-  console.log(response.data.data[0].url);
-  return response.data.data[0].url;
-
-}
 
 const add = async () => {
   // 向后端发送一个请求，用户的 id

@@ -1,7 +1,9 @@
 <template>
   <div class="bg">
     <img src="@/assets/login-bgc.png" alt="">
-    <div @click="goBack" class="back">
+    <div class="back" @click="() => {
+      router.push({ path: '/home' });
+    }">
       <i class="iconfont icon-fanhui"></i>
     </div>
   </div>
@@ -11,8 +13,8 @@
     </div>
     <p>发现美味，分享生活</p>
     <div class="tab">
-      <div v-debounce :class="{ 'active': currentTag === 'login' }" @click="changeTag('login')">登录</div>
-      <div v-debounce :class="{ 'active': currentTag === 'register' }" @click="changeTag('register')">注册</div>
+      <div :class="{ 'active': currentTag === 'login' }" @click="changeTag('login')">登录</div>
+      <div :class="{ 'active': currentTag === 'register' }" @click="changeTag('register')">注册</div>
     </div>
     <div class="login" v-if="currentTag === 'login'">
       <van-form>
@@ -78,9 +80,6 @@ const verifycode = ref('')
 
 const currentTag = ref('login')
 const isChecked = ref(false)
-const goBack = () => {
-  router.push('home')
-}
 const changeTag = (tag) => {
   currentTag.value = tag
 }

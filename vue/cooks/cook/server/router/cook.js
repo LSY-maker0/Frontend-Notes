@@ -32,7 +32,7 @@ router.get('/generateStep', async (ctx) => {
         "step": "1"  // 如果是第四步返回 4 ，第三部返回 3
         "img_url": "",
         "name": "步骤名称",
-        "description": "步骤的具体描述",
+        "description": "关于该步骤的具体描述",
         "time": "该步骤所需时间，格式为'XX分钟'",
          "temp": "进行该步骤时所需的温度,如小火，大火，常温" // 步骤所需温度描述
       }
@@ -58,9 +58,9 @@ router.get('/generateStep', async (ctx) => {
  请根据上述格式提供最接近的数据。  举个例子，参考以下模板返回：
 
 {
-    "name": "红烧排骨111",
+    "name": "红烧排骨",
     "time": "20",
-    "image": "https://imgs.699pic.com/images/500/712/940.jpg!list1x.v2",
+    "image": "",
     "material": {
       "排骨": "200g",
       "盐": "5g"
@@ -72,7 +72,7 @@ router.get('/generateStep', async (ctx) => {
     "steps": [
       {
         "step": "1",
-        "img_url": "https://imgs.699pic.com/images/500/712/940.jpg!list1x.v2",
+        "img_url": "",
         "name": "准备排骨",
         "description": "在锅中加入足够的水，放入排骨，大火煮开后撇去浮沫，焯水2-3分钟，去除血水和杂质",
         "time": "20分钟",
@@ -80,7 +80,7 @@ router.get('/generateStep', async (ctx) => {
       },
       {
         "step": "2",
-        "img_url": "https://imgs.699pic.com/images/500/712/830.jpg!list1x.v2",
+        "img_url": "",
         "name": "炒排骨",
         "description": "将焯好水的排骨放入锅中，大火快速翻炒，使排骨均匀裹上糖色",
         "time": "15分钟",
@@ -88,7 +88,7 @@ router.get('/generateStep', async (ctx) => {
       },
       {
         "step": "3",
-        "img_url": "https://imgs.699pic.com/images/500/712/840.jpg!list1x.v2",
+        "img_url": "",
         "name": "炖煮",
         "description": "将大火煮开后转小火，盖上锅盖，慢慢炖煮40-60分钟，直到排骨变得软烂入味",
         "time": "8分钟",
@@ -132,7 +132,27 @@ router.get('/generateStep', async (ctx) => {
   const startIndex = text.indexOf('{');
   const endIndex = text.lastIndexOf('}') + 1;
   const jsonString = text.substring(startIndex, endIndex);
-  console.log(jsonString);
+  // console.log(JSON.parse(jsonString));
+  // const result = JSON.parse(jsonString)
+
+  // async function generateImg(msg, size, arr) {
+  //   try {
+  //     const response = await axios.post('https://open.bigmodel.cn/api/paas/v4/images/generations', {
+  //       model: 'cogview-3-flash',
+  //       prompt: `${msg}`,
+  //       size: `${size}`
+  //     }, {
+  //       headers: {
+  //         'Authorization': 'b72aef143aa04df5926766760d422d49.DnNbKZcDbEEN3AiQ',
+  //         'Content-Type': 'application/json'
+  //       }
+  //     });
+  //     console.log(response.data.data[0].url)
+  //     return response.data.data[0].url;
+  //   } catch (error) {
+  //     console.log('生成图片失败');
+  //   }
+  // }
 
   try {
     ctx.body = {
@@ -356,6 +376,40 @@ router.get('/deleteCookById', async (ctx, next) => {
       code: 500,
       message: '服务器异常'
     }
+  }
+})
+
+router.get('/generateImg', async (ctx, next) => {
+  const { msg, size } = ctx.query
+  async function generateImg(msg, size) {
+    try {
+      const response = await axios.post('https://open.bigmodel.cn/api/paas/v4/images/generations', {
+        model: 'cogview-3-flash',
+        prompt: `${msg}`,
+        size: `${size}`
+      }, {
+        headers: {
+          'Authorization': 'b72aef143aa04df5926766760d422d49.DnNbKZcDbEEN3AiQ',
+          'Content-Type': 'application/json'
+        }
+      });
+      console.log(response.data.data[0].url)
+      return response.data.data[0].url;
+    } catch (error) {
+      console.log('生成图片失败');
+    }
+  }
+  try {
+    const url = await generateImg(msg, size); // 使用await等待异步函数完成
+    ctx.body = {
+      code: 200,
+      url: url
+    };
+  } catch (error) {
+    ctx.body = {
+      code: 500,
+      message: '生成图片失败'
+    };
   }
 })
 
