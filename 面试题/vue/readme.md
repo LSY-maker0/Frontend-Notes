@@ -15,3 +15,82 @@
  4. 指令
  5. 虚拟dom （跨端开发，减少dom操作）
  6. 生态完善
+
+# 谈谈你对spa的理解
+ 1. 整个项目只有一个页面
+ 2. 页面中的内容是动态的，以组件的形式展示，靠路由来映射匹配组件
+
+ 优点：
+ 1. 组件化开发，易于维护
+ 2. 页面切换快，体验好
+ 3. 前后端分离，提升开发效率
+
+ 缺点：
+ 1. 首屏加载时间长
+ 2. 不利于SEO
+
+ - ssr
+  vue ssr 原理 （vue里面实现服务端的渲染）
+   1. 创建 node 服务
+   2. 读取 vue 组件
+   3. 借助 vue 自带编译器函数编译 vue 组件，得到 AST
+   4. 借助 vue 自带渲染器函数渲染 AST 得到 html
+   5. 拼接 html 模板
+   6. 发送响应
+
+  服务端渲染原理：vue项目里面再启动一个node服务，读取需要第一个被展示出来的组件，
+  将该组件由vue自带的编译器和渲染器，处理成代码块，最后拼接到一个html模板当中，响应给浏览器。
+
+组合式api（需要自己手动引入，按需引入） 和 选项式api（所有api默认都在组件引入） 
+
+# 说说你对 vue 生命周期的理解
+生命周期：vue 组件从创建到销毁的过程，其中官方提供了一系列的钩子函数
+
+ 1. setup = beforeCreate + created
+ 2. onBeforeMount = beforeMount
+ 3. onMounted = mounted
+ 4. onBeforeUpdated = beforeUpdated
+ 5. onUpdated = updated
+ 6. onBeforeUnmount = beforeUnmount
+ 7. onUnmounted = unmounted
+ 8. onActived()   命中缓存会调用
+ 9. onDeactivated()  
+
+ 10. 捕获子组件错误时触发 onErrorCaptured  
+ 11. 收集依赖时触发 onRenderTracked
+ 12. 触发依赖时触发 onRenderTriggered  响应式值变更，调试用的
+
+ 当被keep-alive标签包裹后，里面的内容就被缓存，没有执行卸载操作
+
+
+# 说说你对双向绑定的理解
+ - 是什么？
+  v-model 修改数据，页面会同步更新，页面内容修改，数据也会同步更新
+
+ - 原理：Model  View  ViewModel
+ - ViewModel 
+   1. Observer  监听器  事件代理
+   2. Compiler  解析器  解析指令
+
+ - 双向绑定的原理：
+   1. 变量被处理成响应式的过程中会为变量做依赖收集，当变量的值变更时触发setter，并执行依赖，导致视图更新。
+   2. 视图更新相当于用户触发了input事件，修改响应式变量进而又导致setter触发
+
+
+ provide,inject 在app.vue类似仓库 
+
+# vue 组件通讯
+ 1. 父子组件通信  
+  - 父组件用 v-bind : 传递给子组件，子组件用 defineProps 接收数据。
+  - 父组件 provide 数据，子组件 inject 注入 （全部子组件都能接收到）
+
+ 2. 子父组件通讯
+  - 子组件用 defineEmits 定义事件并发布，父组件用 v-on 订阅事件
+  - 子组件通过 defineExpose 暴露数据，父组件通过 ref 引用子组件中的数据
+  - 父组件通过 v-model 绑定数据给子组件，子组件通过 defineProps接收，然后定义 'update:xxx' 事件，
+  并直接修改父组件给过来的数据，但是一定要发布 'update:xxx' 事件
+ 
+ 3. 兄弟组件通讯
+  - 在外部的 js 文件中定义响应式变量，同时引入到两个组件中，因为是响应式的，
+  所以两个组件都可以修改这个变量，从而实现通讯
+  - pinia

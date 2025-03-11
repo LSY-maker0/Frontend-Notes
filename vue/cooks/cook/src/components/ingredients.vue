@@ -47,7 +47,8 @@
   <div class="recommend">
     <div class="topic">推荐菜谱</div>
     <div class="content-parts">
-      <div v-for="item in res.recommend" class="card">
+      <div @click="router.push({ path: '/cookStep', query: { dishName: `${item.name}` } })" v-for="item in res.recommend"
+        class="card">
         <div class="pic">
           <img :src="item.image" :alt="item.name">
         </div>
@@ -62,6 +63,7 @@
 
 <script setup>
 import { ref } from 'vue'
+import router from '@/router/index.js';
 
 const flag = ref('nutrition'); // 默认显示营养成分
 

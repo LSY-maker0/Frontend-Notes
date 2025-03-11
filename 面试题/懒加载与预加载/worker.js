@@ -15,3 +15,20 @@ self.onmessage = function (e) {
     }
   }
 }
+
+
+// self.onmessage = function (e) {
+//   let arr = e.data
+
+//   for (let i = 0; i < arr.length; i++) {
+//     let xhr = new XMLHttpRequest()
+//     xhr.open('get', arr[i], true)
+//     xhr.responseType = 'blob'
+//     xhr.send()
+//     xhr.onload = function () {
+//       if (xhr.readyState === 4 && xhr.status === 200) {
+//         self.postMessage(xhr.response)
+//       }
+//     }
+//   }
+// }

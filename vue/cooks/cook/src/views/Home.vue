@@ -33,7 +33,7 @@
         </li>
       </ul>
     </div>
-    <recommend :msg="data" @click="router.push({ path: '/cookStep', query: { dishName: '西红柿炒蛋' } })"></recommend>
+    <recommend :msg="data" @click="router.push({ path: '/cookStep', query: { dishName: '西红柿炒鸡蛋' } })"></recommend>
     <div class="tip">
       <div class="title">
         健康小贴士

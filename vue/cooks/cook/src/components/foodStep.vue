@@ -4,7 +4,7 @@
       {{ data.name }}
     </div>
     <div class="time">
-      <i class="iconfont icon-shijian1"></i>总时长 {{ data.time }}分钟
+      <i class="iconfont icon-shijian1"></i>总时长 {{ data.time }}
       <i class="iconfont icon-nandukong-copy"></i>难度系数 {{ data.difficulty }}
     </div>
   </div>

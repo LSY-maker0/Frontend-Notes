@@ -28,7 +28,7 @@ export async function main(base64Image) {
       "name": "食材名称",
       "match": "匹配度%",
       "similar": ["相似食材1", "相似食材2"],
-      "nutrition": {
+      "nutrition": {  // 写主要的，不超过5个
         "水分": "XX%",
         "热量": "XX千卡/100克",
         "XX营养素": "XX毫克/100克",

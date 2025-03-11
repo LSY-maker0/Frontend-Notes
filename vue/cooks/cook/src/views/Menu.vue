@@ -12,7 +12,7 @@
       <div class="pic">
         <img :src="item.image" alt="">
         <div class="time">
-          <i class="iconfont icon-shijian"></i>{{ item.time }}分钟
+          <i class="iconfont icon-shijian"></i>{{ item.time }}
         </div>
       </div>
       <div class="content">
