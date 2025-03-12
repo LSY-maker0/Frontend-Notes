@@ -8,10 +8,9 @@
 
 <script setup>
 import { inject } from 'vue'
-const list = inject(list)
 
-
-
+const list = inject('list')  // 注入数据
+list.push('vue')
 </script>
 
 <style lang="css" scoped></style>

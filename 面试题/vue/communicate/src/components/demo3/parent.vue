@@ -1,23 +1,26 @@
 <template>
 
   <div class="head">
-    <input v-model="msg" type="text" name="" id="">
+    <input type="text" v-model="msg">
     <button @click="add">添加</button>
   </div>
 
-  <child :data="data"></child>
-
-
+  <Child />
 
 </template>
 
 <script setup>
-import child from './child.vue'
-import { ref } from 'vue'
-const msg = ref('')
-const data = ref('')
-const list = ['html']
+import Child from './child.vue'
+import { ref, provide, readonly } from 'vue'
 
+const msg = ref('')
+const list = ref(['html', 'css', 'js'])
+const add = () => {
+  // list.value.push(msg.value)
+  console.log(list.value);
+}
+
+provide('list', readonly(list.value))  // 向下提供数据
 
 </script>
 
