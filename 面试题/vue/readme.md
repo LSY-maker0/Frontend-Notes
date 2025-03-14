@@ -131,7 +131,7 @@ vue2 选项式  vue3 组合式
    
  - 原理
   1. 在拥有 MutationObserver 的浏览器中，使用 MutationObserver 来监听 DOM 的变化，触发回调函数
-  2. 在不支持 MutationObserver 的环境中，使用
+  2. 在不支持 MutationObserver 的环境中，使用 setTimeout 来模拟 MutationObserver， 当 DOM 变化时， 触发回调函数
 
 # 说说你对 slot 的理解
  - slot 是组件中的一个占位符，用于接收该组件标签中的内容
@@ -154,5 +154,10 @@ vue2 选项式  vue3 组合式
 
 - 减少了真实 DOM 的操作带来页面渲染的性能开销  传给了 v8 引擎
 - 抽象了原本的渲染过程，实现了跨平台开发的能力
+
+# 说说 diff 算法
+ - 是一种对象的比较算法，效率很高，在拥有虚拟 DOM 的框架中被使用
+
+ - 
 
 

@@ -1,12 +1,12 @@
 <template>
   <div>
-    <parent></parent>
+    <vfor></vfor>
   </div>
 </template>
 
 <script setup>
-import parent from './components/demo6/parent.vue';
+import vfor from './components/vFor/index.vue';
 
 </script>
 
-<style lang="css" scoped></style>6
+<style lang="css" scoped></style>
