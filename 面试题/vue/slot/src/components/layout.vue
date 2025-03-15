@@ -1,20 +1,9 @@
 <template>
-  <div class="head">
-    <slot name="head">
-
-    </slot>
-  </div>
-  <div class="body">
-    <div class="left"></div>
-
-    <div class="right">
-      <slot name="right">
-
-      </slot>
-    </div>
+  <div class="head" v-if="$slots.head">
+    <slot name="head"></slot>
+    <slot name="left"></slot>
   </div>
 </template>
-
 <script setup>
 
 </script>
