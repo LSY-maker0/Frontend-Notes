@@ -1,0 +1,1 @@
+<view class="content"><card-vue wx:for="{{a}}" wx:for-item="item" u-i="{{item.a}}" bind:__l="__l" u-p="{{item.b}}"></card-vue></view>

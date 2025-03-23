@@ -172,7 +172,7 @@ Proxy，Reflect，Promise对象，Iterator迭代器，for...of ，Generator，as
   - 同步代码
   - 异步代码
     - 宏任务队列：script，setTimeout，setInterval，setImmediate，requestAnimationFrame, I/O, UI rendering
-    - 微任务队列：promise.then, MutationObserver, process, nextTick
+    - 微任务队列：promise.then, MutationObserver, process.nextTick
   
   1. 执行同步代码 （也叫宏任务）
   2. 执行微任务队列中的任务
