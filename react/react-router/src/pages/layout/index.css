@@ -1,0 +1,14 @@
+.layout {
+  display: flex;
+  height: 100vh;
+}
+
+.menu {
+  width: 200px;
+  background-color: #e5f1a0;
+}
+
+.content {
+  flex: 1;
+  background-color: #c04cad;
+}
