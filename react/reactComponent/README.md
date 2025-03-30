@@ -11,4 +11,7 @@
 # 生命周期
 
 # hooks 高阶函数
+1. useState
+2. useEffect （相当于 component，）
+
 
