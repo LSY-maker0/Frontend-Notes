@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+
+<body>
+  <button class="btn">发请求</button>
+
+  <script>
+    const btn = document.querySelector('.btn')
+
+    function handle() {
+      console.log('点了一下');
+    }
+
+    btn.addEventListener('click', throttle(handle, 1000))
+
+    function throttle(fn, wait) {
+      let preTime = null
+      return function (...args) {
+        let nowTime = Date.now()
+        if (nowTime - preTime >= wait) {
+          fn.call(this, ...args)
+          preTime = nowTime
+        }
+      }
+    }
+  </script>
+</body>
+
+</html>

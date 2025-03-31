@@ -1,32 +1,52 @@
 // 对象的扁平化
 
-function flatObj(target) {
+const obj = {
+  a: 1,
+  b: [1, 2, { c: 3 }, [4]],
+  d: {
+    e: 2,
+    f: 3
+  }
+}
+
+// {
+//   a: 1,
+//   'b[0]': 1,
+//   'b[1]': 2,
+//   'b[2].c': 3,
+//   'b[3][0]': 4,
+//   'd.e': 2,
+//   'd.f': 3
+// }
+
+function flatObj(obj) {
   let res = {}
 
-  function help(target, oldKey) {
-    for (let key in target) {   // [1, 2, {c: 3}, [4]] ,  'b'
+  function help(obj, oldKey) {
+    for (let key in obj) {
       let newKey
-      if (oldKey) { // 递归进来的
-        if (Array.isArray(target)) {
-          newKey = `${oldKey}[${key}]`  // 'b[2]'
+      if (oldKey) {
+        if (Array.isArray(oldKey)) {
+          newKey = `${oldKey}[${key}]`
         } else {
-          newKey = `${oldKey}.${key}`  // 'b.2'
+          newKey = `${oldKey}.${key}`
         }
       } else {
-        newKey = key  // 'b'
+        newKey = key
       }
 
-
-      if (Object.prototype.toString.call(target[key]) === '[object Object]' || Array.isArray(target[key])) {
-        // target[key]
-        help(target[key], newKey)  // {c: 3}, 'b[2]'
+      if (Object.prototype.toString.call(obj[key]) === '[object Object]' || Array.isArray(obj[key])) {
+        help(obj[key], newKey)
       } else {
-        res[newKey] = target[key]
+        res[newKey] = obj[key]
       }
     }
   }
-  help(target, '')
 
+  help(obj, '')
   return res
 }
+
+console.log(flatObj(obj));
+
 
