@@ -1,23 +1,23 @@
 const arr = [1, 5, 2, 1, 4, 9, 6]
 
 function mergeSort(arr) {
-  const len = arr.length
+  let len = arr.length
   if (len <= 1) {
     return arr
   }
-
   let mid = Math.floor(len / 2)
-  const leftArr = mergeSort(arr.slice(0, mid))
-  const rightArr = mergeSort(arr.slice(mid))
+  let left = mergeSort(arr.slice(0, mid))
+  let right = mergeSort(arr.slice(mid))
 
-  arr = merge(leftArr, rightArr)
-  return arr
+  let res = merge(left, right)
+
+  return res
 }
 
 function merge(arr1, arr2) {
-  let res = []
-  let i = 0, j = 0
   let len1 = arr1.length, len2 = arr2.length
+  let i = 0, j = 0
+  let res = []
   while (i < len1 && j < len2) {
     if (arr1[i] < arr2[j]) {
       res.push(arr1[i])

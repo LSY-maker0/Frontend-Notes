@@ -14,7 +14,7 @@
     const btn = document.querySelector('.btn')
 
     function handle() {
-      console.log('点了一下');
+      console.log('向后端发请求');
     }
 
     btn.addEventListener('click', debounce(handle, 1000))
@@ -24,10 +24,11 @@
       return function (...args) {
         if (timer) clearTimeout(timer)
         timer = setTimeout(() => {
-          fn.call(this, ...args)
+          fn.apply(this, args)
         }, wait)
       }
     }
+
   </script>
 </body>
 

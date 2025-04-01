@@ -4,10 +4,9 @@ function quickSort(arr) {
   if (arr.length <= 1) {
     return arr
   }
-  let left = []
-  let right = []
-  let middleIndex = Math.floor((arr.length / 2))
+  let middleIndex = Math.floor(arr.length / 2)
   let middle = arr.splice(middleIndex, 1)[0]
+  let left = [], right = []
   for (let i = 0; i < arr.length; i++) {
     if (arr[i] <= middle) {
       left.push(arr[i])
@@ -16,7 +15,9 @@ function quickSort(arr) {
     }
   }
 
-  return [...quickSort(left), middle, ...quickSort(right)]
+  let res = [...quickSort(left), middle, ...quickSort(right)]
+  return res
 }
 
 console.log(quickSort(arr));
+
