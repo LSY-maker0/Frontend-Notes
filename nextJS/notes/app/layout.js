@@ -1,7 +1,7 @@
 import '../public/style.css'
-import Sidebar from '@/components/Sidebar'
+import Sidebar from '@/components/Sidebar.jsx'
 
-export default function RootLayout({ children }) {
+export default async function RootLayout({ children }) {
   return (
     <html lang="en">
       <body>
